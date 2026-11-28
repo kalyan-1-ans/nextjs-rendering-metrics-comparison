@@ -6,13 +6,10 @@ import { PageTimestamps } from '../data-display/page-timestamps'
 import { Heading } from '../typography/heading'
 import { Text } from '../typography/text'
 import { Divider } from '../content/divider'
+
 const meta = {
   title: 'Shared layout/Page assembly',
-  parameters: { layout: 'fullscreen' },
-} satisfies Meta
-export default meta
-type Story = StoryObj<typeof meta>
-export const Default: Story = {
+  parameters: { layout: 'fullscreen', controls: { disable: true } },
   render: () => (
     <>
       <SiteHeader
@@ -32,6 +29,7 @@ export const Default: Story = {
         </Heading>
         <Text tone="muted">Simple recommendations for everyday cravings.</Text>
         <Divider />
+
         <PageTimestamps
           createdAt="2026-11-20T00:00:00Z"
           updatedAt="2026-11-24T04:30:00Z"
@@ -44,4 +42,7 @@ export const Default: Story = {
       />
     </>
   ),
-}
+} satisfies Meta
+export default meta
+type Story = StoryObj<typeof meta>
+export const Default: Story = {}

@@ -1,14 +1,45 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { useId, type ComponentProps } from 'react'
+import type { ComponentProps } from 'react'
 import { ContentContainer } from './content-container'
 import { SiteHeader } from './site-header'
 import { SiteLogo } from '../brand/site-logo'
 const meta = {
   title: 'Shared layout/SiteHeader',
   component: SiteHeader,
-  parameters: { layout: 'fullscreen' },
+  parameters: {
+    layout: 'fullscreen',
+    controls: {
+      include: [
+        'links',
+        'currentHref',
+        'homeHref',
+        'brand',
+        'navigationLabel',
+        'skipLinkLabel',
+        'mainContentId',
+      ],
+    },
+  },
+  argTypes: {
+    links: { control: 'object' },
+    currentHref: { control: 'text' },
+    homeHref: { control: 'text' },
+    brand: {
+      control: 'select',
+      options: ['default', 'kitchen'],
+      mapping: { default: <SiteLogo />, kitchen: <SiteLogo>Small bites kitchen.</SiteLogo> },
+    },
+    navigationLabel: { control: 'text' },
+    skipLinkLabel: { control: 'text' },
+    mainContentId: { control: 'text' },
+  },
   args: {
     currentHref: '/',
+    homeHref: '/',
+    brand: 'default',
+    navigationLabel: 'Main navigation',
+    skipLinkLabel: 'Skip to main content',
+    mainContentId: 'main-content',
     links: [
       { label: 'Home', href: '/' },
       { label: 'About', href: '/about' },
@@ -19,7 +50,7 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 function HeaderExample(args: ComponentProps<typeof SiteHeader>) {
-  const id = useId()
+  const id = args.mainContentId
   return (
     <>
       <SiteHeader {...args} mainContentId={id} />
@@ -33,6 +64,6 @@ export const Default: Story = { render: (args) => <HeaderExample {...args} /> }
 export const CustomBrandName: Story = {
   ...Default,
   args: {
-    brand: <SiteLogo>Small bites kitchen.</SiteLogo>,
+    brand: 'kitchen',
   },
 }

@@ -1,26 +1,79 @@
+'use client'
+
 import type { ComponentProps, ReactNode } from 'react'
-import { Label } from './label'
-import { Text } from '../typography/text'
+import { Field } from '@base-ui/react/field'
+import { Fieldset } from '@base-ui/react/fieldset'
 import { cn } from '#lib/utils'
 
-export type FormFieldProps = ComponentProps<'div'> & {
-  label: ReactNode
-  htmlFor: string
-  error?: string
+type ValidationProps = {
+  invalid?: boolean
+  errorMessage?: string
 }
 
-export function FormField({ label, htmlFor, error, children, className, ...props }: FormFieldProps) {
+export type FormFieldProps = ValidationProps &
+  (
+    | (ComponentProps<'div'> & { label: ReactNode; htmlFor: string; legend?: never })
+    | (ComponentProps<'fieldset'> & { legend: ReactNode; label?: never; htmlFor?: never })
+  )
+
+const fieldClasses = 'flex min-w-0 flex-col gap-2'
+const labelClasses = 'text-base leading-6 font-normal sm:text-sm sm:leading-[22px]'
+
+function FieldError({ invalid, errorMessage }: ValidationProps) {
+  return invalid && errorMessage ? (
+    <Field.Error match className="text-sm leading-relaxed text-destructive" role="alert">
+      {errorMessage}
+    </Field.Error>
+  ) : null
+}
+
+export function FormField(props: FormFieldProps) {
+  if (props.htmlFor === undefined) {
+    const {
+      legend,
+      label: _label,
+      htmlFor: _htmlFor,
+      invalid = Boolean(props.errorMessage),
+      errorMessage,
+      children,
+      className,
+      ...fieldsetProps
+    } = props
+    return (
+      <Fieldset.Root data-slot="form-field" className={cn('min-w-0', className)} {...fieldsetProps}>
+        <Fieldset.Legend render={<legend />} className={cn(labelClasses, 'mb-2')}>
+          {legend}
+        </Fieldset.Legend>
+        <Field.Root invalid={invalid} className={fieldClasses}>
+          {children}
+          <FieldError invalid={invalid} errorMessage={errorMessage} />
+        </Field.Root>
+      </Fieldset.Root>
+    )
+  }
+
+  const {
+    label,
+    htmlFor,
+    legend: _legend,
+    invalid = Boolean(props.errorMessage),
+    errorMessage,
+    children,
+    className,
+    ...fieldProps
+  } = props
   return (
-    <div className={cn('flex min-w-0 flex-col gap-2', className)} {...props}>
-      <Label htmlFor={htmlFor} className="text-base leading-6 font-normal sm:text-sm sm:leading-[22px]">
+    <Field.Root
+      data-slot="form-field"
+      invalid={invalid}
+      className={cn(fieldClasses, className)}
+      {...fieldProps}
+    >
+      <Field.Label htmlFor={htmlFor} className={labelClasses}>
         {label}
-      </Label>
+      </Field.Label>
       {children}
-      {error ? (
-        <Text id={`${htmlFor}-error`} variant="caption" tone="error" role="alert">
-          {error}
-        </Text>
-      ) : null}
-    </div>
+      <FieldError invalid={invalid} errorMessage={errorMessage} />
+    </Field.Root>
   )
 }

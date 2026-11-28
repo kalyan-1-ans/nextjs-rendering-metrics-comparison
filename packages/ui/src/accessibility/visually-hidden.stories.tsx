@@ -3,6 +3,10 @@ import { VisuallyHidden } from './visually-hidden'
 const meta = {
   title: 'Accessibility/VisuallyHidden',
   component: VisuallyHidden,
+  argTypes: {
+    children: { control: 'text' },
+  },
+  parameters: { controls: { include: ['children'] } },
   args: { children: 'Additional screen-reader context' },
 } satisfies Meta<typeof VisuallyHidden>
 export default meta

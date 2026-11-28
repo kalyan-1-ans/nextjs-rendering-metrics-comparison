@@ -3,7 +3,13 @@ import { Heading } from './heading'
 const meta = {
   title: 'Typography/Heading',
   component: Heading,
-  args: { children: 'A few good things to eat.' },
+  argTypes: {
+    children: { control: 'text' },
+    as: { control: 'select', options: ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'] },
+    size: { control: 'select', options: ['hero', 'title', 'page', 'section', 'card'] },
+  },
+  parameters: { controls: { include: ['children', 'as', 'size'] } },
+  args: { children: 'A few good things to eat.', as: 'h2', size: 'section' },
 } satisfies Meta<typeof Heading>
 export default meta
 type Story = StoryObj<typeof meta>

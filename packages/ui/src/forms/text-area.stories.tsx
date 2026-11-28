@@ -1,26 +1,69 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { useId, type ComponentProps } from 'react'
-import { FormField } from './form-field'
+import { useArgs } from 'storybook/preview-api'
 import { TextArea } from './text-area'
 
-function TextAreaExample(args: ComponentProps<typeof TextArea>) {
-  const id = useId()
-  return (
-    <FormField label="Message" htmlFor={id} className="max-w-lg">
-      <TextArea {...args} id={id} />
-    </FormField>
-  )
-}
-
 const meta = {
-  title: 'Forms/TextArea',
+  title: 'Forms and Input/TextArea',
   component: TextArea,
-  args: { placeholder: 'What’s on your mind?' },
-  render: (args) => <TextAreaExample {...args} />,
+  argTypes: {
+    value: { control: 'text' },
+    defaultValue: { control: 'text' },
+    placeholder: { control: 'text' },
+    controlSize: { control: 'select', options: ['default', 'lg'] },
+    disabled: { control: 'boolean' },
+    readOnly: { control: 'boolean' },
+    required: { control: 'boolean' },
+    rows: { control: { type: 'number', min: 1, max: 20, step: 1 } },
+  },
+  parameters: {
+    docs: {
+      description: {
+        component:
+          'This story isolates the control. Field labels and validation examples live in the FormField stories.',
+      },
+    },
+    controls: {
+      include: ['value', 'placeholder', 'controlSize', 'disabled', 'readOnly', 'required', 'rows'],
+    },
+  },
+  args: {
+    'aria-label': 'Message',
+    value: '',
+    controlSize: 'default',
+    disabled: false,
+    readOnly: false,
+    required: false,
+    placeholder: 'What’s on your mind?',
+  },
+  render: function Render(args) {
+    const [, updateArgs] = useArgs()
+    return (
+      <TextArea {...args} onChange={(event) => updateArgs({ value: event.currentTarget.value })} />
+    )
+  },
 } satisfies Meta<typeof TextArea>
 export default meta
 type Story = StoryObj<typeof meta>
 export const Default: Story = {}
-export const Large: Story = { args: { size: 'lg' } }
+export const Large: Story = { args: { controlSize: 'lg' } }
 export const Disabled: Story = { args: { disabled: true } }
-export const Invalid: Story = { args: { 'aria-invalid': true } }
+export const ReadOnly: Story = { args: { readOnly: true, value: 'Example content' } }
+
+export const Controlled: Story = {}
+export const Uncontrolled: Story = {
+  args: { value: undefined, defaultValue: 'A message you can edit.' },
+  parameters: {
+    controls: {
+      include: [
+        'defaultValue',
+        'placeholder',
+        'controlSize',
+        'disabled',
+        'readOnly',
+        'required',
+        'rows',
+      ],
+    },
+  },
+  render: (args) => <TextArea {...args} key={String(args.defaultValue)} />,
+}

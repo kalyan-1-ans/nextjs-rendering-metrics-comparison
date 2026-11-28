@@ -43,7 +43,7 @@ supplies the existing light theme only.
 Use individual component entry points:
 
 ```tsx
-import { Button } from '@small-bites/ui/actions/button'
+import { Button } from '@small-bites/ui/forms/button'
 import { Heading } from '@small-bites/ui/typography/heading'
 import { ContentContainer } from '@small-bites/ui/layout/content-container'
 
@@ -82,22 +82,30 @@ token than decorative dividers.
 
 Source folders, public import paths, and Storybook use functional categories:
 
-| Category        | Import prefix    | Components                                                                                     |
-| --------------- | ---------------- | ---------------------------------------------------------------------------------------------- |
-| Brand and icons | `brand/`         | `SiteLogo`, `BrandWordmark`, `BrandIcon`, `Icon`                                               |
-| Typography      | `typography/`    | `Heading`, `Text`                                                                              |
-| Actions         | `actions/`       | `Button`, `IconButton`, `TextLink`                                                             |
-| Forms           | `forms/`         | `Form`, `FormRow`, `FormField`, `Label`, `TextInput`, `TextArea`, `SearchInput`, `Select`, `Radio`, `RadioGroup`, `Checkbox`, `ChoiceChip` |
-| Content         | `content/`       | `Card`, `Divider`, `HeroBanner`, `PageIntroduction`, `TextSection`                             |
-| Data display    | `data-display/`  | `Tag`, `PageTimestamps`                                                                        |
-| Feedback        | `feedback/`      | `Skeleton`, `Spinner`                                                                          |
-| Accessibility   | `accessibility/` | `SkipLink`, `VisuallyHidden`                                                                   |
-| Shared layout   | `layout/`        | `ContentContainer`, `SiteHeader`, `SiteFooter`, `PageShell`, `PageContent`, `Stack`            |
+| Category        | Import prefix    | Components                                                                                                                                                              |
+| --------------- | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Brand and icons | `brand/`         | `SiteLogo`, `BrandWordmark`, `BrandIcon`, `Icon`                                                                                                                        |
+| Typography      | `typography/`    | `Heading`, `Text`                                                                                                                                                       |
+| Forms and Input | `forms/`         | `Button`, `IconButton`, `ToggleButton`, `TextLink`, `Form`, `FormRow`, `FormField`, `TextInput`, `TextArea`, `SearchInput`, `Select`, `Radio`, `RadioGroup`, `Checkbox` |
+| Content         | `content/`       | `Card`, `Divider`, `HeroBanner`, `PageIntroduction`, `TextSection`                                                                                                      |
+| Data display    | `data-display/`  | `Tag`, `PageTimestamps`                                                                                                                                                 |
+| Feedback        | `feedback/`      | `Skeleton`, `Spinner`, `StatusMessage`                                                                                                                                  |
+| Accessibility   | `accessibility/` | `SkipLink`, `VisuallyHidden`                                                                                                                                            |
+| Shared layout   | `layout/`        | `ContentContainer`, `SiteHeader`, `SiteFooter`, `PageShell`, `PageContent`, `Stack`                                                                                     |
 
 For example, import `SearchInput` from `@small-bites/ui/forms/search-input`
 and `PageTimestamps` from `@small-bites/ui/data-display/page-timestamps`.
 The former `atoms/*` entry points and `layout/page-timestamps` have been replaced
 by these category paths. There is no `Atoms` group in Storybook.
+
+Storybook Controls describe the documented component's public props. Wrappers,
+child components, and demo fixtures use fixed examples or story parameters.
+For example, RadioGroup owns `layout`; Radio does not. Select trigger sizing
+appears in the Small story, and IconButton chooses icons through its `children`
+slot. Controls for validation state and error messages belong to FormField.
+Form input stories keep accessible names in fixed fixtures and provide named
+Controlled and Uncontrolled examples. Native attributes remain supported without
+dedicated ARIA Controls.
 
 - `HeroBanner` receives `eyebrow`, `heading`, and `description`, preserving line breaks.
   It uses the green inset panel and 54px heading on larger screens, and a plain
@@ -108,54 +116,115 @@ by these category paths. There is no `Atoms` group in Storybook.
   alignment and spacing. Pass a string as `children` for CMS-managed branding.
 - `Heading` separates semantic level (`as`) from visual size. `Text` supports
   body, caption, and eyebrow variants with default, muted, accent, and error tones.
+- `StatusMessage` presents result summaries with muted body text inside a native
+  `<output>`. It owns polite, atomic live-region announcements. Keep it mounted,
+  including when its children are empty, and update its content when results
+  change. Use one status region per result set; ordinary supporting text uses
+  `Text`. Import it from `@small-bites/ui/feedback/status-message`.
 - `PageIntroduction` combines the eyebrow, page heading (32px on mobile, 42px
   on larger screens), and description, preserving authored line breaks.
 - `TextSection` combines a section heading and plain-text body with readable
   typography and spacing. All `TextLink`s underline on hover, with consistent
   typography and sizing. They support the same optional `linkComponent`
   integration as the header.
-- `Button` fills the available width below the `sm` breakpoint (640px), with
-  natural sizing on larger screens. Pass `fullWidthOnMobile={false}` for compact
-  buttons. `IconButton` defaults this prop to `false` to preserve its icon sizing.
+- `Button` has one fixed size and fills the available width below the `sm`
+  breakpoint (640px), with natural sizing on larger screens. Its variants are
+  `default` and `outline`. `IconButton` supports `default` and `ghost` and has
+  a fixed 44 × 44px size.
 - Set `loading` on `Button` or `IconButton` to show the shared spinner, mark the
-  control `aria-busy`, and block activation. Loading buttons retain keyboard focus
-  by default through Base UI's `focusableWhenDisabled` behavior. Text labels stay
-  visible; icon-only sizes replace their icon with the spinner. The caller owns
+  control `aria-busy`, and block activation. Loading buttons automatically retain
+  keyboard focus; other disabled buttons are skipped when tabbing. Text labels stay
+  visible; `IconButton` replaces its icon with the spinner. The caller owns
   the loading state and can change the label through children.
 - `IconButton` requires `aria-label`. Interface `Icon` uses Lucide and is
   decorative unless given `label`. Give `BrandIcon` `alt=""` beside the wordmark.
-- `SearchInput` is controlled with `value` and `onValueChange`. Its clear action
-  restores input focus. Supply a visible label or `aria-label`. Search queries
-  and suggestions belong to the app.
-- `FormField` associates a visible `label` with a control through `htmlFor` and
-  provides their shared spacing. Its optional `error` string renders through
-  typography with ID `${htmlFor}-error`; the app sets the control's `aria-invalid`
-  and `aria-describedby` props. Validation schemas and focus behavior stay in the
-  app, and the UI package has no TanStack Form or Zod dependency.
-  `TextArea` forwards native textarea props and
-  supports resizing, focus, disabled, and invalid states. `TextInput` and `TextArea`
-  accept `size="lg"` for larger form controls; their default sizing is unchanged.
+- `ToggleButton` has square corners for independent selection. Use `pressed`
+  and `onPressedChange` for controlled usage, or `defaultPressed` for uncontrolled
+  usage. It forwards native button attributes, including `form`, `type`, and `value`.
+  It manages `aria-pressed` and keeps its natural width on every screen size.
+  Use it for the “Also free from” preferences, where either or both options can
+  be selected. Import it from `@small-bites/ui/forms/toggle-button`.
+- `SearchInput` supports controlled `value` with native `onChange` or the optional
+  `onValueChange` callback, and uncontrolled `defaultValue`. Typing and clearing
+  use the same change callbacks; clearing restores input focus. Uncontrolled
+  values follow native form resets. Its input type is always `search`. Supply a
+  visible label or `aria-label`. Search queries and suggestions belong to the app.
+- `FormField` owns visible labels and error messages. Use `label` and `htmlFor`
+  for one control, or `legend` for a related group rendered as a native fieldset.
+  Its `invalid` state and `errorMessage` are associated with Base UI controls
+  automatically, including `TextInput`, `TextArea`, `SearchInput`, `Select`,
+  `RadioGroup`, and `Checkbox`. An error message implies invalid state unless
+  `invalid={false}` explicitly hides it. Apps do not need to repeat error IDs,
+  `aria-invalid`, or `aria-describedby`; additional native ARIA descriptions are
+  preserved. Raw controls have no `errorMessage` prop and do not render validation
+  messages. Give each independent control its own field; related choices share
+  one `FormField legend="…"` and one error message. Label styling is private to
+  the UI package. In Storybook, edit validation props in the FormField stories;
+  raw-control stories render the control with an accessible name and only its
+  required context. They do not use FormField. Field labels and validation states
+  for every supported input are captured under FormField stories.
+
+  ```tsx
+  <FormField
+    label="I agree to the terms"
+    htmlFor="terms"
+    invalid={Boolean(error)}
+    errorMessage={error}
+  >
+    <Checkbox id="terms" />
+  </FormField>
+  ```
+
+  Invalid controls retain normal content colors and show a red border plus an
+  explanatory red message. Focus keeps its visible ring; selected choices retain
+  their selected indicator. Validation schemas, timing, and focus management stay
+  in the app; the UI package has no TanStack Form or Zod dependency.
+  `TextInput`, `TextArea`, and `SearchInput` accept `controlSize="lg"` for larger
+  form controls. TextInput and SearchInput preserve native numeric `size`;
+  TextArea preserves native `rows` and `cols`.
+
 - `Form` and `FormRow` provide shared form spacing and responsive layout. Use
   `Stack gap="sm" align="start"` to group actions and helper text, and
-  `Button type="submit"` with its `size` prop for submit buttons. Use typography's
+  `Button type="submit"` for submit buttons. Use typography's
   `Text variant="caption" tone="muted"` for helper or privacy copy. These components
   forward native props and do not
   handle submission.
 - App-specific forms, their CMS field selection, validation, and submission behavior
   belong in the consuming app. The ISR Contact form composes these reusable pieces
   without app-authored styling and performs its dummy navigation in the app.
-- `Radio` and radio `ChoiceChip` belong inside the exported `RadioGroup`.
-  `ChoiceChip type="checkbox"` supports independent selections through
-  `checked`/`onCheckedChange` or `defaultChecked`. Label groups with a legend or
-  `aria-label` and use `Label` for standalone radios and checkboxes.
+- `Radio` belongs inside `RadioGroup` and supports `variant="default"` for a
+  circular control or `variant="button"` for a labelled button appearance.
+  Both use the same radio behavior. `RadioGroup` owns `value`/`onValueChange`
+  or `defaultValue`, plus the form `name`, and supports `layout="stacked"`
+  (default) or wrapping `layout="inline"`. Diet style and meal filters use
+  the button appearance. Use `FormField legend="…"` for a visible group name and shared error.
+  Circular radios and checkboxes need individual native labels; button radios use
+  their children as labels. Keep labels for individual options separate from the group name.
+  `Checkbox` supports independent selections through `checked`/`onCheckedChange`
+  or `defaultChecked`.
 - `Select` exports its trigger, value, content, item, group, label, and separator
-  parts. Supply its accessible label on `SelectTrigger` and map option labels
+  parts. Use `FormField` for its visible label and error, or supply an
+  `aria-label` on `SelectTrigger` for a standalone control. Map option labels
   through the Base UI `items` prop. The popup is portaled above page content.
 - `Card` has optional header, title, description, content, action, and footer
   parts. It is a visual container; add explicit links or buttons for actions.
 - Base UI state-dependent `className` callbacks remain supported for styling
   within the design system. Apps use public variants and composition instead of
   styling overrides. Native props, ARIA attributes, and React 19 refs are forwarded.
+  Native props come from the appropriate element type. For composite controls,
+  put DOM attributes on the rendered part, such as `aria-label` on SelectTrigger.
+
+| Control              | Controlled                              | Uncontrolled     |
+| -------------------- | --------------------------------------- | ---------------- |
+| TextInput / TextArea | `value` + `onChange`                    | `defaultValue`   |
+| SearchInput          | `value` + `onChange` or `onValueChange` | `defaultValue`   |
+| Checkbox             | `checked` + `onCheckedChange`           | `defaultChecked` |
+| RadioGroup / Select  | `value` + `onValueChange`               | `defaultValue`   |
+| ToggleButton         | `pressed` + `onPressedChange`           | `defaultPressed` |
+
+Use one mode for a mounted control. Changing an uncontrolled default prop does
+not replace an edited value; the Uncontrolled stories remount when their initial
+value control changes so the fixture can be explored.
 
 ## Shared layout
 
@@ -219,7 +288,7 @@ from the repository root:
 pnpm --filter @small-bites/ui exec shadcn add COMPONENT --path src/forms --dry-run
 ```
 
-Review the dry run before removing `--dry-run`. Use `src/actions`, `src/content`,
+Review the dry run before removing `--dry-run`. Use `src/forms`, `src/content`,
 or another category when appropriate. The CLI has one default UI alias; update
 generated imports to their category paths, including imports of dependencies
 installed in another category. Adapt the source to the shared tokens, public names,

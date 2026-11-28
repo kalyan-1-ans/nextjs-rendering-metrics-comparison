@@ -3,7 +3,14 @@ import { Text } from './text'
 const meta = {
   title: 'Typography/Text',
   component: Text,
-  args: { children: 'Good food, simply put.' },
+  argTypes: {
+    children: { control: 'text' },
+    as: { control: 'select', options: ['p', 'span', 'div'] },
+    variant: { control: 'select', options: ['body', 'caption', 'eyebrow'] },
+    tone: { control: 'select', options: ['default', 'muted', 'accent', 'error'] },
+  },
+  parameters: { controls: { include: ['children', 'as', 'variant', 'tone'] } },
+  args: { children: 'Good food, simply put.', as: 'p', variant: 'body', tone: 'default' },
 } satisfies Meta<typeof Text>
 export default meta
 type Story = StoryObj<typeof meta>

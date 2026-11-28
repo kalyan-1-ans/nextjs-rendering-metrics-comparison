@@ -5,7 +5,7 @@ import { useForm } from '@tanstack/react-form'
 import { z } from 'zod'
 import { useRouter } from 'next/navigation'
 import type { getContactContent } from '@small-bites/cms-data'
-import { Button } from '@small-bites/ui/actions/button'
+import { Button } from '@small-bites/ui/forms/button'
 import { Form, FormRow } from '@small-bites/ui/forms/form'
 import { FormField } from '@small-bites/ui/forms/form-field'
 import { TextInput } from '@small-bites/ui/forms/text-input'
@@ -46,7 +46,11 @@ export function ContactForm({ copy, privacyCopy }: ContactFormProps) {
   const privacyId = `${id}-privacy`
   const schema = z.object({
     name: z.string().trim().min(1, copy.nameRequiredMessage),
-    email: z.string().trim().min(1, copy.emailRequiredMessage).pipe(z.email(copy.invalidEmailMessage)),
+    email: z
+      .string()
+      .trim()
+      .min(1, copy.emailRequiredMessage)
+      .pipe(z.email(copy.invalidEmailMessage)),
     message: z.string().trim().min(1, copy.messageRequiredMessage),
   })
   const form = useForm({
@@ -85,7 +89,8 @@ export function ContactForm({ copy, privacyCopy }: ContactFormProps) {
             <FormField
               label={copy.nameLabel}
               htmlFor={nameId}
-              error={field.state.meta.errors[0]?.message}
+              invalid={!field.state.meta.isValid}
+              errorMessage={field.state.meta.errors[0]?.message}
             >
               <TextInput
                 id={nameId}
@@ -93,12 +98,10 @@ export function ContactForm({ copy, privacyCopy }: ContactFormProps) {
                 autoComplete="name"
                 placeholder={copy.namePlaceholder}
                 required
-                size="lg"
+                controlSize="lg"
                 value={field.state.value}
                 onChange={(event) => field.handleChange(event.target.value)}
                 onBlur={field.handleBlur}
-                aria-invalid={!field.state.meta.isValid}
-                aria-describedby={!field.state.meta.isValid ? `${nameId}-error` : undefined}
               />
             </FormField>
           )}
@@ -108,7 +111,8 @@ export function ContactForm({ copy, privacyCopy }: ContactFormProps) {
             <FormField
               label={copy.emailLabel}
               htmlFor={emailId}
-              error={field.state.meta.errors[0]?.message}
+              invalid={!field.state.meta.isValid}
+              errorMessage={field.state.meta.errors[0]?.message}
             >
               <TextInput
                 id={emailId}
@@ -117,12 +121,10 @@ export function ContactForm({ copy, privacyCopy }: ContactFormProps) {
                 autoComplete="email"
                 placeholder={copy.emailPlaceholder}
                 required
-                size="lg"
+                controlSize="lg"
                 value={field.state.value}
                 onChange={(event) => field.handleChange(event.target.value)}
                 onBlur={field.handleBlur}
-                aria-invalid={!field.state.meta.isValid}
-                aria-describedby={!field.state.meta.isValid ? `${emailId}-error` : undefined}
               />
             </FormField>
           )}
@@ -133,7 +135,8 @@ export function ContactForm({ copy, privacyCopy }: ContactFormProps) {
           <FormField
             label={copy.messageLabel}
             htmlFor={messageId}
-            error={field.state.meta.errors[0]?.message}
+            invalid={!field.state.meta.isValid}
+            errorMessage={field.state.meta.errors[0]?.message}
           >
             <TextArea
               id={messageId}
@@ -141,12 +144,10 @@ export function ContactForm({ copy, privacyCopy }: ContactFormProps) {
               placeholder={copy.messagePlaceholder}
               required
               rows={5}
-              size="lg"
+              controlSize="lg"
               value={field.state.value}
               onChange={(event) => field.handleChange(event.target.value)}
               onBlur={field.handleBlur}
-              aria-invalid={!field.state.meta.isValid}
-              aria-describedby={!field.state.meta.isValid ? `${messageId}-error` : undefined}
             />
           </FormField>
         )}
@@ -156,13 +157,15 @@ export function ContactForm({ copy, privacyCopy }: ContactFormProps) {
           {(isSubmitting) => {
             const loading = isSubmitting || isActionPending || isPending
             return (
-              <Button type="submit" size="lg" loading={loading}>
+              <Button type="submit" loading={loading}>
                 {copy.submitLabel}
               </Button>
             )
           }}
         </form.Subscribe>
-        <Text id={privacyId} variant="caption" tone="muted">{privacyCopy}</Text>
+        <Text id={privacyId} variant="caption" tone="muted">
+          {privacyCopy}
+        </Text>
       </Stack>
     </Form>
   )

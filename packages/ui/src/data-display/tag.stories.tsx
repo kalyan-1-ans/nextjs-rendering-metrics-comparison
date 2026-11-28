@@ -3,6 +3,10 @@ import { Tag } from './tag'
 const meta = {
   title: 'Data display/Tag',
   component: Tag,
+  argTypes: {
+    children: { control: 'text' },
+  },
+  parameters: { controls: { include: ['children'] } },
   args: { children: 'Vegetarian' },
 } satisfies Meta<typeof Tag>
 export default meta

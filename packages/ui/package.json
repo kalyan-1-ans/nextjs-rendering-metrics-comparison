@@ -13,7 +13,6 @@
   "exports": {
     "./brand/*": "./src/brand/*.tsx",
     "./typography/*": "./src/typography/*.tsx",
-    "./actions/*": "./src/actions/*.tsx",
     "./forms/*": "./src/forms/*.tsx",
     "./content/*": "./src/content/*.tsx",
     "./data-display/*": "./src/data-display/*.tsx",

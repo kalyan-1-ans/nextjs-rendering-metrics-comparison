@@ -6,6 +6,11 @@ import { Stack } from './stack'
 const meta = {
   title: 'Shared layout/Stack',
   component: Stack,
+  argTypes: {
+    gap: { control: 'select', options: ['none', 'xs', 'sm', 'md', 'lg', 'xl'] },
+    align: { control: 'select', options: ['start', 'center', 'end', 'stretch'] },
+  },
+  parameters: { controls: { include: ['gap', 'align'] } },
   args: {
     gap: 'md',
     align: 'stretch',

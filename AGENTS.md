@@ -11,8 +11,11 @@
 
 ## Framework documentation
 
-- Use Context7 for library, framework, and API guidance, requesting the installed version. If that version is unavailable, verify differences against the installed documentation and types.
-- For Next.js work, follow the app's `AGENTS.md` and read the relevant version-matched guide in its `node_modules/next/dist/docs/` before changing code.
+- Start with repository code and documentation, installed package versions, and bundled documentation, types, and source.
+- For Next.js work, follow the app's `AGENTS.md` and read the relevant version-matched guide in its `node_modules/next/dist/docs/` before changing Next.js code.
+- Use Context7 for specific library, framework, or API questions that local evidence does not answer. Request the installed version; if unavailable, verify differences against installed documentation, types, and source.
+- Reuse documentation already read in this session unless the topic or installed version changes.
+- Routine Storybook, styling, copy, and component-owned prop changes do not require external documentation lookups unless they raise a library or framework API question.
 
 ## Validation
 
@@ -32,3 +35,24 @@
 - Do not add app-specific CSS, Sass, CSS Modules, CSS-in-JS, Tailwind utility classes, inline styles, or styling overrides through `className` or `style` props in apps.
 - App stylesheets may only import design-system styles/fonts and framework-required styles; do not define custom CSS rules or override design tokens in apps.
 - Add missing styles, tokens, component variants, and layouts to `packages/ui` first. Apps compose the design system through its public component props, children, and slots.
+- Expose component-specific configuration only when required by a current consumer, requested behavior, or concrete accessibility need. Do not expose Base UI/shadcn options merely because upstream types provide them; use Pick/Omit to restrict the public API.
+- Keep automatic behavior, such as focus retention during loading, internal. Inherit and forward native HTML/ARIA attributes, events, and refs for the appropriate element or composite part. Restrict native props only for fixed component semantics; use distinct visual prop names such as `controlSize` instead of replacing native `size`.
+- Stateful form controls must support controlled and uncontrolled usage through their value/default-value pairs (`value`/`defaultValue`, `checked`/`defaultChecked`, or `pressed`/`defaultPressed`) and preserve native change and form-reset behavior where applicable.
+- `FormField` exclusively owns `invalid`, `errorMessage`, field labels/legends, and error associations. Raw controls such as Checkbox, Radio, Select, and TextInput inherit invalid state; do not add validation-message props or render error text inside them. Use one field per independent control or related group.
+- Keep validation rules and timing in the consuming app; pass the resulting state and messages to `FormField`.
+
+## Storybook
+
+- For Storybook authoring and controls work, follow the [local story workflow](.agents/skills/storybook-stories/SKILL.md).
+- Add Controls only for props owned and consumed by the documented component's public API, including supported native attributes and slots. Keep wrapper/child props and demo-only switches in fixed fixtures, story parameters, or named stories; exclude them from Controls and prop tables. Do not add component props merely to enable a control.
+- When creating or changing a component, add or update named stories for each supported variant and meaningful state, such as default, loading, disabled, invalid, empty, and success. Cover only states the component supports.
+- Each state story must render in its intended state on initial load, without requiring clicks or control changes.
+- Controls supplement named state stories; they do not replace them. A state story may show multiple variants together when useful, such as both button variants loading.
+- Use the real component with deterministic fixtures, fixed dates, and local assets. Stories must work independently of live APIs, CMS content, and other stories.
+- Components with built-in responsive behavior must include a `Mobile` story with an explicit mobile viewport, showing that behavior on initial load. Add other viewport stories when they demonstrate distinct behavior. Use the component's own responsive styles.
+- Use [AGDS Storybook](https://design-system.agriculture.gov.au/storybook/index.html) and [Atlassian Design System](https://atlassian.design/components) as references for component states, accessibility, and interactions. Adapt patterns to our tokens and Base UI; do not copy their full APIs or add dependencies.
+- Form input stories use fixed accessible names; do not add dedicated ARIA Controls. Native ARIA attributes remain supported through the component's inherited props.
+- Add named Controlled and Uncontrolled stories for stateful controls, exposing only the active mode's value or default-value Controls.
+- Component stories must isolate the documented component with an accessible name and only required context, such as RadioGroup for Radio or Select parts. Do not wrap raw input stories in FormField.
+- Put field labels, legends, validation messages, and composed invalid states under FormField stories, with named examples for each supported input. Expose `invalid` and `errorMessage` controls only there.
+- FormField invalid-state stories must show a complete field or group with an associated, descriptive error message. Cover focused-invalid and selected-invalid combinations where meaningful; never rely on color alone.

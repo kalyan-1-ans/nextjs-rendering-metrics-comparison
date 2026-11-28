@@ -1,11 +1,12 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import { Button } from '../actions/button'
-import { TextLink } from '../actions/text-link'
+import { Radio, RadioGroup } from '../forms/radio'
+import { TextLink } from '../forms/text-link'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../forms/select'
 import { Heading } from '../typography/heading'
 import { Text } from '../typography/text'
+import { StatusMessage } from '../feedback/status-message'
 import { ContentContainer } from '../layout/content-container'
 import type { RecipeExperienceCopy, RecipeExperienceRecipe } from './recipe-experience.types'
 
@@ -41,8 +42,12 @@ export function RecipeBrowser({ home, recipes, query }: RecipeBrowserProps) {
           `${recipe.title} ${recipe.summary}`.toLocaleLowerCase().includes(normalizedQuery),
       )
       .sort((first, second) => {
-        if (sort === 'quickest') return first.cookingMinutes - second.cookingMinutes
-        if (sort === 'title') return first.title.localeCompare(second.title)
+        if (sort === 'quickest') {
+          return first.cookingMinutes - second.cookingMinutes
+        }
+        if (sort === 'title') {
+          return first.title.localeCompare(second.title)
+        }
         const dateOrder = (first.publishedAt ?? '').localeCompare(second.publishedAt ?? '')
         return sort === 'oldest' ? dateOrder : -dateOrder
       })
@@ -58,35 +63,36 @@ export function RecipeBrowser({ home, recipes, query }: RecipeBrowserProps) {
         </Heading>
         <div className="flex flex-wrap items-center gap-3">
           <Text tone="muted">{mealFilterLabel.label}</Text>
-          <div className="flex flex-wrap gap-2" role="group" aria-label={mealFilterLabel.label}>
+          <RadioGroup
+            layout="inline"
+            value={meal}
+            onValueChange={setMeal}
+            aria-label={mealFilterLabel.label}
+          >
             {mealOptions.map(([value, labelKey]) => (
-              <Button
-                key={value}
-                type="button"
-                variant="toggle"
-                aria-pressed={meal === value}
-                onClick={() => setMeal(value)}
-              >
+              <Radio key={value} variant="button" value={value}>
                 {mealFilterLabel[labelKey]}
-              </Button>
+              </Radio>
             ))}
-          </div>
+          </RadioGroup>
         </div>
         <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
-          <Text role="status" tone="muted">
+          <StatusMessage>
             {filteredRecipes.length === 1
               ? home.recipeListing.countSingularTemplate.replace('{count}', '1')
               : home.recipeListing.countPluralTemplate.replace(
                   '{count}',
                   String(filteredRecipes.length),
                 )}
-          </Text>
+          </StatusMessage>
           <label className="flex items-center gap-3 text-sm text-muted-foreground">
             <span>{home.sorting.label}</span>
             <Select
               value={sort}
               onValueChange={(value) => {
-                if (value) setSort(value as SortOption)
+                if (value) {
+                  setSort(value as SortOption)
+                }
               }}
             >
               <SelectTrigger aria-label={home.sorting.label} className="w-52">
@@ -125,7 +131,7 @@ export function RecipeBrowser({ home, recipes, query }: RecipeBrowserProps) {
             ))}
           </div>
         ) : (
-          <Text role="status" tone="muted" className="mt-8">
+          <Text tone="muted" className="mt-8">
             {home.recipeListing.emptyMessage}
           </Text>
         )}

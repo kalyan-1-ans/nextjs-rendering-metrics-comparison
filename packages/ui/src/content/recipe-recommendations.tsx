@@ -1,10 +1,12 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import { Button } from '../actions/button'
-import { TextLink } from '../actions/text-link'
+import { ToggleButton } from '../forms/toggle-button'
+import { Radio, RadioGroup } from '../forms/radio'
+import { TextLink } from '../forms/text-link'
 import { Heading } from '../typography/heading'
 import { Text } from '../typography/text'
+import { StatusMessage } from '../feedback/status-message'
 import { ContentContainer } from '../layout/content-container'
 import type { RecipeExperienceCopy, RecipeExperienceRecipe } from './recipe-experience.types'
 
@@ -59,47 +61,42 @@ export function RecipeRecommendations({ copy, recipes }: RecipeRecommendationsPr
         </Text>
         <fieldset className="space-y-3">
           <legend className="mb-3 text-sm font-medium">{copy.preferenceLabel}</legend>
-          <div className="flex flex-wrap gap-2">
+          <RadioGroup
+            layout="inline"
+            value={dietStyle}
+            onValueChange={setDietStyle}
+            aria-label={copy.preferenceLabel}
+          >
             {dietOptions.map(([value, labelKey]) => (
-              <Button
-                key={value}
-                type="button"
-                variant={dietStyle === value ? 'default' : 'outline'}
-                aria-pressed={dietStyle === value}
-                onClick={() => setDietStyle(value)}
-              >
+              <Radio key={value} variant="button" value={value}>
                 {copy[labelKey]}
-              </Button>
+              </Radio>
             ))}
-          </div>
+          </RadioGroup>
         </fieldset>
         <fieldset className="mt-5 space-y-3">
           <legend className="mb-3 text-sm font-medium">{copy.freeFromLabel}</legend>
           <div className="flex flex-wrap gap-2">
-            {freeFromOptions.map(([value, labelKey]) => {
-              const checked = freeFrom.includes(value)
-              return (
-                <Button
-                  key={value}
-                  type="button"
-                  variant={checked ? 'default' : 'outline'}
-                  aria-pressed={checked}
-                  onClick={() =>
-                    setFreeFrom((current) =>
-                      checked ? current.filter((tag) => tag !== value) : [...current, value],
-                    )
-                  }
-                >
-                  {copy[labelKey]}
-                </Button>
-              )
-            })}
+            {freeFromOptions.map(([value, labelKey]) => (
+              <ToggleButton
+                key={value}
+                pressed={freeFrom.includes(value)}
+                onPressedChange={(pressed) =>
+                  setFreeFrom((current) =>
+                    pressed ? [...current, value] : current.filter((tag) => tag !== value),
+                  )
+                }
+              >
+                {copy[labelKey]}
+              </ToggleButton>
+            ))}
           </div>
         </fieldset>
         <div className="mt-8 border-t border-border pt-6">
           <Text variant="eyebrow" tone="accent" className="mb-2">
             {copy.resultHeading}
           </Text>
+          <StatusMessage>{featuredRecipe ? '' : copy.emptyMessage}</StatusMessage>
           {featuredRecipe ? (
             <>
               <Heading size="title" className="mb-2">
@@ -110,11 +107,7 @@ export function RecipeRecommendations({ copy, recipes }: RecipeRecommendationsPr
               </Text>
               <TextLink href={`/recipes/${featuredRecipe.slug}`}>{copy.readRecipeLabel}</TextLink>
             </>
-          ) : (
-            <Text role="status" tone="muted">
-              {copy.emptyMessage}
-            </Text>
-          )}
+          ) : null}
         </div>
       </section>
     </ContentContainer>

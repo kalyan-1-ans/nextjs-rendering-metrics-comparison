@@ -1,6 +1,6 @@
 import type { ComponentProps, ReactNode } from 'react'
 import { ContentContainer } from './content-container'
-import { TextLink } from '../actions/text-link'
+import { TextLink } from '../forms/text-link'
 import type { NavigationItem } from './site-header'
 import { cn } from '#lib/utils'
 
@@ -20,7 +20,10 @@ export function SiteFooter({
   ...props
 }: SiteFooterProps) {
   return (
-    <footer className={cn('border-t border-border py-8 text-sm text-muted-foreground', className)} {...props}>
+    <footer
+      className={cn('border-t border-border py-8 text-sm text-muted-foreground', className)}
+      {...props}
+    >
       <ContentContainer>
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
           <div className="space-y-3">

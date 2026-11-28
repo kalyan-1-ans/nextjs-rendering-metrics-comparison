@@ -1,5 +1,5 @@
 import type { ComponentType, ComponentProps } from 'react'
-import { TextLink } from '../actions/text-link'
+import { TextLink } from '../forms/text-link'
 import { Divider } from './divider'
 import { Heading } from '../typography/heading'
 import { Text } from '../typography/text'

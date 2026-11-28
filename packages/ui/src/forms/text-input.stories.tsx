@@ -1,32 +1,73 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { useId, type ComponentProps } from 'react'
+import { useArgs } from 'storybook/preview-api'
 import { TextInput } from './text-input'
-import { Label } from './label'
 
-function InputExample(args: ComponentProps<typeof TextInput>) {
-  const id = useId()
-  const invalid = Boolean(args['aria-invalid'])
-  return (
-    <div className="max-w-sm space-y-3">
-      <Label htmlFor={id}>Email</Label>
-      <TextInput {...args} id={id} aria-describedby={invalid ? `${id}-error` : undefined} />
-      {invalid ? (
-        <p id={`${id}-error`} className="text-sm text-destructive">
-          Enter a valid email address.
-        </p>
-      ) : null}
-    </div>
-  )
-}
 const meta = {
-  title: 'Forms/TextInput',
+  title: 'Forms and Input/TextInput',
   component: TextInput,
-  args: { type: 'email', placeholder: 'you@example.com' },
-  render: (args) => <InputExample {...args} />,
+  argTypes: {
+    value: { control: 'text' },
+    defaultValue: { control: 'text' },
+    placeholder: { control: 'text' },
+    controlSize: { control: 'select', options: ['default', 'lg'] },
+    disabled: { control: 'boolean' },
+    readOnly: { control: 'boolean' },
+    required: { control: 'boolean' },
+    type: {
+      control: 'select',
+      options: ['text', 'email', 'password', 'search', 'tel', 'url', 'number'],
+    },
+  },
+  parameters: {
+    docs: {
+      description: {
+        component:
+          'This story isolates the control. Field labels and validation examples live in the FormField stories.',
+      },
+    },
+    controls: {
+      include: ['value', 'placeholder', 'controlSize', 'disabled', 'readOnly', 'required', 'type'],
+    },
+  },
+  args: {
+    'aria-label': 'Email',
+    value: '',
+    controlSize: 'default',
+    disabled: false,
+    readOnly: false,
+    required: false,
+    type: 'email',
+    placeholder: 'you@example.com',
+  },
+  render: function Render(args) {
+    const [, updateArgs] = useArgs()
+    return (
+      <TextInput {...args} onChange={(event) => updateArgs({ value: event.currentTarget.value })} />
+    )
+  },
 } satisfies Meta<typeof TextInput>
 export default meta
 type Story = StoryObj<typeof meta>
 export const Default: Story = {}
-export const Large: Story = { args: { size: 'lg' } }
+export const Large: Story = { args: { controlSize: 'lg' } }
 export const Disabled: Story = { args: { disabled: true } }
-export const Invalid: Story = { args: { 'aria-invalid': true } }
+export const ReadOnly: Story = { args: { readOnly: true, value: 'Example content' } }
+
+export const Controlled: Story = {}
+export const Uncontrolled: Story = {
+  args: { value: undefined, defaultValue: 'alex@example.com' },
+  parameters: {
+    controls: {
+      include: [
+        'defaultValue',
+        'placeholder',
+        'controlSize',
+        'disabled',
+        'readOnly',
+        'required',
+        'type',
+      ],
+    },
+  },
+  render: (args) => <TextInput {...args} key={String(args.defaultValue)} />,
+}

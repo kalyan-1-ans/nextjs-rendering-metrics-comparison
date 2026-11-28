@@ -3,7 +3,15 @@ import { HeroBanner } from './hero-banner'
 const meta = {
   title: 'Content/HeroBanner',
   component: HeroBanner,
-  parameters: { layout: 'fullscreen' },
+  argTypes: {
+    eyebrow: { control: 'text' },
+    heading: { control: 'text' },
+    description: { control: 'text' },
+  },
+  parameters: {
+    layout: 'fullscreen',
+    controls: { include: ['eyebrow', 'heading', 'description'] },
+  },
   args: {
     eyebrow: 'GOOD FOOD. NO FUSS.',
     heading: 'A few good things to eat.',

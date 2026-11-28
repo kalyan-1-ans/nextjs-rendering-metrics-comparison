@@ -1,21 +1,90 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { SearchIcon, ArrowRightIcon, XIcon } from 'lucide-react'
+import {
+  ArrowRightIcon,
+  CheckIcon,
+  ChevronDownIcon,
+  ChevronUpIcon,
+  Loader2Icon,
+  MinusIcon,
+  SearchIcon,
+  XIcon,
+} from 'lucide-react'
 import { Icon } from './icon'
+
+const icons = {
+  ArrowRightIcon,
+  CheckIcon,
+  ChevronDownIcon,
+  ChevronUpIcon,
+  Loader2Icon,
+  MinusIcon,
+  SearchIcon,
+  XIcon,
+}
+type IconStoryArgs = {
+  icon: keyof typeof icons
+  label: string
+  strokeWidth: number
+  absoluteStrokeWidth: boolean
+  color: string
+}
+
 const meta = {
   title: 'Brand and icons/Icon',
   component: Icon,
-  args: { icon: SearchIcon },
+  argTypes: {
+    strokeWidth: { control: { type: 'number', min: 0.5, max: 4, step: 0.25 } },
+    absoluteStrokeWidth: { control: 'boolean' },
+    color: { control: 'color' },
+    icon: {
+      options: Object.keys(icons),
+      control: 'select',
+    },
+    label: {
+      control: 'text',
+      description:
+        'Accessible name for a standalone icon. Leave empty when nearby text already describes it.',
+    },
+  },
+  parameters: {
+    controls: { include: ['icon', 'label', 'strokeWidth', 'absoluteStrokeWidth', 'color'] },
+  },
 } satisfies Meta<typeof Icon>
 export default meta
-type Story = StoryObj<typeof meta>
-export const Default: Story = {}
-export const WithAccessibleLabel: Story = { args: { label: 'Search' } }
-export const InterfaceIcons: Story = {
+
+// Controls store the icon name; the renderer resolves it to the React component.
+type Story = StoryObj<IconStoryArgs>
+export const Default: Story = {
+  args: {
+    icon: 'SearchIcon',
+    label: '',
+    strokeWidth: 2,
+    absoluteStrokeWidth: false,
+    color: '#242C26',
+  },
+  parameters: {
+    docs: {
+      source: {
+        transform: (_code: string, { args }: { args: IconStoryArgs }) => {
+          const label = args.label ? ` label={${JSON.stringify(args.label)}}` : ''
+          return `<Icon icon={${args.icon}}${label} strokeWidth={${args.strokeWidth}} absoluteStrokeWidth={${args.absoluteStrokeWidth}} color={${JSON.stringify(args.color)}} />`
+        },
+      },
+    },
+  },
+  render: ({ icon, ...args }) => <Icon icon={icons[icon]} {...args} />,
+}
+
+export const AvailableIcons: StoryObj = {
+  parameters: { controls: { disable: true } },
   render: () => (
-    <div className="flex gap-6">
-      <Icon icon={SearchIcon} label="Search" />
-      <Icon icon={ArrowRightIcon} label="Next" />
-      <Icon icon={XIcon} label="Close" />
-    </div>
+    <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {Object.entries(icons).map(([name, icon]) => (
+        <li key={name} className="flex items-center gap-3 rounded-md border p-4">
+          <Icon icon={icon} />
+          <code className="text-sm">{name}</code>
+        </li>
+      ))}
+    </ul>
   ),
 }

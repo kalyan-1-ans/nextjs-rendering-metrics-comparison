@@ -3,7 +3,10 @@ import { Heading } from '../typography/heading'
 import { Text } from '../typography/text'
 import { BrandWordmark } from '../brand/brand-wordmark'
 import { BrandIcon } from '../brand/brand-icon'
-const meta = { title: 'Foundations/Design tokens' } satisfies Meta
+const meta = {
+  title: 'Foundations/Design tokens',
+  parameters: { controls: { disable: true } },
+} satisfies Meta
 export default meta
 type Story = StoryObj<typeof meta>
 export const Colors: Story = {

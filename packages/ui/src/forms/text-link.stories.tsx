@@ -1,8 +1,18 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { TextLink } from './text-link'
 const meta = {
-  title: 'Actions/TextLink',
+  title: 'Forms and Input/TextLink',
   component: TextLink,
+  argTypes: {
+    children: { control: 'text' },
+    href: { control: 'text' },
+    target: { control: 'select', options: ['_self', '_blank'] },
+    'aria-current': {
+      control: 'select',
+      options: ['false', 'page', 'step', 'location', 'date', 'time', 'true'],
+    },
+  },
+  parameters: { controls: { include: ['children', 'href', 'target', 'aria-current'] } },
   args: { href: '#recipe', children: 'Read recommendation →' },
 } satisfies Meta<typeof TextLink>
 export default meta
