@@ -1,11 +1,8 @@
 import type { ComponentProps } from 'react'
-import { cn } from '#lib/utils'
-import { labelClasses } from '#lib/label-styles'
+import { LabelBase } from '../lib/label-base'
 
-export type LabelProps = ComponentProps<'label'>
+export type LabelProps = Omit<ComponentProps<'label'>, 'className'>
 
-export function Label({ className, htmlFor, ...props }: LabelProps) {
-  return (
-    <label data-slot="label" htmlFor={htmlFor} className={cn(labelClasses, className)} {...props} />
-  )
+export function Label(props: LabelProps) {
+  return <LabelBase {...props} />
 }

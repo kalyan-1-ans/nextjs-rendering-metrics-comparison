@@ -111,7 +111,7 @@ function FieldExample({
       )
   }
 
-  const validationProps = { invalid, errorMessage, className: 'max-w-sm' }
+  const validationProps = { invalid, errorMessage }
   if (kind === 'checkbox') {
     return <FormField {...validationProps}>{control}</FormField>
   }
@@ -154,11 +154,13 @@ const meta = {
     errorMessage: 'Enter a valid email address.',
   },
   render: (args, { parameters }) => (
-    <FieldExample
-      {...args}
-      kind={parameters.fieldControl}
-      selected={parameters.selected === true}
-    />
+    <div className="max-w-sm">
+      <FieldExample
+        {...args}
+        kind={parameters.fieldControl}
+        selected={parameters.selected === true}
+      />
+    </div>
   ),
 } satisfies Meta<typeof FormField>
 export default meta

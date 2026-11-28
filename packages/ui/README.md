@@ -112,8 +112,8 @@ usage stay in the API documentation. Native attributes remain supported without
 dedicated ARIA Controls.
 
 - `HeroBanner` receives `eyebrow`, `heading`, and `description`, preserving line breaks.
-  It uses the green inset panel and 54px heading on larger screens, and a plain
-  introduction with a 32px heading on mobile. Apps supply only the copy.
+  It keeps its green panel and light text across viewport sizes, with a 32px
+  heading below 640px and a 54px heading on larger screens. Apps supply only the copy.
 - `BrandWordmark` accepts a string as `children` for CMS-managed branding, with
   the existing Small Bites text as its default.
 - `SiteLogo` always combines `BrandIcon` and `BrandWordmark`, including their
@@ -252,9 +252,10 @@ dedicated ARIA Controls.
   `SelectTrigger` id or give the trigger an
   `aria-label`. `FormField` can optionally supply its label and error. Map option labels
   through the Base UI `items` prop. The popup is portaled above page content.
-- Base UI state-dependent `className` callbacks remain supported for styling
-  within the design system. Apps use public variants and composition instead of
-  styling overrides. Native props, ARIA attributes, and React 19 refs are forwarded.
+- Public component props omit `className`, including inherited native and Base UI
+  props. Apps use semantic variants, layout props, and composition. Private
+  implementations in `src/lib/` retain class merging for design-system composition
+  and are not package entry points. Native props, ARIA attributes, and React 19 refs are forwarded.
   Native props come from the appropriate element type. For composite controls,
   put DOM attributes on the rendered part, such as `aria-label` on SelectTrigger.
 

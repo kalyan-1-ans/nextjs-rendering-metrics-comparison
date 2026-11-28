@@ -12,7 +12,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'The main introduction for a landing page. It uses a green inset panel and larger heading from 640px, and a plain introduction with smaller typography and spacing on mobile.',
+          'The main introduction for a landing page. It keeps its green panel and light text across viewport sizes, with a 32px heading below 640px and a 54px heading on larger screens.',
       },
     },
     layout: 'fullscreen',

@@ -1,7 +1,6 @@
 import type { ComponentProps } from 'react'
-import { Heading } from '../typography/heading'
-import { Text } from '../typography/text'
-import { cn } from '#lib/utils'
+import { HeadingBase as Heading } from '../lib/heading-base'
+import { TextBase as Text } from '../lib/text-base'
 
 export type ContentSectionData = {
   heading: string
@@ -12,22 +11,16 @@ type ContentSectionContent =
   | { section: ContentSectionData; heading?: never; paragraphs?: never }
   | { section?: never; heading: string; paragraphs: readonly string[] }
 
-export type ContentSectionProps = Omit<ComponentProps<'section'>, 'children'> &
+export type ContentSectionProps = Omit<ComponentProps<'section'>, 'children' | 'className'> &
   ContentSectionContent
 
-export function ContentSection({
-  section,
-  heading,
-  paragraphs,
-  className,
-  ...props
-}: ContentSectionProps) {
+export function ContentSection({ section, heading, paragraphs, ...props }: ContentSectionProps) {
   const content: ContentSectionData = section ?? {
     heading,
     paragraphs: paragraphs.map((text) => ({ text })),
   }
   return (
-    <section className={cn('flex flex-col gap-3 break-words', className)} {...props}>
+    <section className="flex flex-col gap-3 break-words" {...props}>
       <Heading
         as="h2"
         className="text-[22px] leading-7 text-wrap sm:text-section sm:leading-[1.25]"

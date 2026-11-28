@@ -18,8 +18,14 @@ const meta = {
     layout: 'fullscreen',
     controls: { include: ['children', 'as', 'width'] },
   },
+  decorators: [
+    (Story) => (
+      <div className="bg-muted py-8">
+        <Story />
+      </div>
+    ),
+  ],
   args: {
-    className: 'bg-muted py-8',
     children: 'A centered content area with responsive gutters.',
   },
 } satisfies Meta<typeof ContentContainer>

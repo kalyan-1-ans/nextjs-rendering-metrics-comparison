@@ -1,19 +1,13 @@
 import type { ComponentProps } from 'react'
-import { cn } from '#lib/utils'
 
-export type BrandWordmarkProps = Omit<ComponentProps<'span'>, 'children'> & { children?: string }
+export type BrandWordmarkProps = Omit<ComponentProps<'span'>, 'children' | 'className'> & {
+  children?: string
+}
 
-export function BrandWordmark({
-  children = 'Small bites.',
-  className,
-  ...props
-}: BrandWordmarkProps) {
+export function BrandWordmark({ children = 'Small bites.', ...props }: BrandWordmarkProps) {
   return (
     <span
-      className={cn(
-        'whitespace-nowrap font-serif text-2xl leading-tight text-foreground',
-        className,
-      )}
+      className="whitespace-nowrap font-serif text-2xl leading-tight text-foreground"
       {...props}
     >
       {children}

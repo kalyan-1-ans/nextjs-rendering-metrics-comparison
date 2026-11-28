@@ -5,6 +5,7 @@ import type { Metadata } from 'next'
 import { cacheLife } from 'next/cache'
 import { getHomeContent, getHomeRecipes, getSiteSettings } from '@small-bites/cms-data'
 import { HeroBanner } from '@small-bites/ui/content/hero-banner'
+import { PageContent } from '@small-bites/ui/layout/page-content'
 import { RecipeExperience } from '@/components/recipe-experience'
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -18,11 +19,22 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function Home() {
   cacheLife('max')
-  const [home, recipes] = await Promise.all([getHomeContent(), getHomeRecipes()])
+  const [home, recipes, settings] = await Promise.all([
+    getHomeContent(),
+    getHomeRecipes(),
+    getSiteSettings(),
+  ])
+  const serverRenderedAt = new Date().toISOString()
+
   return (
-    <>
+    <PageContent
+      createdAt={home.createdAt ?? undefined}
+      updatedAt={home.updatedAt ?? undefined}
+      serverRenderedAt={serverRenderedAt}
+      timestampLabels={settings.timestamps}
+    >
       <HeroBanner {...home.hero} />
       <RecipeExperience home={home} recipes={recipes} />
-    </>
+    </PageContent>
   )
 }

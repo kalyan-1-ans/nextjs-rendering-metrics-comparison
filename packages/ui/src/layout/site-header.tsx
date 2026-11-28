@@ -1,14 +1,13 @@
 import type { ComponentProps, ComponentType, ReactNode } from 'react'
 import { SiteLogo } from '../brand/site-logo'
 import { SkipLink } from '../accessibility/skip-link'
-import { ContentContainer } from './content-container'
-import { cn } from '#lib/utils'
+import { ContentContainerBase as ContentContainer } from '../lib/content-container-base'
 
 export interface NavigationItem {
   label: string
   href: string
 }
-export type SiteHeaderProps = ComponentProps<'header'> & {
+export type SiteHeaderProps = Omit<ComponentProps<'header'>, 'className'> & {
   links: readonly NavigationItem[]
   currentHref?: string
   homeHref?: string
@@ -28,11 +27,10 @@ export function SiteHeader({
   navigationLabel = 'Main navigation',
   skipLinkLabel = 'Skip to main content',
   mainContentId = 'main-content',
-  className,
   ...props
 }: SiteHeaderProps) {
   return (
-    <header className={cn('border-b border-border py-6 sm:py-8', className)} {...props}>
+    <header className="border-b border-border py-6 sm:py-8" {...props}>
       <SkipLink href={`#${mainContentId}`}>{skipLinkLabel}</SkipLink>
       <ContentContainer className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
         <Link href={homeHref} className="flex shrink-0 items-center">

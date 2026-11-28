@@ -1,7 +1,6 @@
 import type { ComponentProps } from 'react'
-import { cn } from '#lib/utils'
 
-export type PageTimestampsProps = ComponentProps<'dl'> & {
+export type PageTimestampsProps = Omit<ComponentProps<'dl'>, 'className'> & {
   createdAt?: string
   updatedAt?: string
   serverRenderedAt?: string
@@ -19,7 +18,6 @@ export function PageTimestamps({
   updatedAt,
   serverRenderedAt,
   labels,
-  className,
   ...props
 }: PageTimestampsProps) {
   const entries = [
@@ -35,10 +33,7 @@ export function PageTimestamps({
   }
   return (
     <dl
-      className={cn(
-        'flex flex-wrap gap-x-6 gap-y-2 text-xs leading-relaxed text-muted-foreground',
-        className,
-      )}
+      className="flex flex-wrap gap-x-6 gap-y-2 text-xs leading-relaxed text-muted-foreground"
       {...props}
     >
       {entries.map(({ label, value }) => (

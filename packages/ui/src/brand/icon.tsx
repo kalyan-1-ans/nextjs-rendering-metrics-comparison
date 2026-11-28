@@ -1,15 +1,14 @@
 import type { LucideIcon, LucideProps } from 'lucide-react'
-import { cn } from '#lib/utils'
 
-export type IconProps = LucideProps & { icon: LucideIcon; label?: string }
+export type IconProps = Omit<LucideProps, 'className'> & { icon: LucideIcon; label?: string }
 
-export function Icon({ icon: Glyph, label, className, ...props }: IconProps) {
+export function Icon({ icon: Glyph, label, ...props }: IconProps) {
   return (
     <Glyph
       aria-hidden={label ? undefined : true}
       role={label ? 'img' : undefined}
       aria-label={label}
-      className={cn('size-4 shrink-0', className)}
+      className="size-4 shrink-0"
       {...props}
     />
   )

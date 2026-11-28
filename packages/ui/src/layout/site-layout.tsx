@@ -1,5 +1,4 @@
 import type { ComponentProps, ReactNode } from 'react'
-import { cn } from '#lib/utils'
 import { SiteLogo } from '../brand/site-logo'
 import { SiteHeader, type SiteHeaderProps } from './site-header'
 import { SiteFooter, type SiteFooterProps } from './site-footer'
@@ -16,7 +15,7 @@ export type SiteLayoutData = {
   }
 }
 
-export type SiteLayoutProps = ComponentProps<'div'> &
+export type SiteLayoutProps = Omit<ComponentProps<'div'>, 'className'> &
   Pick<SiteHeaderProps, 'currentHref' | 'linkComponent' | 'mainContentId'> & {
     site: SiteLayoutData
     children: ReactNode
@@ -28,11 +27,10 @@ export function SiteLayout({
   linkComponent,
   children,
   mainContentId = 'main-content',
-  className,
   ...props
 }: SiteLayoutProps) {
   return (
-    <div className={cn('flex min-h-svh flex-col', className)} {...props}>
+    <div className="flex min-h-svh flex-col" {...props}>
       <SiteHeader
         links={site.navigation.links}
         currentHref={currentHref}

@@ -1,6 +1,5 @@
 import { createElement, type ComponentProps } from 'react'
 import { cva, type VariantProps } from 'class-variance-authority'
-import { cn } from '#lib/utils'
 
 const stackVariants = cva('flex', {
   variants: {
@@ -59,7 +58,7 @@ const stackVariants = cva('flex', {
 
 type StackElement = 'div' | 'article' | 'section' | 'header' | 'aside' | 'label'
 
-export type StackProps<Tag extends StackElement = 'div'> = ComponentProps<Tag> &
+export type StackProps<Tag extends StackElement = 'div'> = Omit<ComponentProps<Tag>, 'className'> &
   VariantProps<typeof stackVariants> & { as?: Tag }
 
 export function Stack<Tag extends StackElement = 'div'>({
@@ -73,24 +72,20 @@ export function Stack<Tag extends StackElement = 'div'>({
   divider,
   paddingTop,
   paddingBlock,
-  className,
   ...props
 }: StackProps<Tag>) {
   return createElement(as ?? 'div', {
     ...props,
-    className: cn(
-      stackVariants({
-        gap,
-        align,
-        direction,
-        justify,
-        surface,
-        padding,
-        divider,
-        paddingTop,
-        paddingBlock,
-      }),
-      className,
-    ),
+    className: stackVariants({
+      gap,
+      align,
+      direction,
+      justify,
+      surface,
+      padding,
+      divider,
+      paddingTop,
+      paddingBlock,
+    }),
   })
 }

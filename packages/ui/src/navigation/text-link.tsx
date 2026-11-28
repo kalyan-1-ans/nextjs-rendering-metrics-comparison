@@ -1,23 +1,14 @@
 import type { ComponentProps, ComponentType } from 'react'
-import { cn } from '#lib/utils'
 
-export type TextLinkProps = ComponentProps<'a'> & {
+export type TextLinkProps = Omit<ComponentProps<'a'>, 'className'> & {
   href: string
   linkComponent?: 'a' | ComponentType<ComponentProps<'a'> & { href: string }>
 }
 
-export function TextLink({
-  children,
-  className,
-  linkComponent: Link = 'a',
-  ...props
-}: TextLinkProps) {
+export function TextLink({ children, linkComponent: Link = 'a', ...props }: TextLinkProps) {
   return (
     <Link
-      className={cn(
-        'text-primary no-underline decoration-primary/40 underline-offset-4 transition-colors hover:underline hover:decoration-primary',
-        className,
-      )}
+      className="text-primary no-underline decoration-primary/40 underline-offset-4 transition-colors hover:underline hover:decoration-primary"
       {...props}
     >
       {children}

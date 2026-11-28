@@ -4,7 +4,6 @@ import type { ReactNode } from 'react'
 import { Radio as RadioPrimitive } from '@base-ui/react/radio'
 import { RadioGroup as RadioGroupPrimitive } from '@base-ui/react/radio-group'
 import { cva, type VariantProps } from 'class-variance-authority'
-import { mergeClassNames } from '#lib/utils'
 import type { ResponsiveValue } from '#lib/responsive'
 
 const radioGroupVariants = cva('', {
@@ -42,7 +41,10 @@ export type RadioOption<Value = string> = {
   disabled?: boolean
 }
 
-export type RadioGroupProps<Value = string> = Omit<RadioGroupPrimitive.Props<Value>, 'children'> &
+export type RadioGroupProps<Value = string> = Omit<
+  RadioGroupPrimitive.Props<Value>,
+  'children' | 'className'
+> &
   VariantProps<typeof radioGroupVariants> &
   VariantProps<typeof radioVariants> & {
     options: readonly RadioOption<Value>[]
@@ -52,7 +54,6 @@ export type RadioGroupProps<Value = string> = Omit<RadioGroupPrimitive.Props<Val
 
 function RadioGroup<Value = string>({
   options,
-  className,
   layout = 'stacked',
   variant = 'default',
   optionWidth = 'content',
@@ -66,7 +67,7 @@ function RadioGroup<Value = string>({
     <RadioGroupPrimitive
       data-slot="radio-group"
       data-layout={layout}
-      className={mergeClassNames(radioGroupVariants({ layout }), className)}
+      className={radioGroupVariants({ layout })}
       {...props}
     >
       {options.map(({ value, label, disabled }) => (

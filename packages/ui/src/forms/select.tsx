@@ -2,7 +2,7 @@
 
 import * as React from 'react'
 import { Select as SelectPrimitive } from '@base-ui/react/select'
-import { cn, mergeClassNames } from '#lib/utils'
+import { cn } from '#lib/utils'
 import { ChevronDownIcon, CheckIcon, ChevronUpIcon } from 'lucide-react'
 import { cva } from 'class-variance-authority'
 import type { ResponsiveValue } from '#lib/responsive'
@@ -18,23 +18,13 @@ function Select<Value, Multiple extends boolean | undefined = false>(
   return <SelectPrimitive.Root<Value, Multiple> {...props} />
 }
 
-function SelectGroup({ className, ...props }: SelectPrimitive.Group.Props) {
-  return (
-    <SelectPrimitive.Group
-      data-slot="select-group"
-      className={mergeClassNames('scroll-my-1 p-1', className)}
-      {...props}
-    />
-  )
+function SelectGroup(props: Omit<SelectPrimitive.Group.Props, 'className'>) {
+  return <SelectPrimitive.Group data-slot="select-group" className="scroll-my-1 p-1" {...props} />
 }
 
-function SelectValue({ className, ...props }: SelectPrimitive.Value.Props) {
+function SelectValue(props: Omit<SelectPrimitive.Value.Props, 'className'>) {
   return (
-    <SelectPrimitive.Value
-      data-slot="select-value"
-      className={mergeClassNames('flex flex-1 text-left', className)}
-      {...props}
-    />
+    <SelectPrimitive.Value data-slot="select-value" className="flex flex-1 text-left" {...props} />
   )
 }
 
@@ -45,21 +35,18 @@ const triggerWidthVariants = cva('', {
   },
 })
 
-export type SelectTriggerProps = SelectPrimitive.Trigger.Props & {
+export type SelectTriggerProps = Omit<SelectPrimitive.Trigger.Props, 'className'> & {
   /** Defaults to content width. The standard width is 13rem; sm starts at 640px. */
   width?: ResponsiveValue<'content' | 'standard'>
 }
 
-function SelectTrigger({ className, children, width = 'content', ...props }: SelectTriggerProps) {
+function SelectTrigger({ children, width = 'content', ...props }: SelectTriggerProps) {
   return (
     <SelectPrimitive.Trigger
       data-slot="select-trigger"
-      className={mergeClassNames(
-        cn(
-          "flex h-11 w-fit items-center justify-between gap-1.5 rounded-lg border border-input bg-transparent py-2 pr-2 pl-2.5 text-sm whitespace-nowrap transition-colors outline-none select-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive data-invalid:border-destructive data-placeholder:text-muted-foreground *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5 dark:bg-input/30 dark:hover:bg-input/50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-          triggerWidthVariants(typeof width === 'string' ? { base: width } : width),
-        ),
-        className,
+      className={cn(
+        "flex h-11 w-fit items-center justify-between gap-1.5 rounded-lg border border-input bg-transparent py-2 pr-2 pl-2.5 text-sm whitespace-nowrap transition-colors outline-none select-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive data-invalid:border-destructive data-placeholder:text-muted-foreground *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5 dark:bg-input/30 dark:hover:bg-input/50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        triggerWidthVariants(typeof width === 'string' ? { base: width } : width),
       )}
       {...props}
     >
@@ -72,7 +59,6 @@ function SelectTrigger({ className, children, width = 'content', ...props }: Sel
 }
 
 function SelectContent({
-  className,
   children,
   side = 'bottom',
   sideOffset = 4,
@@ -80,7 +66,7 @@ function SelectContent({
   alignOffset = 0,
   alignItemWithTrigger = true,
   ...props
-}: SelectPrimitive.Popup.Props &
+}: Omit<SelectPrimitive.Popup.Props, 'className'> &
   Pick<
     SelectPrimitive.Positioner.Props,
     'align' | 'alignOffset' | 'side' | 'sideOffset' | 'alignItemWithTrigger'
@@ -98,10 +84,7 @@ function SelectContent({
         <SelectPrimitive.Popup
           data-slot="select-content"
           data-align-trigger={alignItemWithTrigger}
-          className={mergeClassNames(
-            'relative isolate z-50 max-h-(--available-height) w-(--anchor-width) min-w-36 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-lg bg-popover text-popover-foreground shadow-md ring-1 ring-foreground/10 duration-100 data-[align-trigger=true]:animate-none data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95',
-            className,
-          )}
+          className="relative isolate z-50 max-h-(--available-height) w-(--anchor-width) min-w-36 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-lg bg-popover text-popover-foreground shadow-md ring-1 ring-foreground/10 duration-100 data-[align-trigger=true]:animate-none data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95"
           {...props}
         >
           <SelectScrollUpButton />
@@ -113,24 +96,23 @@ function SelectContent({
   )
 }
 
-function SelectLabel({ className, ...props }: SelectPrimitive.GroupLabel.Props) {
+function SelectLabel(props: Omit<SelectPrimitive.GroupLabel.Props, 'className'>) {
   return (
     <SelectPrimitive.GroupLabel
       data-slot="select-label"
-      className={mergeClassNames('px-1.5 py-1 text-xs text-muted-foreground', className)}
+      className="px-1.5 py-1 text-xs text-muted-foreground"
       {...props}
     />
   )
 }
 
-function SelectItem({ className, children, ...props }: SelectPrimitive.Item.Props) {
+function SelectItem({ children, ...props }: Omit<SelectPrimitive.Item.Props, 'className'>) {
   return (
     <SelectPrimitive.Item
       data-slot="select-item"
-      className={mergeClassNames(
-        "relative flex w-full cursor-default items-center gap-1.5 rounded-md py-1 pr-8 pl-1.5 text-sm outline-hidden select-none focus:bg-accent focus:text-accent-foreground data-highlighted:bg-accent data-highlighted:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2",
-        className,
-      )}
+      className={
+        "relative flex w-full cursor-default items-center gap-1.5 rounded-md py-1 pr-8 pl-1.5 text-sm outline-hidden select-none focus:bg-accent focus:text-accent-foreground data-highlighted:bg-accent data-highlighted:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2"
+      }
       {...props}
     >
       <SelectPrimitive.ItemText className="flex flex-1 shrink-0 gap-2 whitespace-nowrap">
@@ -147,27 +129,25 @@ function SelectItem({ className, children, ...props }: SelectPrimitive.Item.Prop
   )
 }
 
-function SelectSeparator({ className, ...props }: SelectPrimitive.Separator.Props) {
+function SelectSeparator(props: Omit<SelectPrimitive.Separator.Props, 'className'>) {
   return (
     <SelectPrimitive.Separator
       data-slot="select-separator"
-      className={mergeClassNames('pointer-events-none -mx-1 my-1 h-px bg-border', className)}
+      className="pointer-events-none -mx-1 my-1 h-px bg-border"
       {...props}
     />
   )
 }
 
 function SelectScrollUpButton({
-  className,
   ...props
-}: React.ComponentProps<typeof SelectPrimitive.ScrollUpArrow>) {
+}: Omit<React.ComponentProps<typeof SelectPrimitive.ScrollUpArrow>, 'className'>) {
   return (
     <SelectPrimitive.ScrollUpArrow
       data-slot="select-scroll-up-button"
-      className={mergeClassNames(
-        "top-0 z-10 flex w-full cursor-default items-center justify-center bg-popover py-1 [&_svg:not([class*='size-'])]:size-4",
-        className,
-      )}
+      className={
+        "top-0 z-10 flex w-full cursor-default items-center justify-center bg-popover py-1 [&_svg:not([class*='size-'])]:size-4"
+      }
       {...props}
     >
       <ChevronUpIcon />
@@ -176,16 +156,14 @@ function SelectScrollUpButton({
 }
 
 function SelectScrollDownButton({
-  className,
   ...props
-}: React.ComponentProps<typeof SelectPrimitive.ScrollDownArrow>) {
+}: Omit<React.ComponentProps<typeof SelectPrimitive.ScrollDownArrow>, 'className'>) {
   return (
     <SelectPrimitive.ScrollDownArrow
       data-slot="select-scroll-down-button"
-      className={mergeClassNames(
-        "bottom-0 z-10 flex w-full cursor-default items-center justify-center bg-popover py-1 [&_svg:not([class*='size-'])]:size-4",
-        className,
-      )}
+      className={
+        "bottom-0 z-10 flex w-full cursor-default items-center justify-center bg-popover py-1 [&_svg:not([class*='size-'])]:size-4"
+      }
       {...props}
     >
       <ChevronDownIcon />

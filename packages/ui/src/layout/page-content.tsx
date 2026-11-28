@@ -1,6 +1,6 @@
-import { ContentContainer, type ContentContainerProps } from './content-container'
+import type { ContentContainerProps } from './content-container'
+import { ContentContainerBase as ContentContainer } from '../lib/content-container-base'
 import { PageTimestamps, type PageTimestampsProps } from '../data-display/page-timestamps'
-import { cn } from '#lib/utils'
 
 export type PageContentProps = ContentContainerProps &
   Pick<PageTimestampsProps, 'createdAt' | 'updatedAt'> & {
@@ -18,11 +18,10 @@ export function PageContent({
   updatedAt,
   serverRenderedAt,
   timestampLabels,
-  className,
   ...props
 }: PageContentProps) {
   return (
-    <ContentContainer className={cn('pb-6', className)} {...props}>
+    <ContentContainer className="pb-6" {...props}>
       <div className="flex min-h-[35.25rem] flex-col gap-7 pt-8 pb-10 sm:min-h-[46.5rem] sm:gap-9.5 sm:pt-15 sm:pb-16">
         {children}
       </div>

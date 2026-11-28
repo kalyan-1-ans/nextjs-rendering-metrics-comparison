@@ -2,9 +2,8 @@ import type { ComponentProps, ReactNode } from 'react'
 import { ContentContainer } from './content-container'
 import { TextLink } from '../navigation/text-link'
 import type { NavigationItem } from './site-header'
-import { cn } from '#lib/utils'
 
-export type SiteFooterProps = ComponentProps<'footer'> & {
+export type SiteFooterProps = Omit<ComponentProps<'footer'>, 'className'> & {
   tagline: ReactNode
   copyright: ReactNode
   links?: readonly NavigationItem[]
@@ -16,14 +15,10 @@ export function SiteFooter({
   copyright,
   links = [],
   navigationLabel = 'Footer navigation',
-  className,
   ...props
 }: SiteFooterProps) {
   return (
-    <footer
-      className={cn('border-t border-border py-8 text-sm text-muted-foreground', className)}
-      {...props}
-    >
+    <footer className="border-t border-border py-8 text-sm text-muted-foreground" {...props}>
       <ContentContainer>
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
           <div className="space-y-3">

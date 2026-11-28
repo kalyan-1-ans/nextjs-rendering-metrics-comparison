@@ -1,13 +1,9 @@
 import type { ComponentProps } from 'react'
-import { cn } from '#lib/utils'
 
-export function Tag({ className, ...props }: ComponentProps<'span'>) {
+export function Tag(props: Omit<ComponentProps<'span'>, 'className'>) {
   return (
     <span
-      className={cn(
-        'inline-flex items-center rounded-[4px] bg-muted px-2 py-0.5 text-xs leading-5 text-muted-foreground',
-        className,
-      )}
+      className="inline-flex items-center rounded-[4px] bg-muted px-2 py-0.5 text-xs leading-5 text-muted-foreground"
       {...props}
     />
   )

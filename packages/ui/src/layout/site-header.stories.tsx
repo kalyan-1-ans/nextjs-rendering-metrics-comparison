@@ -56,8 +56,8 @@ function HeaderExample(args: ComponentProps<typeof SiteHeader>) {
   return (
     <>
       <SiteHeader {...args} />
-      <ContentContainer as="main" id={id} tabIndex={-1} className="py-8">
-        Main content
+      <ContentContainer as="main" id={id} tabIndex={-1}>
+        <div className="py-8">Main content</div>
       </ContentContainer>
     </>
   )

@@ -1,9 +1,8 @@
 import type { ComponentProps } from 'react'
-import { Heading } from '../typography/heading'
-import { Text } from '../typography/text'
-import { cn } from '#lib/utils'
+import { HeadingBase as Heading } from '../lib/heading-base'
+import { TextBase as Text } from '../lib/text-base'
 
-export type PageIntroductionProps = ComponentProps<'header'> & {
+export type PageIntroductionProps = Omit<ComponentProps<'header'>, 'className'> & {
   eyebrow: string
   heading: string
   description: string
@@ -13,11 +12,10 @@ export function PageIntroduction({
   eyebrow,
   heading,
   description,
-  className,
   ...props
 }: PageIntroductionProps) {
   return (
-    <header className={cn('flex flex-col gap-4.5 break-words', className)} {...props}>
+    <header className="flex flex-col gap-4.5 break-words" {...props}>
       <Text
         variant="eyebrow"
         tone="accent"

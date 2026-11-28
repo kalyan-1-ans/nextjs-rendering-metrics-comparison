@@ -2,11 +2,10 @@
 
 import { useEffect, useRef, useState, type ComponentProps } from 'react'
 import { SearchIcon, XIcon } from 'lucide-react'
-import { TextInput } from './text-input'
-import { IconButton } from './icon-button'
-import { cn } from '#lib/utils'
+import { TextInputBase as TextInput } from '../lib/text-input-base'
+import { IconButtonBase as IconButton } from '../lib/icon-button-base'
 
-export type SearchInputProps = Omit<ComponentProps<'input'>, 'type'> & {
+export type SearchInputProps = Omit<ComponentProps<'input'>, 'type' | 'className'> & {
   onValueChange?: (value: string) => void
   clearLabel?: string
 }
@@ -17,7 +16,6 @@ export function SearchInput({
   onValueChange,
   onChange,
   clearLabel = 'Clear search',
-  className,
   ref,
   disabled,
   readOnly,
@@ -76,7 +74,7 @@ export function SearchInput({
         form={form}
         disabled={disabled}
         readOnly={readOnly}
-        className={cn('pr-12 pl-10 [&::-webkit-search-cancel-button]:appearance-none', className)}
+        className="pr-12 pl-10 [&::-webkit-search-cancel-button]:appearance-none"
         onChange={(event) => {
           const nextValue = event.currentTarget.value
           if (!isControlled) {
