@@ -13,20 +13,22 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@hookform/resolvers": "7.0.9",
     "@small-bites/cms-data": "workspace:*",
     "@small-bites/ui": "workspace:*",
-    "@tanstack/react-form": "1.33.5",
     "next": "16.4.6",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "react-hook-form": "7.92.0",
     "server-only": "0.0.1",
     "zod": "4.6.7"
   },
   "devDependencies": {
+    "@small-bites/cms-types": "workspace:*",
     "@tailwindcss/postcss": "4.3.5",
-    "tailwindcss": "4.3.5",
     "@types/node": "^24.19.2",
     "@types/react": "^19.3.1",
-    "@types/react-dom": "^19.3.0"
+    "@types/react-dom": "^19.3.0",
+    "tailwindcss": "4.3.5"
   }
 }

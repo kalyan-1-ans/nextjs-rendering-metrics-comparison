@@ -8,7 +8,7 @@ import { getContactContent } from '@small-bites/cms-data'
 import { PageIntroduction } from '@small-bites/ui/content/page-introduction'
 import { PageContent } from '@small-bites/ui/layout/page-content'
 import { SiteLayout } from '@small-bites/ui/layout/site-layout'
-import { ContactForm } from '../../components/contact-form'
+import { ContactForm } from './_components/contact-form'
 
 export async function generateMetadata(): Promise<Metadata> {
   cacheLife('max')

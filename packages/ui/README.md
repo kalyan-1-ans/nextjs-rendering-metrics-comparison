@@ -198,7 +198,7 @@ dedicated ARIA Controls.
   Invalid controls retain normal content colors and show a red border plus an
   explanatory red message. Focus keeps its visible ring; selected choices retain
   their selected indicator. Validation schemas, timing, and focus management stay
-  in the app; the UI package has no TanStack Form or Zod dependency.
+  in the app; the UI package has no React Hook Form or Zod dependency.
   TextInput and SearchInput each have one fixed 44px height and preserve native
   numeric `size`. TextArea has one standard
   appearance and preserves native `rows`, `cols`, and vertical resizing.

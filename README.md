@@ -16,7 +16,7 @@ mean it has been installed or configured yet.
 | --- | --- |
 | Monorepo | pnpm |
 | Framework | Next.js 16, React 19, Vite |
-| Forms, state, and caching | TanStack Form, Zod, TanStack Query (React Query), Zustand, Next.js Cache Components |
+| Forms, state, and caching | React Hook Form, Zod, TanStack Query (React Query), Zustand, Next.js Cache Components |
 | CMS | Payload CMS |
 | Database | PostgreSQL |
 | UI | Tailwind CSS v4, Base UI, shadcn/ui |

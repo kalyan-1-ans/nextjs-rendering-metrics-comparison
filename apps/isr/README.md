@@ -72,19 +72,23 @@ The Contact page reads `site-settings` and `contact-page` through
 `getContactContent()`. It renders the CMS introduction, field labels/placeholders,
 submit label, and privacy copy. Name and email appear side by side on larger
 screens and stack on mobile. The message field uses the shared `TextArea` atom.
-The Contact form itself lives in `src/components/contact-form.tsx`; it composes
+The Contact form itself lives in `src/app/contact/_components/contact-form.tsx`; it composes
 the shared `Form`, `FormField`, layout, and control atoms. Field selection and
 dummy submission behavior belong to the app; styling stays in the UI package.
-Submitting a valid form dispatches its name, email, and message through React
-`useActionState` to `src/app/contact/_lib/contact.action.ts`. The dummy Server
-Action waits 500ms and returns `{ success: true, data }`. The frontend navigates
+Submitting a valid form awaits `src/app/contact/_lib/contact.action.ts` from
+React Hook Form's async submit handler. The form and Server Action share the Zod schema
+in `src/app/contact/_lib/contact.schema.ts`; the form supplies CMS validation messages.
+The action validates untrusted input before waiting 500ms and returning
+`{ success: true, data }` with trimmed values. Invalid input returns `{ success: false }`.
+The frontend navigates
 to `/contact/confirmation` only after receiving success. Data is received by the
-app server and returned in action state; nothing is saved or delivered.
-TanStack Form and Zod validate on submit: name/message must contain non-whitespace text, and email
+app server and returned in the action result; nothing is saved or delivered.
+React Hook Form and the Zod resolver validate on submit: name/message must contain non-whitespace text, and email
 must be present and valid. `noValidate` disables browser validation popups so the
 CMS-managed messages appear inline through `FormField`. Controls are marked
-`aria-invalid` and linked to their error text. Invalid submissions focus the first
-invalid control in name/email/message order after the inline errors render.
+`aria-invalid` and linked to their error text. Server validation failures and request
+failures display the CMS-managed form error message without navigating. Validation
+runs only on submit, and invalid submissions focus the first invalid control.
 The submit button uses the shared loading state while validating, awaiting the
 Server Action, or navigating. Actual message delivery remains unimplemented.
 

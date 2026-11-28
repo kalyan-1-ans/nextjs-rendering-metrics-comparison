@@ -17,6 +17,10 @@
 - Reuse documentation already read in this session unless the topic or installed version changes.
 - Routine Storybook, styling, copy, and component-owned prop changes do not require external documentation lookups unless they raise a library or framework API question.
 
+## React
+
+- Prefer standalone `startTransition` over `useTransition` when pending state is not needed. Use `useTransition` only when the component consumes its `isPending` state.
+
 ## Validation
 
 - Rely on the CMS schema and generated types for required content. Do not duplicate schema validation with field-by-field presence checks, defensive optional chaining, or fallback content unless handling a known runtime case.

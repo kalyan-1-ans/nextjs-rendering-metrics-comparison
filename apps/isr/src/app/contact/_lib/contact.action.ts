@@ -1,22 +1,18 @@
 'use server'
 
 import { setTimeout as delay } from 'node:timers/promises'
+import { createContactSchema, type ContactData } from './contact.schema'
 
-export interface ContactData {
-  name: string
-  email: string
-  message: string
-}
+const schema = createContactSchema()
 
-export interface ContactActionState {
-  success: boolean
-  data: ContactData | null
-}
+export type ContactActionResult = { success: true; data: ContactData } | { success: false }
 
-export async function submitContact(
-  _previousState: ContactActionState,
-  data: ContactData,
-): Promise<ContactActionState> {
+export async function submitContact(data: unknown): Promise<ContactActionResult> {
+  const result = schema.safeParse(data)
+  if (!result.success) {
+    return { success: false }
+  }
+
   await delay(500)
-  return { success: true, data }
+  return { success: true, data: result.data }
 }
