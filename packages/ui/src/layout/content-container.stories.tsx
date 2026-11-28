@@ -12,7 +12,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Centers content within the content or wide maximum width. Side gutters are 24px on mobile and 32px from 640px; use it to align sections across a page.',
+          'Centers content within the content or wide maximum width. Side gutters are 16px on mobile and 32px from 640px. Nested containers reuse the outer mobile gutter instead of adding padding; use it to align sections across a page.',
       },
     },
     layout: 'fullscreen',
@@ -33,3 +33,12 @@ export default meta
 type Story = StoryObj<typeof meta>
 export const Default: Story = {}
 export const Wide: Story = { args: { width: 'wide' } }
+export const Nested: Story = {
+  decorators: [
+    (Story) => (
+      <ContentContainer>
+        <Story />
+      </ContentContainer>
+    ),
+  ],
+}

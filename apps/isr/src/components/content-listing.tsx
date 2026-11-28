@@ -1,9 +1,10 @@
 import { useId, type ComponentProps, type ReactNode } from 'react'
+import Link from 'next/link'
+import { RecipeTeaser } from '@small-bites/ui/content/recipe-teaser'
 import { ContentContainer } from '@small-bites/ui/layout/content-container'
 import { Stack } from '@small-bites/ui/layout/stack'
 import { Heading } from '@small-bites/ui/typography/heading'
 import { Text } from '@small-bites/ui/typography/text'
-import { TextLink } from '@small-bites/ui/navigation/text-link'
 import { StatusMessage } from '@small-bites/ui/feedback/status-message'
 
 export type ContentListingItem = {
@@ -57,29 +58,19 @@ export function ContentListing({
           </Stack>
         </Stack>
         {items.length ? (
-          <Stack gap="none" divider="top">
+          <Stack gap="md">
             {items.map((item) => (
-              <Stack
-                as="article"
+              <RecipeTeaser
                 id={item.anchorId}
                 key={item.id}
-                divider="bottom"
-                paddingBlock="row"
-                gap="compact"
-              >
-                <Stack gap="xs">
-                  <Stack gap="compact">
-                    <Text variant="eyebrow" tone="accent">
-                      {item.metadata}
-                    </Text>
-                    <Heading size="title">{item.heading}</Heading>
-                  </Stack>
-                  <Text tone="muted" measure="wide">
-                    {item.description}
-                  </Text>
-                </Stack>
-                <TextLink href={item.href}>{item.linkLabel}</TextLink>
-              </Stack>
+                eyebrow={item.metadata}
+                heading={item.heading}
+                headingAs="h3"
+                description={item.description}
+                href={item.href}
+                linkLabel={item.linkLabel}
+                linkComponent={Link}
+              />
             ))}
           </Stack>
         ) : (

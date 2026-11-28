@@ -12,7 +12,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'The main introduction for a landing page. It keeps its green panel and light text across viewport sizes, with a 32px heading below 640px and a 54px heading on larger screens.',
+          'The main introduction for a landing page. It keeps its green panel and light text across viewport sizes. Below 640px, the heading is 32px with 24px horizontal and 32px vertical panel padding. Larger screens use a 54px heading with 44px horizontal and 48px vertical padding.',
       },
     },
     layout: 'fullscreen',

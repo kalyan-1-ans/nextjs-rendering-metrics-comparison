@@ -11,7 +11,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A page body container with responsive section spacing, vertical padding, and built-in page timestamps. Supply the render time; created and updated dates are shown when available. It inherits the shared content width and gutters from ContentContainer.',
+          'A page body container with 24px gaps between items below 640px and 38px on larger screens, responsive vertical padding, and built-in page timestamps. Supply the render time; created and updated dates are shown when available. It inherits the shared content width and 16px mobile gutters from ContentContainer. Nested content containers reuse this mobile gutter.',
       },
     },
     layout: 'fullscreen',

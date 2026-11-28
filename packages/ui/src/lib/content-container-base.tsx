@@ -16,7 +16,7 @@ export function ContentContainerBase({
   return (
     <Tag
       className={cn(
-        'mx-auto w-full px-6 sm:px-8',
+        'mx-auto w-full px-4 max-sm:[[data-slot=content-container]_&]:px-0 sm:px-8',
         divider && 'border-t border-border',
         paddingBlock === 'section' && 'pt-8 pb-12',
         width === 'wide'
@@ -25,6 +25,7 @@ export function ContentContainerBase({
         className,
       )}
       {...props}
+      data-slot="content-container"
     />
   )
 }

@@ -15,9 +15,9 @@ const stackVariants = cva('flex', {
       controls: 'gap-4',
       field: 'gap-5',
       md: 'gap-6',
-      section: 'gap-7 sm:gap-9.5',
+      section: 'gap-6 sm:gap-9.5',
       lg: 'gap-8',
-      xl: 'gap-12 sm:gap-16',
+      xl: 'gap-8 sm:gap-16',
     },
     align: {
       start: 'items-start',

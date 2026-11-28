@@ -11,7 +11,7 @@ export type HeroBannerProps = {
 export function HeroBanner({ eyebrow, heading, description }: HeroBannerProps) {
   return (
     <ContentContainer as="section">
-      <div className="flex flex-col items-start gap-5 break-words bg-primary px-11 py-12 text-primary-foreground">
+      <div className="flex flex-col items-start gap-5 break-words bg-primary px-6 py-8 text-primary-foreground sm:px-11 sm:py-12">
         <Text
           variant="eyebrow"
           className="w-full text-[11px] leading-[18px] font-normal tracking-[0.12em] text-primary-foreground"
