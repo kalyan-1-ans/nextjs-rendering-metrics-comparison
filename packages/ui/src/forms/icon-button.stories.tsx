@@ -20,9 +20,6 @@ const meta = {
   args: {
     'aria-label': 'Search recipes',
     children: 'search',
-    variant: 'default',
-    disabled: false,
-    loading: false,
   },
   parameters: {
     docs: {

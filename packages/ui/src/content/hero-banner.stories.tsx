@@ -1,4 +1,3 @@
-import { mobileViewport } from '../../.storybook/viewports'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { HeroBanner } from './hero-banner'
 const meta = {
@@ -29,18 +28,6 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 export const Default: Story = {}
-export const Mobile: Story = {
-  ...mobileViewport,
-  parameters: {
-    ...mobileViewport.parameters,
-    docs: {
-      description: {
-        story:
-          'The green desktop panel becomes a plain introduction with smaller mobile typography and spacing.',
-      },
-    },
-  },
-}
 export const LongContent: Story = {
   args: {
     heading: 'Simple food for the days when you need a little inspiration.',

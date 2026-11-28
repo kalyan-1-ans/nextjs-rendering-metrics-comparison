@@ -18,7 +18,7 @@ const meta = {
     },
     controls: { include: ['children', 'as', 'variant', 'tone'] },
   },
-  args: { children: 'Good food, simply put.', as: 'p', variant: 'body', tone: 'default' },
+  args: { children: 'Good food, simply put.' },
 } satisfies Meta<typeof Text>
 export default meta
 type Story = StoryObj<typeof meta>

@@ -1,4 +1,3 @@
-import { mobileViewport } from '../../.storybook/viewports'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Heading } from './heading'
 const meta = {
@@ -18,7 +17,7 @@ const meta = {
     },
     controls: { include: ['children', 'as', 'size'] },
   },
-  args: { children: 'A few good things to eat.', as: 'h2', size: 'section' },
+  args: { children: 'A few good things to eat.' },
 } satisfies Meta<typeof Heading>
 export default meta
 type Story = StoryObj<typeof meta>
@@ -29,16 +28,3 @@ export const Page: Story = {
   args: { as: 'h1', size: 'page', children: 'Good food. A little less overthinking.' },
 }
 export const Card: Story = { args: { as: 'h3', size: 'card' } }
-
-export const Mobile: Story = {
-  ...mobileViewport,
-  args: { size: 'hero', as: 'h1' },
-  parameters: {
-    ...mobileViewport.parameters,
-    docs: {
-      description: {
-        story: 'The hero heading uses 32px type on mobile and grows to 54px from 640px.',
-      },
-    },
-  },
-}

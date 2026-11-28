@@ -39,7 +39,7 @@ const meta = {
     layout: 'fullscreen',
     controls: { include: ['header', 'children', 'footer', 'mainContentId'] },
   },
-  args: { header: 'shown', children: 'hero', footer: 'shown', mainContentId: 'main-content' },
+  args: { header: 'shown', children: 'hero', footer: 'shown' },
   argTypes: {
     header: {
       control: 'select',

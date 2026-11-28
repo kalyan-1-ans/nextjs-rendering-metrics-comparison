@@ -1,4 +1,3 @@
-import { mobileViewport } from '../../.storybook/viewports'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Heading } from '../typography/heading'
 import { Text } from '../typography/text'
@@ -21,8 +20,6 @@ const meta = {
     controls: { include: ['gap', 'align'] },
   },
   args: {
-    gap: 'md',
-    align: 'stretch',
     children: (
       <>
         <Heading>Good food, simply put.</Heading>
@@ -36,14 +33,3 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {}
 export const SmallGap: Story = { args: { gap: 'sm' } }
 export const Centered: Story = { args: { align: 'center' } }
-
-export const Mobile: Story = {
-  ...mobileViewport,
-  args: { gap: 'xl' },
-  parameters: {
-    ...mobileViewport.parameters,
-    docs: {
-      description: { story: 'The xl gap is 48px on mobile instead of the 64px desktop gap.' },
-    },
-  },
-}

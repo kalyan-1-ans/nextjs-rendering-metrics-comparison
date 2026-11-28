@@ -2,7 +2,8 @@
 
 import { useMemo, useState } from 'react'
 import { ToggleButton } from '../forms/toggle-button'
-import { Radio, RadioGroup } from '../forms/radio'
+import { FormField } from '../forms/form-field'
+import { RadioGroup } from '../forms/radio-group'
 import { TextLink } from '../forms/text-link'
 import { Heading } from '../typography/heading'
 import { Text } from '../typography/text'
@@ -59,21 +60,15 @@ export function RecipeRecommendations({ copy, recipes }: RecipeRecommendationsPr
         <Text tone="muted" className="mb-6">
           {copy.description}
         </Text>
-        <fieldset className="space-y-3">
-          <legend className="mb-3 text-sm font-medium">{copy.preferenceLabel}</legend>
+        <FormField legend={copy.preferenceLabel}>
           <RadioGroup
             layout="inline"
+            variant="button"
+            options={dietOptions.map(([value, labelKey]) => ({ value, label: copy[labelKey] }))}
             value={dietStyle}
             onValueChange={setDietStyle}
-            aria-label={copy.preferenceLabel}
-          >
-            {dietOptions.map(([value, labelKey]) => (
-              <Radio key={value} variant="button" value={value}>
-                {copy[labelKey]}
-              </Radio>
-            ))}
-          </RadioGroup>
-        </fieldset>
+          />
+        </FormField>
         <fieldset className="mt-5 space-y-3">
           <legend className="mb-3 text-sm font-medium">{copy.freeFromLabel}</legend>
           <div className="flex flex-wrap gap-2">

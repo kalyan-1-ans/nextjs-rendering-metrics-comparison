@@ -35,11 +35,13 @@
 - Do not add app-specific CSS, Sass, CSS Modules, CSS-in-JS, Tailwind utility classes, inline styles, or styling overrides through `className` or `style` props in apps.
 - App stylesheets may only import design-system styles/fonts and framework-required styles; do not define custom CSS rules or override design tokens in apps.
 - Add missing styles, tokens, component variants, and layouts to `packages/ui` first. Apps compose the design system through its public component props, children, and slots.
+- Keep appearance, layout, and width independent. When a component needs configurable responsive sizing, use a scalar or `{ base, sm? }` through the shared `ResponsiveValue` type; implement breakpoints in CSS inside `packages/ui`, avoid device-specific booleans such as `fullWidthOnMobile`, and document a component-appropriate default. See [responsive sizing](packages/ui/README.md#responsive-sizing).
 - Expose component-specific configuration only when required by a current consumer, requested behavior, or concrete accessibility need. Do not expose Base UI/shadcn options merely because upstream types provide them; use Pick/Omit to restrict the public API.
 - Keep automatic behavior, such as focus retention during loading, internal. Inherit and forward native HTML/ARIA attributes, events, and refs for the appropriate element or composite part. Restrict native props only for fixed component semantics; use distinct visual prop names such as `controlSize` instead of replacing native `size`.
 - Stateful form controls must support controlled and uncontrolled usage through their value/default-value pairs (`value`/`defaultValue`, `checked`/`defaultChecked`, or `pressed`/`defaultPressed`) and preserve native change and form-reset behavior where applicable.
-- `FormField` exclusively owns `invalid`, `errorMessage`, field labels/legends, and error associations. Raw controls such as Checkbox, Radio, Select, and TextInput inherit invalid state; do not add validation-message props or render error text inside them. Use one field per independent control or related group.
-- Keep validation rules and timing in the consuming app; pass the resulting state and messages to `FormField`.
+- Inputs must work without `FormField`. Checkbox owns its option label through children; RadioGroup owns its option labels. Other inputs support the public `Label` component or native ARIA naming. Keep group legends separate from individual option labels.
+- `FormField` is optional composition for labels/legends, `invalid`, `errorMessage`, and error associations. Allow already labeled controls without a second label. Controls inherit field validation when present and forward native ARIA attributes independently; keep validation messages out of raw controls. Use one field per independent control or related group when composing field validation.
+- Keep validation rules and timing in the consuming app; when using `FormField`, pass the resulting state and messages to it.
 
 ## Storybook
 
@@ -51,10 +53,10 @@
 - Do not add dedicated focused-state stories or force focus with story setup or `autoFocus`; check keyboard focus through regular stories.
 - Controls supplement named state stories; they do not replace them. A state story may show multiple variants together when useful, such as both button variants loading.
 - Use the real component with deterministic fixtures, fixed dates, and local assets. Stories must work independently of live APIs, CMS content, and other stories.
-- Components with built-in responsive behavior must include a `Mobile` story with an explicit mobile viewport, showing that behavior on initial load. Add other viewport stories when they demonstrate distinct behavior. Use the component's own responsive styles.
+- Add a `Mobile` story only when it demonstrates a responsive layout change, such as different columns, stacking, option widths, or navigation arrangement. Typography, colors, spacing, control heights, and ordinary text wrapping alone do not justify a viewport story. Use an explicit mobile viewport and the component's own responsive styles so the layout change appears on initial load.
 - Use [AGDS Storybook](https://design-system.agriculture.gov.au/storybook/index.html) and [Atlassian Design System](https://atlassian.design/components) as references for component states, accessibility, and interactions. Adapt patterns to our tokens and Base UI; do not copy their full APIs or add dependencies.
 - Form input stories use fixed accessible names; do not add dedicated ARIA Controls. Native ARIA attributes remain supported through the component's inherited props.
 - Do not add separate stories for behavior-only or implementation modes such as controlled/uncontrolled, or read-only states with no distinct styling. Keep those APIs supported and documented; use existing stories and Controls to explore them.
-- Component stories must isolate the documented component with an accessible name and only required context, such as RadioGroup for Radio or Select parts. Do not wrap raw input stories in FormField.
-- Put field labels, legends, validation messages, and composed invalid states under FormField stories, with named examples for each supported input. Expose `invalid` and `errorMessage` controls only there.
+- Component stories must isolate the documented component with an accessible name and only required context, such as Select parts. Document control-owned labels with their controls and standalone labeling with Label; do not require FormField in raw-input stories.
+- Put field composition, legends, validation messages, and composed invalid states under FormField stories, with named examples for each supported input. Expose field `invalid` and `errorMessage` controls only there.
 - FormField invalid-state stories must show a complete field or group with an associated, descriptive error message. Cover selected-invalid combinations where meaningful; never rely on color alone.

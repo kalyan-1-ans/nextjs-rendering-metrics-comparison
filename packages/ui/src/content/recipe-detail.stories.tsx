@@ -1,4 +1,3 @@
-import { mobileViewport } from '../../.storybook/viewports'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import type { ComponentProps } from 'react'
 import { RecipeDetail } from './recipe-detail'
@@ -45,16 +44,3 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {}
 export const WithoutTip: Story = { args: { recipe: { ...detailRecipe, tip: null } } }
 export const WithoutRecommendation: Story = { args: { recommendation: undefined } }
-
-export const Mobile: Story = {
-  ...mobileViewport,
-  parameters: {
-    ...mobileViewport.parameters,
-    docs: {
-      description: {
-        story:
-          'Recipe sections use mobile gutters, typography, and spacing throughout the composed page.',
-      },
-    },
-  },
-}

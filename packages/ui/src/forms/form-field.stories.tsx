@@ -1,4 +1,3 @@
-import { mobileViewport } from '../../.storybook/viewports'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useId, useState, type ReactNode } from 'react'
 import { FormField, type FormFieldProps } from './form-field'
@@ -6,9 +5,8 @@ import { TextInput } from './text-input'
 import { TextArea } from './text-area'
 import { SearchInput } from './search-input'
 import { Checkbox } from './checkbox'
-import { Radio, RadioGroup } from './radio'
+import { RadioGroup } from './radio-group'
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from './select'
-import { ChoiceLabel } from '../lib/choice-label'
 
 type FieldKind =
   | 'textInput'
@@ -46,19 +44,21 @@ function FieldExample({
       )
       break
     case 'checkbox':
-      control = <Checkbox id={id} name="preference" required />
+      control = (
+        <Checkbox id={id} name="terms" required defaultChecked={selected}>
+          I agree to the terms
+        </Checkbox>
+      )
       break
     case 'checkboxGroup':
       control = (
         <>
-          <ChoiceLabel>
-            <Checkbox name="diet" value="dairy-free" />
+          <Checkbox name="diet" value="dairy-free">
             Dairy-free
-          </ChoiceLabel>
-          <ChoiceLabel>
-            <Checkbox name="diet" value="gluten-free" />
+          </Checkbox>
+          <Checkbox name="diet" value="gluten-free">
             Gluten-free
-          </ChoiceLabel>
+          </Checkbox>
         </>
       )
       break
@@ -67,32 +67,15 @@ function FieldExample({
       const variant = kind === 'radioButtons' ? 'button' : 'default'
       control = (
         <RadioGroup
+          options={[
+            { value: 'any', label: 'Any diet' },
+            { value: 'vegetarian', label: 'Vegetarian' },
+          ]}
           name={`${id}-diet`}
           defaultValue={selected ? 'any' : ''}
+          variant={variant}
           layout={variant === 'button' ? 'inline' : 'stacked'}
-        >
-          {variant === 'button' ? (
-            <>
-              <Radio variant="button" value="any">
-                Any diet
-              </Radio>
-              <Radio variant="button" value="vegetarian">
-                Vegetarian
-              </Radio>
-            </>
-          ) : (
-            <>
-              <ChoiceLabel>
-                <Radio value="any" />
-                Any diet
-              </ChoiceLabel>
-              <ChoiceLabel>
-                <Radio value="vegetarian" />
-                Vegetarian
-              </ChoiceLabel>
-            </>
-          )}
-        </RadioGroup>
+        />
       )
       break
     }
@@ -129,9 +112,12 @@ function FieldExample({
   }
 
   const validationProps = { invalid, errorMessage, className: 'max-w-sm' }
+  if (kind === 'checkbox') {
+    return <FormField {...validationProps}>{control}</FormField>
+  }
   if (kind === 'checkboxGroup' || kind === 'radioGroup' || kind === 'radioButtons') {
     return (
-      <FormField {...validationProps} legend={legend}>
+      <FormField {...validationProps} legend={legend ?? null}>
         {control}
       </FormField>
     )
@@ -157,7 +143,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Connects a visible label or group legend, its controls, and an optional error message. Use label and htmlFor for one input or legend for related choices; labels are slightly larger on mobile.',
+          'Optional field composition for controls, validation, and error associations. Use label and htmlFor to add a visible input label, or legend for a related group. Omit both when a control already has its own label, such as Checkbox children. Controls also work independently with Label or an accessible name.',
       },
     },
   },
@@ -199,12 +185,23 @@ export const InvalidSearchInput: Story = {
 }
 
 export const CheckboxField: Story = {
-  args: { label: 'I agree to the terms', errorMessage: 'You must agree to the terms to continue.' },
-  parameters: { fieldControl: 'checkbox' },
+  args: {
+    label: undefined,
+    htmlFor: undefined,
+    errorMessage: 'You must agree to the terms to continue.',
+  },
+  parameters: {
+    fieldControl: 'checkbox',
+    controls: { include: ['invalid', 'errorMessage'] },
+  },
 }
 export const InvalidCheckbox: Story = {
   ...CheckboxField,
   args: { ...CheckboxField.args, invalid: true },
+}
+export const SelectedInvalidCheckbox: Story = {
+  ...InvalidCheckbox,
+  parameters: { ...InvalidCheckbox.parameters, selected: true },
 }
 
 const groupControls = { controls: { include: ['legend', 'invalid', 'errorMessage'] } }
@@ -227,6 +224,10 @@ export const InvalidRadioGroup: Story = {
   args: { ...RadioGroupField.args, invalid: true },
   parameters: { ...RadioGroupField.parameters, selected: false },
 }
+export const SelectedInvalidRadioGroup: Story = {
+  ...InvalidRadioGroup,
+  parameters: { ...RadioGroupField.parameters, selected: true },
+}
 export const RadioButtonsField: Story = {
   ...RadioGroupField,
   parameters: { ...RadioGroupField.parameters, fieldControl: 'radioButtons' },
@@ -244,17 +245,4 @@ export const InvalidSelect: Story = {
   ...SelectField,
   args: { ...SelectField.args, invalid: true },
   parameters: { ...SelectField.parameters, selected: false },
-}
-
-export const Mobile: Story = {
-  ...mobileViewport,
-  parameters: {
-    ...mobileViewport.parameters,
-    docs: {
-      description: {
-        story:
-          'The field label uses the larger mobile type size while keeping its input and message associations.',
-      },
-    },
-  },
 }

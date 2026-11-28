@@ -9,7 +9,7 @@ import {
   SearchIcon,
   XIcon,
 } from 'lucide-react'
-import { Icon } from './icon'
+import { Icon, type IconProps } from './icon'
 
 const icons = {
   ArrowRightIcon,
@@ -21,12 +21,8 @@ const icons = {
   SearchIcon,
   XIcon,
 }
-type IconStoryArgs = {
+type IconStoryArgs = Pick<IconProps, 'label' | 'strokeWidth' | 'absoluteStrokeWidth' | 'color'> & {
   icon: keyof typeof icons
-  label: string
-  strokeWidth: number
-  absoluteStrokeWidth: boolean
-  color: string
 }
 
 const meta = {
@@ -63,17 +59,21 @@ type Story = StoryObj<IconStoryArgs>
 export const Default: Story = {
   args: {
     icon: 'SearchIcon',
-    label: '',
-    strokeWidth: 2,
-    absoluteStrokeWidth: false,
-    color: '#242C26',
   },
   parameters: {
     docs: {
       source: {
         transform: (_code: string, { args }: { args: IconStoryArgs }) => {
-          const label = args.label ? ` label={${JSON.stringify(args.label)}}` : ''
-          return `<Icon icon={${args.icon}}${label} strokeWidth={${args.strokeWidth}} absoluteStrokeWidth={${args.absoluteStrokeWidth}} color={${JSON.stringify(args.color)}} />`
+          const attributes = Object.entries({
+            label: args.label,
+            strokeWidth: args.strokeWidth,
+            absoluteStrokeWidth: args.absoluteStrokeWidth,
+            color: args.color,
+          })
+            .filter(([, value]) => value !== undefined)
+            .map(([name, value]) => ` ${name}={${JSON.stringify(value)}}`)
+            .join('')
+          return `<Icon icon={${args.icon}}${attributes} />`
         },
       },
     },

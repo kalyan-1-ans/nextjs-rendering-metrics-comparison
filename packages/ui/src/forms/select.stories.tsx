@@ -43,8 +43,6 @@ const meta = {
   component: Select,
   args: {
     value: 'newest',
-    disabled: false,
-    required: false,
     name: 'sort',
     items: [
       { value: 'newest', label: 'Newest first' },
@@ -66,7 +64,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A custom selection control composed from a root, trigger, value, and popup parts. The root owns selection and items; put accessible names on the trigger and use FormField for visible labels and errors.',
+          'A custom selection control composed from a root, trigger, value, and popup parts. The root owns selection and items. Associate Label with the trigger id or give the trigger an accessible name; FormField is optional for field labels and validation.',
       },
     },
     controls: { include: ['value', 'disabled', 'required', 'name', 'items'] },

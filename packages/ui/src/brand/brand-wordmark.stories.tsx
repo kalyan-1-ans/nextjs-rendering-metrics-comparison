@@ -3,7 +3,6 @@ import { BrandWordmark } from './brand-wordmark'
 const meta = {
   title: 'Brand and icons/BrandWordmark',
   component: BrandWordmark,
-  args: { children: 'Small bites.' },
   parameters: {
     docs: {
       description: {

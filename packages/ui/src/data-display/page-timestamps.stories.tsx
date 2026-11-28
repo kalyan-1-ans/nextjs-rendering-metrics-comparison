@@ -20,7 +20,6 @@ const meta = {
     controls: { include: ['createdAt', 'updatedAt', 'renderedAt', 'labels'] },
   },
   args: {
-    labels: { created: 'Created', updated: 'Updated', rendered: 'Rendered' },
     createdAt: '2026-11-20T00:00:00Z',
     updatedAt: '2026-11-24T04:30:00Z',
     renderedAt: '2026-11-25T05:00:00Z',

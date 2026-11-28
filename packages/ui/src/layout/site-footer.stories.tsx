@@ -21,8 +21,6 @@ const meta = {
     navigationLabel: { control: 'text' },
   },
   args: {
-    links: [],
-    navigationLabel: 'Footer navigation',
     tagline: 'Small bites. Good food, simply put.',
     copyright: 'A little food blog · 2026',
   },

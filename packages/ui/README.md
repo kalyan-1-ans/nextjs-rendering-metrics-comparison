@@ -86,7 +86,7 @@ Source folders, public import paths, and Storybook use functional categories:
 | --------------- | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Brand and icons | `brand/`         | `SiteLogo`, `BrandWordmark`, `BrandIcon`, `Icon`                                                                                                                        |
 | Typography      | `typography/`    | `Heading`, `Text`                                                                                                                                                       |
-| Forms and Input | `forms/`         | `Button`, `IconButton`, `ToggleButton`, `TextLink`, `Form`, `FormRow`, `FormField`, `TextInput`, `TextArea`, `SearchInput`, `Select`, `Radio`, `RadioGroup`, `Checkbox` |
+| Forms and Input | `forms/`         | `Button`, `IconButton`, `ToggleButton`, `TextLink`, `Form`, `FormRow`, `FormField`, `Label`, `TextInput`, `TextArea`, `SearchInput`, `Select`, `RadioGroup`, `Checkbox` |
 | Content         | `content/`       | `Card`, `Divider`, `HeroBanner`, `PageIntroduction`, `TextSection`                                                                                                      |
 | Data display    | `data-display/`  | `Tag`, `PageTimestamps`                                                                                                                                                 |
 | Feedback        | `feedback/`      | `Skeleton`, `Spinner`, `StatusMessage`                                                                                                                                  |
@@ -100,9 +100,9 @@ by these category paths. There is no `Atoms` group in Storybook.
 
 Storybook Controls describe the documented component's public props. Wrappers,
 child components, and demo fixtures use fixed examples or story parameters.
-For example, RadioGroup owns `layout`; Radio does not. Select trigger sizing
-appears in the Small story, and IconButton chooses icons through its `children`
-slot. Controls for validation state and error messages belong to FormField.
+For example, RadioGroup owns `options`, `layout`, and `variant`. Select trigger
+sizing appears in the Small story, and IconButton chooses icons through its
+`children` slot. Controls for validation state and error messages belong to FormField.
 Form input stories keep accessible names in fixed fixtures. Named stories cover
 meaningful visual differences; behavior-only modes such as controlled/uncontrolled
 usage stay in the API documentation. Native attributes remain supported without
@@ -150,29 +150,40 @@ dedicated ARIA Controls.
   use the same change callbacks; clearing restores input focus. Uncontrolled
   values follow native form resets. Its input type is always `search`. Supply a
   visible label or `aria-label`. Search queries and suggestions belong to the app.
-- `FormField` owns visible labels and error messages. Use `label` and `htmlFor`
-  for one control, or `legend` for a related group rendered as a native fieldset.
+- Every input works without `FormField`. `Checkbox` takes its option label as
+  children, and `RadioGroup` labels each option from its `options` array. Use
+  the public `Label` with matching `htmlFor`/`id` for `TextInput`, `TextArea`,
+  `SearchInput`, or a `SelectTrigger`. Native `aria-label` and `aria-labelledby`
+  remain available when appropriate. Label forwards native attributes and refs.
+
+  ```tsx
+  <Label htmlFor="email">Email address</Label>
+  <TextInput id="email" name="email" type="email" />
+
+  <Checkbox name="terms">I agree to the terms</Checkbox>
+  ```
+
+- `FormField` is optional field composition. It can supply a `label` and
+  `htmlFor` for one control, or a `legend` for a related group rendered as a
+  native fieldset. Omit the label when the control already supplies its own.
   Its `invalid` state and `errorMessage` are associated with Base UI controls
   automatically, including `TextInput`, `TextArea`, `SearchInput`, `Select`,
   `RadioGroup`, and `Checkbox`. An error message implies invalid state unless
   `invalid={false}` explicitly hides it. Apps do not need to repeat error IDs,
   `aria-invalid`, or `aria-describedby`; additional native ARIA descriptions are
-  preserved. Raw controls have no `errorMessage` prop and do not render validation
-  messages. Give each independent control its own field; related choices share
-  one `FormField legend="…"` and one error message. Label styling is private to
-  the UI package. In Storybook, edit validation props in the FormField stories;
-  raw-control stories render the control with an accessible name and only its
-  required context. They do not use FormField. Field labels and validation states
-  for every supported input are captured under FormField stories.
+  preserved. Raw controls do not render validation messages. When composing
+  validation, give each independent control its own field; related choices can
+  share one `FormField legend="…"` and one error message. Each labeled Checkbox
+  automatically isolates its Base UI label association inside a field, including
+  groups. In Storybook, control-owned labels appear with their controls; field
+  composition and validation appear under FormField.
 
   ```tsx
   <FormField
-    label="I agree to the terms"
-    htmlFor="terms"
     invalid={Boolean(error)}
     errorMessage={error}
   >
-    <Checkbox id="terms" />
+    <Checkbox name="terms">I agree to the terms</Checkbox>
   </FormField>
   ```
 
@@ -193,19 +204,27 @@ dedicated ARIA Controls.
 - App-specific forms, their CMS field selection, validation, and submission behavior
   belong in the consuming app. The ISR Contact form composes these reusable pieces
   without app-authored styling and performs its dummy navigation in the app.
-- `Radio` belongs inside `RadioGroup` and supports `variant="default"` for a
-  circular control or `variant="button"` for a labelled button appearance.
-  Both use the same radio behavior. `RadioGroup` owns `value`/`onValueChange`
-  or `defaultValue`, plus the form `name`, and supports `layout="stacked"`
-  (default) or wrapping `layout="inline"`. Diet style and meal filters use
-  the button appearance. Use `FormField legend="…"` for a visible group name and shared error.
-  Circular radios and checkboxes need individual native labels; button radios use
-  their children as labels. Keep labels for individual options separate from the group name.
-  `Checkbox` supports independent selections through `checked`/`onCheckedChange`
-  or `defaultChecked`.
+- `RadioGroup` is the single public radio component. Pass an `options` array of
+  `{ value, label, disabled? }` objects; it renders each option with its label.
+  Use `variant="default"` for bordered rectangular options with circular
+  indicators and a green selected state, or `variant="button"` for compact
+  selectable pills. Both variants default to `optionWidth="content"` on every
+  screen. Set `optionWidth="full"` to fill each row, or
+  `optionWidth={{ base: 'full', sm: 'content' }}` for full width below 640px and
+  content width on larger screens. Width is independent of variant and layout.
+  The group owns `value`/`onValueChange` or `defaultValue`, the form `name`,
+  and `layout="stacked"` (default) or wrapping
+  `layout="inline"`. Diet style and meal filters use the button appearance.
+  Compose it inside `FormField legend="…"` for a visible group name and shared
+  error, or provide an `aria-label` for a standalone group.
+- `Checkbox` supports independent selections through `checked`/`onCheckedChange`
+  or `defaultChecked`, preserving native change and form-reset behavior. Children
+  render a visible label beside the control; clicking the label toggles it. Long
+  labels wrap beside the box. Native props, events, refs, and input refs remain on
+  the Base UI control. Without children, supply a Label or native ARIA name.
 - `Select` exports its trigger, value, content, item, group, label, and separator
-  parts. Use `FormField` for its visible label and error, or supply an
-  `aria-label` on `SelectTrigger` for a standalone control. Map option labels
+  parts. Associate `Label` with the `SelectTrigger` id or give the trigger an
+  `aria-label`. `FormField` can optionally supply its label and error. Map option labels
   through the Base UI `items` prop. The popup is portaled above page content.
 - `Card` has optional header, title, description, content, action, and footer
   parts. It is a visual container; add explicit links or buttons for actions.
@@ -226,6 +245,22 @@ dedicated ARIA Controls.
 Use one mode for a mounted control. Changing an uncontrolled default prop does
 not replace an edited value. Both modes are supported without separate visual
 stories when their rendered appearance is the same.
+
+## Responsive sizing
+
+Keep configurable sizing separate from appearance and layout. Use a scalar for
+one value on every screen, or `{ base, sm? }` when it changes at a breakpoint.
+The shared `ResponsiveValue` type lives in `src/lib/responsive.ts`: `base` is
+required, and `sm` overrides it from Tailwind's 640px breakpoint. Omitting `sm`
+keeps the base value on larger screens. Implement these changes with CSS inside
+this package, keeping the same DOM and form state across viewport changes.
+
+Expose responsive sizing only when a consumer needs it, with semantic values
+and a documented default appropriate to the component. RadioGroup's
+`optionWidth` accepts `content` (default) or `full` for both appearances. This
+lets compact serving choices retain their width while food preferences can
+fill mobile rows. Other components adopt the same API pattern when needed;
+their existing sizing behavior remains component-owned.
 
 ## Shared layout
 

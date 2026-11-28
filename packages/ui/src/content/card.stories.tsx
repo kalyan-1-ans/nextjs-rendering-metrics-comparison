@@ -46,7 +46,7 @@ const meta = {
   title: 'Content/Card',
   component: Card,
   subcomponents: { CardHeader, CardTitle, CardDescription, CardContent, CardAction, CardFooter },
-  args: { size: 'default', children: 'default' },
+  args: { children: 'default' },
   argTypes: {
     size: { control: 'select', options: ['default', 'sm'] },
     children: { control: 'select', options: Object.keys(examples), mapping: examples },

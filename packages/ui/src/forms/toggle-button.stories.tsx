@@ -8,8 +8,6 @@ const meta = {
   args: {
     children: 'Dairy-free',
     pressed: false,
-    disabled: false,
-    onPressedChange: () => {},
   },
   argTypes: {
     children: { control: 'text' },

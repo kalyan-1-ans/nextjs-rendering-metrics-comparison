@@ -5,10 +5,10 @@ import { Select as SelectPrimitive } from '@base-ui/react/select'
 import { mergeClassNames } from '#lib/utils'
 import { ChevronDownIcon, CheckIcon, ChevronUpIcon } from 'lucide-react'
 
-export type SelectProps<Value = string, Multiple extends boolean | undefined = false> = Omit<
-  SelectPrimitive.Root.Props<Value, Multiple>,
-  'readOnly'
->
+export type SelectProps<
+  Value = string,
+  Multiple extends boolean | undefined = false,
+> = SelectPrimitive.Root.Props<Value, Multiple>
 
 function Select<Value, Multiple extends boolean | undefined = false>(
   props: SelectProps<Value, Multiple>,

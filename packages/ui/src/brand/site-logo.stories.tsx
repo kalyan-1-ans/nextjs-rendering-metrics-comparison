@@ -4,7 +4,6 @@ import { SiteLogo } from './site-logo'
 const meta = {
   title: 'Brand and icons/SiteLogo',
   component: SiteLogo,
-  args: { children: 'Small bites.' },
   parameters: {
     docs: {
       description: {

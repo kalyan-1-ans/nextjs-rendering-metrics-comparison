@@ -42,11 +42,6 @@ const meta = {
   },
   args: {
     currentHref: '/',
-    homeHref: '/',
-    brand: 'default',
-    navigationLabel: 'Main navigation',
-    skipLinkLabel: 'Skip to main content',
-    mainContentId: 'main-content',
     links: [
       { label: 'Home', href: '/' },
       { label: 'About', href: '/about' },
@@ -57,10 +52,10 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 function HeaderExample(args: ComponentProps<typeof SiteHeader>) {
-  const id = args.mainContentId
+  const id = args.mainContentId ?? 'main-content'
   return (
     <>
-      <SiteHeader {...args} mainContentId={id} />
+      <SiteHeader {...args} />
       <ContentContainer as="main" id={id} tabIndex={-1} className="py-8">
         Main content
       </ContentContainer>

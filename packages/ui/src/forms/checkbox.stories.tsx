@@ -6,14 +6,12 @@ const meta = {
   title: 'Forms and Input/Checkbox',
   component: Checkbox,
   args: {
-    'aria-label': 'Dairy-free',
+    children: 'Dairy-free',
     checked: false,
-    indeterminate: false,
-    disabled: false,
-    required: false,
     name: 'dairy-free',
   },
   argTypes: {
+    children: { control: 'text' },
     checked: { control: 'boolean' },
     indeterminate: { control: 'boolean' },
     disabled: { control: 'boolean' },
@@ -24,11 +22,11 @@ const meta = {
     docs: {
       description: {
         component:
-          'An independent yes/no choice with checked, unchecked, and indeterminate appearances. It supports controlled and uncontrolled usage; compose labels and validation messages with FormField.',
+          'An independent yes/no choice with checked, unchecked, and indeterminate appearances. Pass children for a visible label beside the checkbox, or supply an accessible name when using the control alone. Long labels wrap beside the control. Supports controlled checked/onCheckedChange and uncontrolled defaultChecked. FormField is optional and supplies shared validation when needed.',
       },
     },
     controls: {
-      include: ['checked', 'indeterminate', 'disabled', 'required', 'name'],
+      include: ['children', 'checked', 'indeterminate', 'disabled', 'required', 'name'],
     },
   },
   render: function Render(args) {

@@ -6,10 +6,6 @@ const meta = {
   component: Button,
   args: {
     children: 'Show more recipes',
-    type: 'button',
-    variant: 'default',
-    disabled: false,
-    loading: false,
   },
   parameters: {
     docs: {

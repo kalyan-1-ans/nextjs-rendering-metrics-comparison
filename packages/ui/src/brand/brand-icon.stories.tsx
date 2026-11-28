@@ -3,7 +3,6 @@ import { BrandIcon } from './brand-icon'
 const meta = {
   title: 'Brand and icons/BrandIcon',
   component: BrandIcon,
-  args: { alt: 'Small Bites', width: 48, height: 48 },
   parameters: {
     docs: {
       description: {

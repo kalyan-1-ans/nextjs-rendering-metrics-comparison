@@ -3,7 +3,6 @@ import { Spinner } from './spinner'
 const meta = {
   title: 'Feedback/Spinner',
   component: Spinner,
-  args: { 'aria-label': 'Loading' },
   argTypes: { 'aria-label': { control: 'text' } },
   parameters: {
     docs: {

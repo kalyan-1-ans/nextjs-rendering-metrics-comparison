@@ -4,6 +4,7 @@ import type { ComponentProps, ReactNode } from 'react'
 import { Field } from '@base-ui/react/field'
 import { Fieldset } from '@base-ui/react/fieldset'
 import { cn } from '#lib/utils'
+import { FormFieldContext } from '#lib/form-field-context'
 
 type ValidationProps = {
   invalid?: boolean
@@ -12,8 +13,12 @@ type ValidationProps = {
 
 export type FormFieldProps = ValidationProps &
   (
-    | (ComponentProps<'div'> & { label: ReactNode; htmlFor: string; legend?: never })
-    | (ComponentProps<'fieldset'> & { legend: ReactNode; label?: never; htmlFor?: never })
+    | (ComponentProps<'div'> & { label?: ReactNode; htmlFor?: string; legend?: never })
+    | (ComponentProps<'fieldset'> & {
+        legend: Exclude<ReactNode, undefined>
+        label?: never
+        htmlFor?: never
+      })
   )
 
 const fieldClasses = 'flex min-w-0 flex-col gap-2'
@@ -28,7 +33,7 @@ function FieldError({ invalid, errorMessage }: ValidationProps) {
 }
 
 export function FormField(props: FormFieldProps) {
-  if (props.htmlFor === undefined) {
+  if (props.legend !== undefined) {
     const {
       legend,
       label: _label,
@@ -45,7 +50,7 @@ export function FormField(props: FormFieldProps) {
           {legend}
         </Fieldset.Legend>
         <Field.Root invalid={invalid} className={fieldClasses}>
-          {children}
+          <FormFieldContext value>{children}</FormFieldContext>
           <FieldError invalid={invalid} errorMessage={errorMessage} />
         </Field.Root>
       </Fieldset.Root>
@@ -69,10 +74,12 @@ export function FormField(props: FormFieldProps) {
       className={cn(fieldClasses, className)}
       {...fieldProps}
     >
-      <Field.Label htmlFor={htmlFor} className={labelClasses}>
-        {label}
-      </Field.Label>
-      {children}
+      {label !== undefined && label !== null ? (
+        <Field.Label htmlFor={htmlFor} className={labelClasses}>
+          {label}
+        </Field.Label>
+      ) : null}
+      <FormFieldContext value>{children}</FormFieldContext>
       <FieldError invalid={invalid} errorMessage={errorMessage} />
     </Field.Root>
   )

@@ -1,7 +1,8 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import { Radio, RadioGroup } from '../forms/radio'
+import { FormField } from '../forms/form-field'
+import { RadioGroup } from '../forms/radio-group'
 import { TextLink } from '../forms/text-link'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../forms/select'
 import { Heading } from '../typography/heading'
@@ -62,19 +63,18 @@ export function RecipeBrowser({ home, recipes, query }: RecipeBrowserProps) {
           {home.recipeListing.heading}
         </Heading>
         <div className="flex flex-wrap items-center gap-3">
-          <Text tone="muted">{mealFilterLabel.label}</Text>
-          <RadioGroup
-            layout="inline"
-            value={meal}
-            onValueChange={setMeal}
-            aria-label={mealFilterLabel.label}
-          >
-            {mealOptions.map(([value, labelKey]) => (
-              <Radio key={value} variant="button" value={value}>
-                {mealFilterLabel[labelKey]}
-              </Radio>
-            ))}
-          </RadioGroup>
+          <FormField legend={mealFilterLabel.label}>
+            <RadioGroup
+              layout="inline"
+              variant="button"
+              options={mealOptions.map(([value, labelKey]) => ({
+                value,
+                label: mealFilterLabel[labelKey],
+              }))}
+              value={meal}
+              onValueChange={setMeal}
+            />
+          </FormField>
         </div>
         <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
           <StatusMessage>

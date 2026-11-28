@@ -1,4 +1,3 @@
-import { mobileViewport } from '../../.storybook/viewports'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { TextLink } from '../forms/text-link'
 import { PageIntroduction } from '../content/page-introduction'
@@ -65,8 +64,6 @@ const meta = {
     },
   },
   args: {
-    as: 'div',
-    width: 'content',
     children: 'example',
     timestamps: 'shown',
   },
@@ -74,15 +71,3 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 export const Default: Story = {}
-export const Mobile: Story = {
-  ...mobileViewport,
-  parameters: {
-    ...mobileViewport.parameters,
-    docs: {
-      description: {
-        story:
-          'Page padding, section spacing, typography, and shared gutters adapt to the mobile viewport.',
-      },
-    },
-  },
-}

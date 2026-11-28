@@ -1,4 +1,3 @@
-import { mobileViewport } from '../../.storybook/viewports'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useArgs } from 'storybook/preview-api'
 import { RecipeSearch } from './recipe-search'
@@ -32,16 +31,3 @@ export default meta
 type Story = StoryObj<typeof meta>
 export const Default: Story = {}
 export const WithQuery: Story = { args: { value: 'tomato' } }
-
-export const Mobile: Story = {
-  ...mobileViewport,
-  parameters: {
-    ...mobileViewport.parameters,
-    docs: {
-      description: {
-        story:
-          'The search field follows the mobile page gutters and fills the available content width.',
-      },
-    },
-  },
-}
