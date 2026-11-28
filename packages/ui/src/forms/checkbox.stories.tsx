@@ -15,7 +15,6 @@ const meta = {
   },
   argTypes: {
     checked: { control: 'boolean' },
-    defaultChecked: { control: 'boolean' },
     indeterminate: { control: 'boolean' },
     disabled: { control: 'boolean' },
     required: { control: 'boolean' },
@@ -25,7 +24,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'This story isolates the control. Field labels and validation examples live in the FormField stories.',
+          'An independent yes/no choice with checked, unchecked, and indeterminate appearances. It supports controlled and uncontrolled usage; compose labels and validation messages with FormField.',
       },
     },
     controls: {
@@ -48,13 +47,3 @@ export const Default: Story = {}
 export const Checked: Story = { args: { checked: true } }
 export const Indeterminate: Story = { args: { indeterminate: true } }
 export const Disabled: Story = { args: { disabled: true } }
-export const DisabledChecked: Story = { args: { disabled: true, checked: true } }
-
-export const Controlled: Story = {}
-export const Uncontrolled: Story = {
-  args: { checked: undefined, defaultChecked: true },
-  parameters: {
-    controls: { include: ['defaultChecked', 'indeterminate', 'disabled', 'required', 'name'] },
-  },
-  render: (args) => <Checkbox {...args} key={String(args.defaultChecked)} />,
-}

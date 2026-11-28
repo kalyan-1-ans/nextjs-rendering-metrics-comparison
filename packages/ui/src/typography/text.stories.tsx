@@ -9,7 +9,15 @@ const meta = {
     variant: { control: 'select', options: ['body', 'caption', 'eyebrow'] },
     tone: { control: 'select', options: ['default', 'muted', 'accent', 'error'] },
   },
-  parameters: { controls: { include: ['children', 'as', 'variant', 'tone'] } },
+  parameters: {
+    docs: {
+      description: {
+        component:
+          'Shared body, caption, and eyebrow typography with semantic color tones. Choose the appropriate HTML element with as; result announcements and field errors are composed by their dedicated components.',
+      },
+    },
+    controls: { include: ['children', 'as', 'variant', 'tone'] },
+  },
   args: { children: 'Good food, simply put.', as: 'p', variant: 'body', tone: 'default' },
 } satisfies Meta<typeof Text>
 export default meta

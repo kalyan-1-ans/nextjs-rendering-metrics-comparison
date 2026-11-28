@@ -90,7 +90,7 @@ export function SearchInput({
         <IconButton
           aria-label={clearLabel}
           variant="ghost"
-          className="absolute top-0 right-0 size-11"
+          className="absolute top-1/2 right-0 size-11 -translate-y-1/2"
           onClick={() => {
             const input = inputRef.current!
             // Use the native editing API so React receives the usual input/change event.

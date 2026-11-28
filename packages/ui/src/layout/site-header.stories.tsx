@@ -1,3 +1,4 @@
+import { mobileViewport } from '../../.storybook/viewports'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import type { ComponentProps } from 'react'
 import { ContentContainer } from './content-container'
@@ -7,6 +8,12 @@ const meta = {
   title: 'Shared layout/SiteHeader',
   component: SiteHeader,
   parameters: {
+    docs: {
+      description: {
+        component:
+          'Combines the brand, main navigation, and a keyboard skip link. Brand and navigation wrap when space is limited, with smaller outer spacing on mobile; currentHref marks the active destination.',
+      },
+    },
     layout: 'fullscreen',
     controls: {
       include: [
@@ -65,5 +72,17 @@ export const CustomBrandName: Story = {
   ...Default,
   args: {
     brand: 'kitchen',
+  },
+}
+
+export const Mobile: Story = {
+  ...mobileViewport,
+  parameters: {
+    ...mobileViewport.parameters,
+    docs: {
+      description: {
+        story: 'The brand and navigation wrap into separate rows with smaller mobile spacing.',
+      },
+    },
   },
 }

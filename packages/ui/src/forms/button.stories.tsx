@@ -1,3 +1,4 @@
+import { mobileViewport } from '../../.storybook/viewports'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Button } from './button'
 const meta = {
@@ -11,6 +12,12 @@ const meta = {
     loading: false,
   },
   parameters: {
+    docs: {
+      description: {
+        component:
+          'A text action button with default and outline appearances and built-in loading and disabled states. It fills the available width below 640px and uses its natural width on larger screens.',
+      },
+    },
     controls: {
       include: ['children', 'variant', 'type', 'disabled', 'loading'],
     },
@@ -49,13 +56,10 @@ export const Disabled: Story = { ...variantGallery, args: { disabled: true } }
 
 export const Mobile: Story = {
   ...variantGallery,
+  ...mobileViewport,
   parameters: {
     ...variantGallery.parameters,
-    viewport: {
-      options: {
-        mobile: { name: 'Mobile', styles: { width: '390px', height: '844px' } },
-      },
-    },
+    ...mobileViewport.parameters,
+    docs: { description: { story: 'Both button appearances fill the mobile content width.' } },
   },
-  globals: { viewport: { value: 'mobile', isRotated: false } },
 }

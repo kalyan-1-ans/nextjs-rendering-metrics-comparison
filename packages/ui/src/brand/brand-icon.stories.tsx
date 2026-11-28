@@ -4,7 +4,15 @@ const meta = {
   title: 'Brand and icons/BrandIcon',
   component: BrandIcon,
   args: { alt: 'Small Bites', width: 48, height: 48 },
-  parameters: { controls: { include: ['alt', 'width', 'height'] } },
+  parameters: {
+    docs: {
+      description: {
+        component:
+          'The Small Bites brand symbol, rendered from the shared SVG asset. Supply alt text when it stands alone, or an empty alt beside the wordmark.',
+      },
+    },
+    controls: { include: ['alt', 'width', 'height'] },
+  },
   argTypes: {
     width: { control: { type: 'number', min: 1 } },
     height: { control: { type: 'number', min: 1 } },

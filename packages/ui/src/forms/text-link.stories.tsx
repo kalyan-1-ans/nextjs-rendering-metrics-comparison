@@ -12,7 +12,15 @@ const meta = {
       options: ['false', 'page', 'step', 'location', 'date', 'time', 'true'],
     },
   },
-  parameters: { controls: { include: ['children', 'href', 'target', 'aria-current'] } },
+  parameters: {
+    docs: {
+      description: {
+        component:
+          'A text navigation link with the shared color and underline treatment. Use it for destinations rather than actions, and supply a linkComponent when integrating an app router.',
+      },
+    },
+    controls: { include: ['children', 'href', 'target', 'aria-current'] },
+  },
   args: { href: '#recipe', children: 'Read recommendation →' },
 } satisfies Meta<typeof TextLink>
 export default meta

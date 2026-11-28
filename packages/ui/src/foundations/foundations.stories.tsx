@@ -5,7 +5,15 @@ import { BrandWordmark } from '../brand/brand-wordmark'
 import { BrandIcon } from '../brand/brand-icon'
 const meta = {
   title: 'Foundations/Design tokens',
-  parameters: { controls: { disable: true } },
+  parameters: {
+    docs: {
+      description: {
+        component:
+          'Reference examples for the shared colors, typography, spacing, borders, and branding. Components use these tokens so app pages can stay visually consistent.',
+      },
+    },
+    controls: { disable: true },
+  },
 } satisfies Meta
 export default meta
 type Story = StoryObj<typeof meta>
@@ -74,15 +82,12 @@ export const Brand: Story = {
     </div>
   ),
 }
-export const BordersAndFocus: Story = {
+export const Borders: Story = {
   render: () => (
     <div className="space-y-6">
       <div className="max-w-sm border border-border bg-card p-6">
         Square borders and generous spacing.
       </div>
-      <a href="#example" className="inline-block text-primary underline underline-offset-4">
-        Tab here to inspect the focus outline
-      </a>
     </div>
   ),
 }

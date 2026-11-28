@@ -25,6 +25,12 @@ const meta = {
     loading: false,
   },
   parameters: {
+    docs: {
+      description: {
+        component:
+          'An action button containing an icon, with default and ghost appearances and a fixed 44px touch target. Supply an accessible name; loading replaces the icon with a spinner.',
+      },
+    },
     controls: {
       include: ['children', 'aria-label', 'variant', 'disabled', 'loading'],
     },

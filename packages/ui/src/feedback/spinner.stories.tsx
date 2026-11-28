@@ -5,7 +5,15 @@ const meta = {
   component: Spinner,
   args: { 'aria-label': 'Loading' },
   argTypes: { 'aria-label': { control: 'text' } },
-  parameters: { controls: { include: ['aria-label'] } },
+  parameters: {
+    docs: {
+      description: {
+        component:
+          'A compact loading indicator with status semantics. Use it for an ongoing action and supply an accessible label appropriate to that action.',
+      },
+    },
+    controls: { include: ['aria-label'] },
+  },
 } satisfies Meta<typeof Spinner>
 export default meta
 type Story = StoryObj<typeof meta>

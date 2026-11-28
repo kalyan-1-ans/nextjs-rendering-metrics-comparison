@@ -1,3 +1,4 @@
+import { mobileViewport } from '../../.storybook/viewports'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useId, useState, type ReactNode } from 'react'
 import { FormField, type FormFieldProps } from './form-field'
@@ -20,9 +21,7 @@ type FieldKind =
   | 'select'
 type FieldExampleProps = Pick<FormFieldProps, 'label' | 'legend' | 'invalid' | 'errorMessage'> & {
   kind?: FieldKind
-  focused: boolean
   selected: boolean
-  checked: boolean
 }
 
 function FieldExample({
@@ -31,34 +30,23 @@ function FieldExample({
   invalid,
   errorMessage,
   kind = 'textInput',
-  focused,
   selected,
-  checked,
 }: FieldExampleProps) {
   const id = useId()
   const [query, setQuery] = useState('a')
-  const focusProps = { autoFocus: focused }
   let control: ReactNode
 
   switch (kind) {
     case 'textArea':
-      control = <TextArea id={id} required placeholder="What’s on your mind?" {...focusProps} />
+      control = <TextArea id={id} required placeholder="What’s on your mind?" />
       break
     case 'searchInput':
       control = (
-        <SearchInput
-          id={id}
-          value={query}
-          onValueChange={setQuery}
-          placeholder="Search recipes"
-          {...focusProps}
-        />
+        <SearchInput id={id} value={query} onValueChange={setQuery} placeholder="Search recipes" />
       )
       break
     case 'checkbox':
-      control = (
-        <Checkbox id={id} name="preference" defaultChecked={checked} required {...focusProps} />
-      )
+      control = <Checkbox id={id} name="preference" required />
       break
     case 'checkboxGroup':
       control = (
@@ -85,7 +73,7 @@ function FieldExample({
         >
           {variant === 'button' ? (
             <>
-              <Radio variant="button" value="any" {...focusProps}>
+              <Radio variant="button" value="any">
                 Any diet
               </Radio>
               <Radio variant="button" value="vegetarian">
@@ -95,7 +83,7 @@ function FieldExample({
           ) : (
             <>
               <ChoiceLabel>
-                <Radio value="any" {...focusProps} />
+                <Radio value="any" />
                 Any diet
               </ChoiceLabel>
               <ChoiceLabel>
@@ -117,7 +105,7 @@ function FieldExample({
             { value: 'quickest', label: 'Quickest first' },
           ]}
         >
-          <SelectTrigger id={id} {...focusProps}>
+          <SelectTrigger id={id}>
             <SelectValue placeholder="Choose an order" />
           </SelectTrigger>
           <SelectContent alignItemWithTrigger={false}>
@@ -136,7 +124,6 @@ function FieldExample({
           required
           placeholder="alex@example.com"
           defaultValue={invalid ? 'alex@' : ''}
-          {...focusProps}
         />
       )
   }
@@ -170,7 +157,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Field labels, legends, error messages, and invalid states are composed here with each supported input. Input component stories stay isolated.',
+          'Connects a visible label or group legend, its controls, and an optional error message. Use label and htmlFor for one input or legend for related choices; labels are slightly larger on mobile.',
       },
     },
   },
@@ -184,9 +171,7 @@ const meta = {
     <FieldExample
       {...args}
       kind={parameters.fieldControl}
-      focused={parameters.focused === true}
       selected={parameters.selected === true}
-      checked={parameters.checked === true}
     />
   ),
 } satisfies Meta<typeof FormField>
@@ -194,7 +179,6 @@ export default meta
 type Story = StoryObj<typeof meta>
 export const Default: Story = {}
 export const InvalidTextInput: Story = { args: { invalid: true } }
-export const InvalidTextInputFocused: Story = { ...InvalidTextInput, parameters: { focused: true } }
 
 export const TextAreaField: Story = {
   args: { label: 'Message', errorMessage: 'Enter a message before sending.' },
@@ -203,10 +187,6 @@ export const TextAreaField: Story = {
 export const InvalidTextArea: Story = {
   ...TextAreaField,
   args: { ...TextAreaField.args, invalid: true },
-}
-export const InvalidTextAreaFocused: Story = {
-  ...InvalidTextArea,
-  parameters: { ...TextAreaField.parameters, focused: true },
 }
 
 export const SearchInputField: Story = {
@@ -217,10 +197,6 @@ export const InvalidSearchInput: Story = {
   ...SearchInputField,
   args: { ...SearchInputField.args, invalid: true },
 }
-export const InvalidSearchInputFocused: Story = {
-  ...InvalidSearchInput,
-  parameters: { ...SearchInputField.parameters, focused: true },
-}
 
 export const CheckboxField: Story = {
   args: { label: 'I agree to the terms', errorMessage: 'You must agree to the terms to continue.' },
@@ -230,27 +206,17 @@ export const InvalidCheckbox: Story = {
   ...CheckboxField,
   args: { ...CheckboxField.args, invalid: true },
 }
-export const InvalidCheckboxFocused: Story = {
-  ...InvalidCheckbox,
-  parameters: { ...CheckboxField.parameters, focused: true },
-}
-export const InvalidCheckboxChecked: Story = {
-  ...InvalidCheckbox,
-  args: {
-    label: 'Dairy-free',
-    invalid: true,
-    errorMessage: 'This option is unavailable. Choose another preference.',
-  },
-  parameters: { ...CheckboxField.parameters, checked: true },
-}
 
 const groupControls = { controls: { include: ['legend', 'invalid', 'errorMessage'] } }
 const groupArgs = { label: undefined, htmlFor: undefined, legend: 'Dietary preferences' }
-export const Group: Story = {
+export const CheckboxGroup: Story = {
   args: { ...groupArgs, errorMessage: 'Choose at least one preference.' },
   parameters: { ...groupControls, fieldControl: 'checkboxGroup' },
 }
-export const InvalidGroup: Story = { ...Group, args: { ...Group.args, invalid: true } }
+export const InvalidCheckboxGroup: Story = {
+  ...CheckboxGroup,
+  args: { ...CheckboxGroup.args, invalid: true },
+}
 
 export const RadioGroupField: Story = {
   args: { ...groupArgs, legend: 'Diet style', errorMessage: 'Choose a different diet style.' },
@@ -260,14 +226,6 @@ export const InvalidRadioGroup: Story = {
   ...RadioGroupField,
   args: { ...RadioGroupField.args, invalid: true },
   parameters: { ...RadioGroupField.parameters, selected: false },
-}
-export const InvalidRadioGroupSelected: Story = {
-  ...InvalidRadioGroup,
-  parameters: { ...RadioGroupField.parameters, selected: true },
-}
-export const InvalidRadioGroupFocused: Story = {
-  ...InvalidRadioGroup,
-  parameters: { ...InvalidRadioGroup.parameters, focused: true },
 }
 export const RadioButtonsField: Story = {
   ...RadioGroupField,
@@ -287,11 +245,16 @@ export const InvalidSelect: Story = {
   args: { ...SelectField.args, invalid: true },
   parameters: { ...SelectField.parameters, selected: false },
 }
-export const InvalidSelectSelected: Story = {
-  ...InvalidSelect,
-  parameters: { ...SelectField.parameters, selected: true },
-}
-export const InvalidSelectFocused: Story = {
-  ...InvalidSelect,
-  parameters: { ...InvalidSelect.parameters, focused: true },
+
+export const Mobile: Story = {
+  ...mobileViewport,
+  parameters: {
+    ...mobileViewport.parameters,
+    docs: {
+      description: {
+        story:
+          'The field label uses the larger mobile type size while keeping its input and message associations.',
+      },
+    },
+  },
 }

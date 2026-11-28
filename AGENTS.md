@@ -44,15 +44,17 @@
 ## Storybook
 
 - For Storybook authoring and controls work, follow the [local story workflow](.agents/skills/storybook-stories/SKILL.md).
+- Give every component a concise Docs description explaining its purpose, when to use it, and any built-in responsive behavior.
 - Add Controls only for props owned and consumed by the documented component's public API, including supported native attributes and slots. Keep wrapper/child props and demo-only switches in fixed fixtures, story parameters, or named stories; exclude them from Controls and prop tables. Do not add component props merely to enable a control.
-- When creating or changing a component, add or update named stories for each supported variant and meaningful state, such as default, loading, disabled, invalid, empty, and success. Cover only states the component supports.
+- When creating or changing a component, add or update named stories only for supported variants and states with a meaningful visual difference in appearance, layout, or content structure, such as loading, disabled, invalid, or empty. Use representative states; do not enumerate prop combinations already covered by existing visual states.
 - Each state story must render in its intended state on initial load, without requiring clicks or control changes.
+- Do not add dedicated focused-state stories or force focus with story setup or `autoFocus`; check keyboard focus through regular stories.
 - Controls supplement named state stories; they do not replace them. A state story may show multiple variants together when useful, such as both button variants loading.
 - Use the real component with deterministic fixtures, fixed dates, and local assets. Stories must work independently of live APIs, CMS content, and other stories.
 - Components with built-in responsive behavior must include a `Mobile` story with an explicit mobile viewport, showing that behavior on initial load. Add other viewport stories when they demonstrate distinct behavior. Use the component's own responsive styles.
 - Use [AGDS Storybook](https://design-system.agriculture.gov.au/storybook/index.html) and [Atlassian Design System](https://atlassian.design/components) as references for component states, accessibility, and interactions. Adapt patterns to our tokens and Base UI; do not copy their full APIs or add dependencies.
 - Form input stories use fixed accessible names; do not add dedicated ARIA Controls. Native ARIA attributes remain supported through the component's inherited props.
-- Add named Controlled and Uncontrolled stories for stateful controls, exposing only the active mode's value or default-value Controls.
+- Do not add separate stories for behavior-only or implementation modes such as controlled/uncontrolled, or read-only states with no distinct styling. Keep those APIs supported and documented; use existing stories and Controls to explore them.
 - Component stories must isolate the documented component with an accessible name and only required context, such as RadioGroup for Radio or Select parts. Do not wrap raw input stories in FormField.
 - Put field labels, legends, validation messages, and composed invalid states under FormField stories, with named examples for each supported input. Expose `invalid` and `errorMessage` controls only there.
-- FormField invalid-state stories must show a complete field or group with an associated, descriptive error message. Cover focused-invalid and selected-invalid combinations where meaningful; never rely on color alone.
+- FormField invalid-state stories must show a complete field or group with an associated, descriptive error message. Cover selected-invalid combinations where meaningful; never rely on color alone.

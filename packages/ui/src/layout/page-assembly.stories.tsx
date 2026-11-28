@@ -9,7 +9,16 @@ import { Divider } from '../content/divider'
 
 const meta = {
   title: 'Shared layout/Page assembly',
-  parameters: { layout: 'fullscreen', controls: { disable: true } },
+  parameters: {
+    docs: {
+      description: {
+        component:
+          'A complete composition showing how the header, content container, typography, timestamps, and footer fit together. It is an example page rather than a separate component API.',
+      },
+    },
+    layout: 'fullscreen',
+    controls: { disable: true },
+  },
   render: () => (
     <>
       <SiteHeader

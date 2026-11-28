@@ -1,3 +1,4 @@
+import { mobileViewport } from '../../.storybook/viewports'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { TextLink } from '../forms/text-link'
 import { PageIntroduction } from '../content/page-introduction'
@@ -9,6 +10,12 @@ const meta = {
   title: 'Shared layout/PageContent',
   component: PageContent,
   parameters: {
+    docs: {
+      description: {
+        component:
+          'A page body container with responsive section spacing, vertical padding, and an optional timestamps slot. It inherits the shared content width and gutters from ContentContainer.',
+      },
+    },
     layout: 'fullscreen',
     controls: { include: ['as', 'width', 'children', 'timestamps'] },
   },
@@ -68,12 +75,14 @@ export default meta
 type Story = StoryObj<typeof meta>
 export const Default: Story = {}
 export const Mobile: Story = {
+  ...mobileViewport,
   parameters: {
-    viewport: {
-      options: {
-        figmaMobile: { name: 'Figma mobile', styles: { width: '390px', height: '844px' } },
+    ...mobileViewport.parameters,
+    docs: {
+      description: {
+        story:
+          'Page padding, section spacing, typography, and shared gutters adapt to the mobile viewport.',
       },
     },
   },
-  globals: { viewport: { value: 'figmaMobile', isRotated: false } },
 }

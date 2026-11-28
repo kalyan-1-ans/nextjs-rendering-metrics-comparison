@@ -1,3 +1,4 @@
+import { mobileViewport } from '../../.storybook/viewports'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { HeroBanner } from './hero-banner'
 const meta = {
@@ -9,6 +10,12 @@ const meta = {
     description: { control: 'text' },
   },
   parameters: {
+    docs: {
+      description: {
+        component:
+          'The main introduction for a landing page. It uses a green inset panel and larger heading from 640px, and a plain introduction with smaller typography and spacing on mobile.',
+      },
+    },
     layout: 'fullscreen',
     controls: { include: ['eyebrow', 'heading', 'description'] },
   },
@@ -23,14 +30,16 @@ export default meta
 type Story = StoryObj<typeof meta>
 export const Default: Story = {}
 export const Mobile: Story = {
+  ...mobileViewport,
   parameters: {
-    viewport: {
-      options: {
-        figmaMobile: { name: 'Figma mobile', styles: { width: '390px', height: '844px' } },
+    ...mobileViewport.parameters,
+    docs: {
+      description: {
+        story:
+          'The green desktop panel becomes a plain introduction with smaller mobile typography and spacing.',
       },
     },
   },
-  globals: { viewport: { value: 'figmaMobile', isRotated: false } },
 }
 export const LongContent: Story = {
   args: {

@@ -1,3 +1,4 @@
+import { mobileViewport } from '../../.storybook/viewports'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useId } from 'react'
 import { FormRow } from './form'
@@ -25,8 +26,28 @@ const meta = {
   component: FormRow,
   args: { children: 'nameAndEmail' },
   argTypes: { children: { control: 'select', options: Object.keys(fields), mapping: fields } },
-  parameters: { controls: { include: ['children'] } },
+  parameters: {
+    docs: {
+      description: {
+        component:
+          'Arranges related fields in two equal columns from 640px, stacking them on smaller screens. Use it inside Form for short fields such as name and email; it controls layout and spacing only.',
+      },
+    },
+    controls: { include: ['children'] },
+  },
 } satisfies Meta<typeof FormRow>
 export default meta
 type Story = StoryObj<typeof meta>
 export const Default: Story = {}
+
+export const Mobile: Story = {
+  ...mobileViewport,
+  parameters: {
+    ...mobileViewport.parameters,
+    docs: {
+      description: {
+        story: 'Name and email stack vertically below 640px instead of sharing a two-column row.',
+      },
+    },
+  },
+}

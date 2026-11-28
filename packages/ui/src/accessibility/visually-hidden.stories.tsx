@@ -6,7 +6,15 @@ const meta = {
   argTypes: {
     children: { control: 'text' },
   },
-  parameters: { controls: { include: ['children'] } },
+  parameters: {
+    docs: {
+      description: {
+        component:
+          'Keeps supporting text available to screen readers while hiding it visually. Use it for additional context that should not change the visible layout.',
+      },
+    },
+    controls: { include: ['children'] },
+  },
   args: { children: 'Additional screen-reader context' },
 } satisfies Meta<typeof VisuallyHidden>
 export default meta

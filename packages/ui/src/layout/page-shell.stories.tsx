@@ -30,6 +30,12 @@ const meta = {
   title: 'Shared layout/PageShell',
   component: PageShell,
   parameters: {
+    docs: {
+      description: {
+        component:
+          'Provides the full-height page structure with header, main content, and footer slots. The main area grows to fill the viewport; each supplied slot owns its own responsive layout.',
+      },
+    },
     layout: 'fullscreen',
     controls: { include: ['header', 'children', 'footer', 'mainContentId'] },
   },

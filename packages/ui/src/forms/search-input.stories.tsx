@@ -1,3 +1,4 @@
+import { mobileViewport } from '../../.storybook/viewports'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useArgs } from 'storybook/preview-api'
 import { SearchInput } from './search-input'
@@ -18,7 +19,6 @@ const meta = {
   },
   argTypes: {
     value: { control: 'text' },
-    defaultValue: { control: 'text' },
     placeholder: { control: 'text' },
     clearLabel: { control: 'text' },
     controlSize: { control: 'select', options: ['default', 'lg'] },
@@ -30,7 +30,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'This story isolates the control. Field labels and validation examples live in the FormField stories.',
+          'A search input with a decorative search icon and a clear action that restores input focus. It supports native attributes and both value modes; controlSize="lg" adjusts its height and typography across mobile and desktop.',
       },
     },
     controls: {
@@ -58,32 +58,16 @@ export const Disabled: Story = { args: { value: 'tomato', disabled: true } }
 export const ReadOnly: Story = { args: { value: 'tomato', readOnly: true } }
 export const Large: Story = { args: { controlSize: 'lg' } }
 
-export const Controlled: Story = {
-  render: function Render(args) {
-    const [, updateArgs] = useArgs()
-    return (
-      <SearchInput
-        {...args}
-        onValueChange={undefined}
-        onChange={(event) => updateArgs({ value: event.currentTarget.value })}
-      />
-    )
-  },
-}
-export const Uncontrolled: Story = {
-  args: { value: undefined, defaultValue: 'tomato', onValueChange: undefined },
+export const Mobile: Story = {
+  ...mobileViewport,
+  args: { controlSize: 'lg', value: 'tomato' },
   parameters: {
-    controls: {
-      include: [
-        'defaultValue',
-        'placeholder',
-        'controlSize',
-        'disabled',
-        'readOnly',
-        'required',
-        'clearLabel',
-      ],
+    ...mobileViewport.parameters,
+    docs: {
+      description: {
+        story:
+          'The large search control keeps its clear action while using a larger mobile height and text size.',
+      },
     },
   },
-  render: (args) => <SearchInput {...args} key={String(args.defaultValue)} />,
 }

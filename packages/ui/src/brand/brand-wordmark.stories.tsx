@@ -4,7 +4,15 @@ const meta = {
   title: 'Brand and icons/BrandWordmark',
   component: BrandWordmark,
   args: { children: 'Small bites.' },
-  parameters: { controls: { include: ['children'] } },
+  parameters: {
+    docs: {
+      description: {
+        component:
+          'The typographic Small Bites brand name. Pass children to replace the default wording while retaining its typography.',
+      },
+    },
+    controls: { include: ['children'] },
+  },
   argTypes: {
     children: {
       control: 'text',

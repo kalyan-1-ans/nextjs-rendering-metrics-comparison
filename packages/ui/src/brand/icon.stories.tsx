@@ -47,6 +47,12 @@ const meta = {
     },
   },
   parameters: {
+    docs: {
+      description: {
+        component:
+          'A consistent wrapper for Lucide interface icons. Icons are decorative by default; provide label when an icon needs its own accessible name.',
+      },
+    },
     controls: { include: ['icon', 'label', 'strokeWidth', 'absoluteStrokeWidth', 'color'] },
   },
 } satisfies Meta<typeof Icon>

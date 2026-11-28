@@ -13,7 +13,7 @@ import {
 
 type SelectStoryArgs = Pick<
   SelectProps<string>,
-  'value' | 'defaultValue' | 'onValueChange' | 'disabled' | 'required' | 'name'
+  'value' | 'onValueChange' | 'disabled' | 'required' | 'name'
 > & {
   items: { value: string; label: string; disabled?: boolean }[]
 }
@@ -54,7 +54,6 @@ const meta = {
   },
   argTypes: {
     value: { control: 'select', options: [null, 'newest', 'quickest', 'oldest'] },
-    defaultValue: { control: 'select', options: [null, 'newest', 'quickest', 'oldest'] },
     disabled: { control: 'boolean' },
     required: { control: 'boolean' },
     name: { control: 'text' },
@@ -67,7 +66,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Controls belong to Select.Root. Trigger size, value placeholder, and popup layout are fixed fixtures. Field labels and validation examples live in the FormField stories.',
+          'A custom selection control composed from a root, trigger, value, and popup parts. The root owns selection and items; put accessible names on the trigger and use FormField for visible labels and errors.',
       },
     },
     controls: { include: ['value', 'disabled', 'required', 'name', 'items'] },
@@ -88,12 +87,3 @@ export const Default: Story = {}
 export const Disabled: Story = { args: { disabled: true } }
 export const Small: Story = { parameters: { smallTrigger: true } }
 export const Placeholder: Story = { args: { value: null } }
-
-export const Controlled: Story = {}
-export const Uncontrolled: Story = {
-  args: { value: undefined, defaultValue: 'quickest' },
-  parameters: { controls: { include: ['defaultValue', 'disabled', 'required', 'name', 'items'] } },
-  render: (args, { parameters }) => (
-    <SelectExample args={args} key={args.defaultValue} small={parameters.smallTrigger === true} />
-  ),
-}

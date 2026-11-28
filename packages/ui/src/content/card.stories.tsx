@@ -51,7 +51,15 @@ const meta = {
     size: { control: 'select', options: ['default', 'sm'] },
     children: { control: 'select', options: Object.keys(examples), mapping: examples },
   },
-  parameters: { controls: { include: ['size', 'children'] } },
+  parameters: {
+    docs: {
+      description: {
+        component:
+          'A surface for composing related content with header, body, action, and footer parts. The size prop adjusts spacing; compose content through children rather than separate title or footer props.',
+      },
+    },
+    controls: { include: ['size', 'children'] },
+  },
   decorators: [
     (Story) => (
       <div className="max-w-md">

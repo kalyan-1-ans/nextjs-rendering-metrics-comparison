@@ -1,3 +1,4 @@
+import { mobileViewport } from '../../.storybook/viewports'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useArgs } from 'storybook/preview-api'
 import { TextArea } from './text-area'
@@ -7,7 +8,6 @@ const meta = {
   component: TextArea,
   argTypes: {
     value: { control: 'text' },
-    defaultValue: { control: 'text' },
     placeholder: { control: 'text' },
     controlSize: { control: 'select', options: ['default', 'lg'] },
     disabled: { control: 'boolean' },
@@ -19,7 +19,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'This story isolates the control. Field labels and validation examples live in the FormField stories.',
+          'A multiline text control with native textarea attributes, resizing, and both controlled and uncontrolled values. Use controlSize="lg" for larger padding and responsive typography, and FormField for labels and errors.',
       },
     },
     controls: {
@@ -47,23 +47,16 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {}
 export const Large: Story = { args: { controlSize: 'lg' } }
 export const Disabled: Story = { args: { disabled: true } }
-export const ReadOnly: Story = { args: { readOnly: true, value: 'Example content' } }
 
-export const Controlled: Story = {}
-export const Uncontrolled: Story = {
-  args: { value: undefined, defaultValue: 'A message you can edit.' },
+export const Mobile: Story = {
+  ...mobileViewport,
+  args: { controlSize: 'lg', value: 'A message that uses the larger mobile text size.' },
   parameters: {
-    controls: {
-      include: [
-        'defaultValue',
-        'placeholder',
-        'controlSize',
-        'disabled',
-        'readOnly',
-        'required',
-        'rows',
-      ],
+    ...mobileViewport.parameters,
+    docs: {
+      description: {
+        story: 'The large textarea uses 16px mobile text, reducing to 14px from 640px.',
+      },
     },
   },
-  render: (args) => <TextArea {...args} key={String(args.defaultValue)} />,
 }

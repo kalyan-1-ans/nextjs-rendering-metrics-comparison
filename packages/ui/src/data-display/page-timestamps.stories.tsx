@@ -1,3 +1,4 @@
+import { mobileViewport } from '../../.storybook/viewports'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { PageTimestamps } from './page-timestamps'
 const meta = {
@@ -9,7 +10,15 @@ const meta = {
     renderedAt: { control: 'text' },
     labels: { control: 'object' },
   },
-  parameters: { controls: { include: ['createdAt', 'updatedAt', 'renderedAt', 'labels'] } },
+  parameters: {
+    docs: {
+      description: {
+        component:
+          'Shows available created, updated, and rendered dates in Australia/Brisbane time. Entries wrap onto additional rows on narrow screens; missing or invalid dates are omitted.',
+      },
+    },
+    controls: { include: ['createdAt', 'updatedAt', 'renderedAt', 'labels'] },
+  },
   args: {
     labels: { created: 'Created', updated: 'Updated', rendered: 'Rendered' },
     createdAt: '2026-11-20T00:00:00Z',
@@ -29,4 +38,17 @@ export const MissingDates: Story = {
 }
 export const InvalidDate: Story = {
   args: { createdAt: 'invalid', updatedAt: undefined, renderedAt: undefined },
+}
+
+export const Mobile: Story = {
+  ...mobileViewport,
+  parameters: {
+    ...mobileViewport.parameters,
+    docs: {
+      description: {
+        story:
+          'Timestamp entries wrap onto additional rows rather than extending beyond the mobile width.',
+      },
+    },
+  },
 }

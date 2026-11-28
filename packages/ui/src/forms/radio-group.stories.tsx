@@ -1,3 +1,4 @@
+import { mobileViewport } from '../../.storybook/viewports'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useArgs } from 'storybook/preview-api'
 import { Radio, RadioGroup } from './radio'
@@ -44,7 +45,6 @@ const meta = {
   },
   argTypes: {
     value: { control: 'text' },
-    defaultValue: { control: 'text' },
     name: { control: 'text' },
     layout: { control: 'select', options: ['stacked', 'inline'] },
     children: { control: 'select', options: Object.keys(choices), mapping: choices },
@@ -55,7 +55,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'This story isolates RadioGroup and its required Radio children. Field labels and validation examples live in the FormField stories.',
+          'Owns the selected value, name, and layout of related Radio controls. Stacked is the default; inline allows its children to wrap onto new rows when space is limited.',
       },
     },
     controls: {
@@ -73,11 +73,15 @@ export const Default: Story = {}
 export const InlineButtons: Story = { args: { children: 'buttons', layout: 'inline' } }
 export const Disabled: Story = { args: { disabled: true } }
 
-export const Controlled: Story = {}
-export const Uncontrolled: Story = {
-  args: { value: undefined, defaultValue: 'vegetarian' },
+export const Mobile: Story = {
+  ...mobileViewport,
+  args: { children: 'buttons', layout: 'inline' },
   parameters: {
-    controls: { include: ['defaultValue', 'name', 'layout', 'children', 'disabled', 'required'] },
+    ...mobileViewport.parameters,
+    docs: {
+      description: {
+        story: 'Inline radio buttons wrap onto additional rows as the available width narrows.',
+      },
+    },
   },
-  render: (args) => <RadioGroup {...args} key={args.defaultValue} />,
 }

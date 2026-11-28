@@ -11,7 +11,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A polite, atomic live region for result summaries. Keep it mounted and update its content to announce changes without moving focus.',
+          'A polite, atomic live region for result summaries such as recipe counts. Keep it mounted, including when empty, and update its text to announce changes without moving focus.',
       },
     },
   },

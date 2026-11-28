@@ -1,3 +1,4 @@
+import { mobileViewport } from '../../.storybook/viewports'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useId, type ComponentProps } from 'react'
 import { ContentContainer } from '../layout/content-container'
@@ -7,7 +8,6 @@ import { Stack } from '../layout/stack'
 import { FormField } from './form-field'
 import { TextInput } from './text-input'
 import { TextArea } from './text-area'
-import { SearchInput } from './search-input'
 import { Text } from '../typography/text'
 
 function FormExample(args: ComponentProps<typeof Form>) {
@@ -57,7 +57,15 @@ const meta = {
     autoComplete: { control: 'select', options: ['on', 'off'] },
     noValidate: { control: 'boolean' },
   },
-  parameters: { controls: { include: ['autoComplete', 'noValidate'] } },
+  parameters: {
+    docs: {
+      description: {
+        component:
+          'Provides vertical spacing and native form behavior for composed fields and actions. Use FormRow for related fields and FormField for labels and errors; validation and submission remain in the app.',
+      },
+    },
+    controls: { include: ['autoComplete', 'noValidate'] },
+  },
   args: {
     'aria-label': 'Example form',
     autoComplete: 'on',
@@ -70,28 +78,14 @@ export default meta
 type Story = StoryObj<typeof meta>
 export const Default: Story = {}
 export const Mobile: Story = {
+  ...mobileViewport,
   parameters: {
-    viewport: {
-      options: {
-        mobile: { name: 'Mobile', styles: { width: '390px', height: '844px' } },
+    ...mobileViewport.parameters,
+    docs: {
+      description: {
+        story:
+          'The composed FormRow stacks its fields and the submit button fills the available width.',
       },
     },
-  },
-  globals: { viewport: { value: 'mobile', isRotated: false } },
-}
-
-export const Reset: Story = {
-  render: function Render(args) {
-    const id = useId()
-    return (
-      <Form {...args}>
-        <FormField label="Search recipes" htmlFor={id}>
-          <SearchInput id={id} name="search" defaultValue="tomato" />
-        </FormField>
-        <Button type="reset" variant="outline">
-          Reset search
-        </Button>
-      </Form>
-    )
   },
 }

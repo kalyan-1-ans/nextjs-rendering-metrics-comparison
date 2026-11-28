@@ -14,10 +14,17 @@ const meta = {
   argTypes: {
     children: { control: 'text' },
     pressed: { control: 'boolean' },
-    defaultPressed: { control: 'boolean' },
     disabled: { control: 'boolean' },
   },
-  parameters: { controls: { include: ['children', 'pressed', 'disabled'] } },
+  parameters: {
+    docs: {
+      description: {
+        component:
+          'An independent on/off preference displayed as a square-cornered button. It supports pressed or defaultPressed, manages aria-pressed, and keeps its natural width; related choices may be selected together.',
+      },
+    },
+    controls: { include: ['children', 'pressed', 'disabled'] },
+  },
   render: function Render(args) {
     const [, updateArgs] = useArgs()
     return <ToggleButton {...args} onPressedChange={(pressed) => updateArgs({ pressed })} />
@@ -29,11 +36,3 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {}
 export const Pressed: Story = { args: { pressed: true } }
 export const Disabled: Story = { args: { disabled: true } }
-export const DisabledPressed: Story = { args: { pressed: true, disabled: true } }
-
-export const Controlled: Story = {}
-export const Uncontrolled: Story = {
-  args: { pressed: undefined, onPressedChange: undefined, defaultPressed: true },
-  parameters: { controls: { include: ['children', 'defaultPressed', 'disabled'] } },
-  render: (args) => <ToggleButton {...args} key={String(args.defaultPressed)} />,
-}

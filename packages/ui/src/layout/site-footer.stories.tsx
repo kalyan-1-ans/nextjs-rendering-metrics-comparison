@@ -1,9 +1,16 @@
+import { mobileViewport } from '../../.storybook/viewports'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { SiteFooter } from './site-footer'
 const meta = {
   title: 'Shared layout/SiteFooter',
   component: SiteFooter,
   parameters: {
+    docs: {
+      description: {
+        component:
+          'Closes the page with a tagline, optional navigation, and copyright copy. Its content stacks on mobile and separates into a horizontal layout from 640px.',
+      },
+    },
     layout: 'fullscreen',
     controls: { include: ['tagline', 'copyright', 'links', 'navigationLabel'] },
   },
@@ -29,5 +36,16 @@ export const WithLinks: Story = {
       { label: 'About', href: '/about' },
       { label: 'Contact us', href: '/contact' },
     ],
+  },
+}
+
+export const Mobile: Story = {
+  ...mobileViewport,
+  args: { ...WithLinks.args },
+  parameters: {
+    ...mobileViewport.parameters,
+    docs: {
+      description: { story: 'The tagline, navigation, and copyright stack vertically on mobile.' },
+    },
   },
 }

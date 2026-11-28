@@ -103,8 +103,9 @@ child components, and demo fixtures use fixed examples or story parameters.
 For example, RadioGroup owns `layout`; Radio does not. Select trigger sizing
 appears in the Small story, and IconButton chooses icons through its `children`
 slot. Controls for validation state and error messages belong to FormField.
-Form input stories keep accessible names in fixed fixtures and provide named
-Controlled and Uncontrolled examples. Native attributes remain supported without
+Form input stories keep accessible names in fixed fixtures. Named stories cover
+meaningful visual differences; behavior-only modes such as controlled/uncontrolled
+usage stay in the API documentation. Native attributes remain supported without
 dedicated ARIA Controls.
 
 - `HeroBanner` receives `eyebrow`, `heading`, and `description`, preserving line breaks.
@@ -223,8 +224,8 @@ dedicated ARIA Controls.
 | ToggleButton         | `pressed` + `onPressedChange`           | `defaultPressed` |
 
 Use one mode for a mounted control. Changing an uncontrolled default prop does
-not replace an edited value; the Uncontrolled stories remount when their initial
-value control changes so the fixture can be explored.
+not replace an edited value. Both modes are supported without separate visual
+stories when their rendered appearance is the same.
 
 ## Shared layout
 

@@ -21,7 +21,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Radio requires RadioGroup context. Field labels and validation examples live in the FormField stories.',
+          'One mutually exclusive choice inside RadioGroup, displayed as a circular control or a labeled button. RadioGroup owns the selection and layout; FormField supplies field labels and validation.',
       },
     },
     controls: {
