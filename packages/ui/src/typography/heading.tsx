@@ -18,8 +18,20 @@ const headingVariants = cva('font-serif font-normal text-foreground text-balance
 export type HeadingProps = ComponentProps<'h2'> &
   VariantProps<typeof headingVariants> & {
     as?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6'
+    preserveLines?: boolean
   }
 
-export function Heading({ as: Tag = 'h2', size, className, ...props }: HeadingProps) {
-  return <Tag className={cn(headingVariants({ size }), className)} {...props} />
+export function Heading({
+  as: Tag = 'h2',
+  size,
+  preserveLines = false,
+  className,
+  ...props
+}: HeadingProps) {
+  return (
+    <Tag
+      className={cn(headingVariants({ size }), preserveLines && 'whitespace-pre-line', className)}
+      {...props}
+    />
+  )
 }

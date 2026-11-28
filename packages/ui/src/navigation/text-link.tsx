@@ -15,7 +15,7 @@ export function TextLink({
   return (
     <Link
       className={cn(
-        'text-primary no-underline decoration-primary/40 underline-offset-4 transition-colors hover:underline hover:decoration-primary aria-[current=page]:font-semibold',
+        'text-primary no-underline decoration-primary/40 underline-offset-4 transition-colors hover:underline hover:decoration-primary',
         className,
       )}
       {...props}

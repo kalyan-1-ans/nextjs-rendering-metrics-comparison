@@ -1,9 +1,9 @@
 'use client'
 
 import { useState } from 'react'
-import { RecipeBrowser } from '@small-bites/ui/content/recipe-browser'
-import { RecipeRecommendations } from '@small-bites/ui/content/recipe-recommendations'
-import { RecipeSearch } from '@small-bites/ui/content/recipe-search'
+import { RecipeBrowser } from './recipe-browser'
+import { RecipeRecommendations } from './recipe-recommendations'
+import { RecipeSearch } from './recipe-search'
 import { Stack } from '@small-bites/ui/layout/stack'
 import type { getHomeContent, HomeRecipe } from '@small-bites/cms-data'
 

@@ -20,22 +20,3 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Default: Story = {}
-export const NoResults: Story = {
-  args: { children: 'No recipes found. Try another search or meal.' },
-}
-export const AwaitingMessage: Story = {
-  args: { children: '' },
-  parameters: {
-    docs: {
-      description: {
-        story: 'The empty live region remains mounted. Edit children in Controls to add a message.',
-      },
-    },
-  },
-}
-export const LongMessage: Story = {
-  args: {
-    children:
-      'No recipes match your current meal and dietary preferences. Try changing a filter or searching for another ingredient to find something good to eat.',
-  },
-}

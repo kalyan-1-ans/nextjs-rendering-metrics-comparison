@@ -2,8 +2,10 @@
 
 import * as React from 'react'
 import { Select as SelectPrimitive } from '@base-ui/react/select'
-import { mergeClassNames } from '#lib/utils'
+import { cn, mergeClassNames } from '#lib/utils'
 import { ChevronDownIcon, CheckIcon, ChevronUpIcon } from 'lucide-react'
+import { cva } from 'class-variance-authority'
+import type { ResponsiveValue } from '#lib/responsive'
 
 export type SelectProps<
   Value = string,
@@ -36,12 +38,27 @@ function SelectValue({ className, ...props }: SelectPrimitive.Value.Props) {
   )
 }
 
-function SelectTrigger({ className, children, ...props }: SelectPrimitive.Trigger.Props) {
+const triggerWidthVariants = cva('', {
+  variants: {
+    base: { content: 'w-fit', standard: 'w-52' },
+    sm: { content: 'sm:w-fit', standard: 'sm:w-52' },
+  },
+})
+
+export type SelectTriggerProps = SelectPrimitive.Trigger.Props & {
+  /** Defaults to content width. The standard width is 13rem; sm starts at 640px. */
+  width?: ResponsiveValue<'content' | 'standard'>
+}
+
+function SelectTrigger({ className, children, width = 'content', ...props }: SelectTriggerProps) {
   return (
     <SelectPrimitive.Trigger
       data-slot="select-trigger"
       className={mergeClassNames(
-        "flex h-11 w-fit items-center justify-between gap-1.5 rounded-lg border border-input bg-transparent py-2 pr-2 pl-2.5 text-sm whitespace-nowrap transition-colors outline-none select-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive data-invalid:border-destructive data-placeholder:text-muted-foreground *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5 dark:bg-input/30 dark:hover:bg-input/50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        cn(
+          "flex h-11 w-fit items-center justify-between gap-1.5 rounded-lg border border-input bg-transparent py-2 pr-2 pl-2.5 text-sm whitespace-nowrap transition-colors outline-none select-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive data-invalid:border-destructive data-placeholder:text-muted-foreground *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5 dark:bg-input/30 dark:hover:bg-input/50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+          triggerWidthVariants(typeof width === 'string' ? { base: width } : width),
+        ),
         className,
       )}
       {...props}

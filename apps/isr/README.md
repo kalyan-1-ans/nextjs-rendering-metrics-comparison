@@ -5,6 +5,11 @@ filterable recipe list, plus the About and Contact pages from published Payload
 content. The Contact form is UI-only.
 All UI comes from `@small-bites/ui`; the app has no custom styles.
 
+Recipe search, browsing, recommendations, details, and the content-listing
+composition live in `src/components`. These app components own CMS content,
+filtering, sorting, and recipe formatting, using the shared layout, typography,
+and form primitives for all styling. They are not part of the UI package or Storybook.
+
 ## Run locally
 
 Use the repository's Node.js and pnpm versions. From the repository root:

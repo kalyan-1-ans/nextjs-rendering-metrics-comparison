@@ -1,70 +1,22 @@
-import type { ComponentType, ComponentProps } from 'react'
-import { TextLink } from '../navigation/text-link'
-import { Divider } from './divider'
-import { Heading } from '../typography/heading'
-import { Text } from '../typography/text'
-import { PageTimestamps } from '../data-display/page-timestamps'
-import { PageContent } from '../layout/page-content'
+import type { ComponentProps } from 'react'
+import Link from 'next/link'
+import { TextLink } from '@small-bites/ui/navigation/text-link'
+import { Divider } from '@small-bites/ui/content/divider'
+import { Heading } from '@small-bites/ui/typography/heading'
+import { Text } from '@small-bites/ui/typography/text'
+import { PageTimestamps } from '@small-bites/ui/data-display/page-timestamps'
+import { PageContent } from '@small-bites/ui/layout/page-content'
+import { Stack } from '@small-bites/ui/layout/stack'
+import type { getRecipeContent } from '@small-bites/cms-data'
 
-export type RecipeDetailData = {
-  id: number
-  title: string
-  slug: string
-  summary: string
-  introduction: string
-  mealType: 'breakfast' | 'brunch' | 'lunch' | 'dinner' | 'snack'
-  cookingMinutes: number
-  ingredients: {
-    id?: string | null
-    name: string
-    quantity?: number | null
-    unit?: string | null
-    note?: string | null
-  }[]
-  whyRecommended: string
-  instructions: { id?: string | null; instruction: string }[]
-  tip?: string | null
-  createdAt: string
-  updatedAt: string
-}
-
-export type RecipeRecommendationData = {
-  title: string
-  slug: string
-  summary: string
-  recommendationSummary?: string | null
-}
-
-type RecipeDetailCopy = {
-  navigation: { backLabel: string }
-  metadata: {
-    breakfastLabel: string
-    brunchLabel: string
-    lunchLabel: string
-    dinnerLabel: string
-    snackLabel: string
-    cookingTimeTemplate: string
-  }
-  sections: {
-    whyRecommendedHeading: string
-    ingredientsHeading: string
-    instructionsHeading: string
-    tipHeading: string
-  }
-  recommendations: {
-    heading: string
-    readRecipeLabel: string
-    emptyMessage: string
-  }
-}
+type RecipeContent = Awaited<ReturnType<typeof getRecipeContent>>
 
 type RecipeDetailProps = {
-  recipe: RecipeDetailData
-  recommendation: RecipeRecommendationData | undefined
-  copy: RecipeDetailCopy
-  timestampLabels: { created: string; updated: string; rendered: string }
+  recipe: NonNullable<RecipeContent['recipe']>
+  recommendation: RecipeContent['recommendation'] | undefined
+  copy: RecipeContent['recipePage']
+  timestampLabels: ComponentProps<typeof PageTimestamps>['labels']
   renderedAt: string
-  linkComponent: ComponentType<ComponentProps<'a'> & { href: string }>
 }
 
 const mealTypeKeys = {
@@ -83,7 +35,6 @@ export function RecipeDetail({
   copy,
   timestampLabels,
   renderedAt,
-  linkComponent,
 }: RecipeDetailProps) {
   const mealLabel = copy.metadata[mealTypeKeys[recipe.mealType]]
 
@@ -98,35 +49,35 @@ export function RecipeDetail({
         />
       }
     >
-      <TextLink href="/" linkComponent={linkComponent}>
+      <TextLink href="/" linkComponent={Link}>
         {copy.navigation.backLabel}
       </TextLink>
-      <article className="flex flex-col gap-7 sm:gap-9.5">
-        <header className="flex flex-col gap-3">
+      <Stack as="article" gap="section">
+        <Stack as="header" gap="compact">
           <Text variant="eyebrow" tone="accent">
             {mealLabel} ·{' '}
             {copy.metadata.cookingTimeTemplate.replace('{minutes}', String(recipe.cookingMinutes))}
           </Text>
-          <Heading as="h1" size="page" className="whitespace-pre-line">
+          <Heading as="h1" size="page" preserveLines>
             {recipe.title}
           </Heading>
-          <Text tone="muted" className="max-w-prose">
+          <Text tone="muted" measure="prose">
             {recipe.introduction}
           </Text>
-        </header>
+        </Stack>
 
-        <section className="flex flex-col gap-3" aria-labelledby="why-recommended-heading">
+        <Stack as="section" gap="compact" aria-labelledby="why-recommended-heading">
           <Heading as="h2" id="why-recommended-heading" size="section">
             {copy.sections.whyRecommendedHeading}
           </Heading>
-          <Text className="text-prose-foreground">{recipe.whyRecommended}</Text>
-        </section>
+          <Text tone="prose">{recipe.whyRecommended}</Text>
+        </Stack>
 
-        <section className="flex flex-col gap-3" aria-labelledby="ingredients-heading">
+        <Stack as="section" gap="compact" aria-labelledby="ingredients-heading">
           <Heading as="h2" id="ingredients-heading" size="section">
             {copy.sections.ingredientsHeading}
           </Heading>
-          <ul className="list-disc space-y-1 pl-5 text-prose-foreground">
+          <Text as="ul" tone="prose">
             {recipe.ingredients.map((ingredient) => {
               const amount =
                 ingredient.quantity === null || ingredient.quantity === undefined
@@ -140,32 +91,38 @@ export function RecipeDetail({
                 </li>
               )
             })}
-          </ul>
-        </section>
+          </Text>
+        </Stack>
 
-        <section className="flex flex-col gap-3" aria-labelledby="instructions-heading">
+        <Stack as="section" gap="compact" aria-labelledby="instructions-heading">
           <Heading as="h2" id="instructions-heading" size="section">
             {copy.sections.instructionsHeading}
           </Heading>
-          <ol className="list-decimal space-y-3 pl-5 text-prose-foreground">
+          <Text as="ol" tone="prose">
             {recipe.instructions.map((step, index) => (
               <li key={step.id ?? index}>{step.instruction}</li>
             ))}
-          </ol>
-        </section>
+          </Text>
+        </Stack>
 
         {recipe.tip ? (
-          <aside className="flex flex-col gap-2 bg-muted p-4" aria-labelledby="recipe-tip-heading">
+          <Stack
+            as="aside"
+            gap="xs"
+            surface="muted"
+            padding="sm"
+            aria-labelledby="recipe-tip-heading"
+          >
             <Heading as="h2" id="recipe-tip-heading" size="card">
               {copy.sections.tipHeading}
             </Heading>
             <Text tone="muted">{recipe.tip}</Text>
-          </aside>
+          </Stack>
         ) : null}
 
         <Divider />
-        <section className="flex flex-col gap-3" aria-labelledby="more-recipes-heading">
-          <Text variant="eyebrow" tone="accent">
+        <Stack as="section" gap="compact" aria-labelledby="more-recipes-heading">
+          <Text id="more-recipes-heading" variant="eyebrow" tone="accent">
             {copy.recommendations.heading}
           </Text>
           {recommendation ? (
@@ -176,15 +133,15 @@ export function RecipeDetail({
               <Text tone="muted">
                 {recommendation.recommendationSummary || recommendation.summary}
               </Text>
-              <TextLink href={`/recipes/${recommendation.slug}`} linkComponent={linkComponent}>
+              <TextLink href={`/recipes/${recommendation.slug}`} linkComponent={Link}>
                 {copy.recommendations.readRecipeLabel}
               </TextLink>
             </>
           ) : (
             <Text tone="muted">{copy.recommendations.emptyMessage}</Text>
           )}
-        </section>
-      </article>
+        </Stack>
+      </Stack>
     </PageContent>
   )
 }

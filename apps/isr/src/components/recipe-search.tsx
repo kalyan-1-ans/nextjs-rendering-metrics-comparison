@@ -1,7 +1,9 @@
 'use client'
 
-import { ContentContainer } from '../layout/content-container'
-import { SearchInput } from '../forms/search-input'
+import { ContentContainer } from '@small-bites/ui/layout/content-container'
+import { Stack } from '@small-bites/ui/layout/stack'
+import { Label } from '@small-bites/ui/forms/label'
+import { SearchInput } from '@small-bites/ui/forms/search-input'
 
 type RecipeSearchProps = {
   label: string
@@ -13,17 +15,18 @@ type RecipeSearchProps = {
 export function RecipeSearch({ label, placeholder, value, onValueChange }: RecipeSearchProps) {
   return (
     <ContentContainer width="wide">
-      <section aria-labelledby="search-recipes-label" className="space-y-3">
-        <label id="search-recipes-label" className="block text-base font-medium">
+      <Stack as="section" aria-labelledby="search-recipes-label" gap="compact">
+        <Label id="search-recipes-label" htmlFor="search-recipes">
           {label}
-        </label>
+        </Label>
         <SearchInput
+          id="search-recipes"
           aria-labelledby="search-recipes-label"
           placeholder={placeholder}
           value={value}
           onValueChange={onValueChange}
         />
-      </section>
+      </Stack>
     </ContentContainer>
   )
 }

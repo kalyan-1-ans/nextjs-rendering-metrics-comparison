@@ -6,7 +6,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { cacheLife } from 'next/cache'
 import { getLatestRecipeSlugs, getRecipeContent } from '@small-bites/cms-data'
-import { RecipeDetail } from '@small-bites/ui/content/recipe-detail'
+import { RecipeDetail } from '@/components/recipe-detail'
 import { SiteLogo } from '@small-bites/ui/brand/site-logo'
 import { PageShell } from '@small-bites/ui/layout/page-shell'
 import { SiteHeader } from '@small-bites/ui/layout/site-header'
@@ -66,7 +66,6 @@ export default async function RecipePage({ params }: RecipeRouteProps) {
           rendered: settings.timestamps.renderedLabel,
         }}
         renderedAt={renderedAt}
-        linkComponent={Link}
       />
     </PageShell>
   )

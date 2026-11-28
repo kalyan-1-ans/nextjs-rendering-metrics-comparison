@@ -17,4 +17,3 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 export const Default: Story = {}
-export const CustomLabel: Story = { args: { 'aria-label': 'Loading recipes' } }

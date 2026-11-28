@@ -82,17 +82,17 @@ token than decorative dividers.
 
 Source folders, public import paths, and Storybook use functional categories:
 
-| Category        | Import prefix    | Components                                                                                                                                                              |
-| --------------- | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Brand and icons | `brand/`         | `SiteLogo`, `BrandWordmark`, `BrandIcon`, `Icon`                                                                                                                        |
-| Typography      | `typography/`    | `Heading`, `Text`                                                                                                                                                       |
-| Navigation      | `navigation/`    | `TextLink` |
+| Category        | Import prefix    | Components                                                                                                                                                  |
+| --------------- | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Brand and icons | `brand/`         | `SiteLogo`, `BrandWordmark`, `BrandIcon`, `Icon`                                                                                                            |
+| Typography      | `typography/`    | `Heading`, `Text`                                                                                                                                           |
+| Navigation      | `navigation/`    | `TextLink`                                                                                                                                                  |
 | Forms and Input | `forms/`         | `Button`, `IconButton`, `ToggleButton`, `Form`, `FormRow`, `FormField`, `Label`, `TextInput`, `TextArea`, `SearchInput`, `Select`, `RadioGroup`, `Checkbox` |
-| Content         | `content/`       | `Card`, `Divider`, `HeroBanner`, `PageIntroduction`, `TextSection`                                                                                                      |
-| Data display    | `data-display/`  | `Tag`, `PageTimestamps`                                                                                                                                                 |
-| Feedback        | `feedback/`      | `Skeleton`, `Spinner`, `StatusMessage`                                                                                                                                  |
-| Accessibility   | `accessibility/` | `SkipLink`, `VisuallyHidden`                                                                                                                                            |
-| Shared layout   | `layout/`        | `ContentContainer`, `SiteHeader`, `SiteFooter`, `PageShell`, `PageContent`, `Stack`                                                                                     |
+| Content         | `content/`       | `Divider`, `HeroBanner`, `PageIntroduction`, `TextSection`                                                                                                  |
+| Data display    | `data-display/`  | `Tag`, `PageTimestamps`                                                                                                                                     |
+| Feedback        | `feedback/`      | `Spinner`, `StatusMessage`                                                                                                                                  |
+| Accessibility   | `accessibility/` | `SkipLink`, `VisuallyHidden`                                                                                                                                |
+| Shared layout   | `layout/`        | `ContentContainer`, `SiteHeader`, `SiteFooter`, `PageShell`, `PageContent`, `Stack`                                                                         |
 
 For example, import `SearchInput` from `@small-bites/ui/forms/search-input`,
 `TextLink` from `@small-bites/ui/navigation/text-link`, and `PageTimestamps`
@@ -231,8 +231,6 @@ dedicated ARIA Controls.
   `SelectTrigger` id or give the trigger an
   `aria-label`. `FormField` can optionally supply its label and error. Map option labels
   through the Base UI `items` prop. The popup is portaled above page content.
-- `Card` has optional header, title, description, content, action, and footer
-  parts. It is a visual container; add explicit links or buttons for actions.
 - Base UI state-dependent `className` callbacks remain supported for styling
   within the design system. Apps use public variants and composition instead of
   styling overrides. Native props, ARIA attributes, and React 19 refs are forwarded.
@@ -298,7 +296,29 @@ ISR app composes the shared shell and hero for Home, and the introduction, text
 sections, back link, and timestamps for About. Contact reuses the introduction
 and page layout, with an app-owned form composed from shared fields and controls,
 and a separate confirmation preview.
-Recipe browsing and personalized sections remain future work.
+Recipe search, browsing, recommendations, details, and their content-listing
+composition live in `apps/isr/src/components`. They use the CMS types and shared
+UI primitives, and have no Storybook entries.
+
+The existing primitives support these app compositions:
+
+- `Stack` renders a `div` by default, or a semantic `article`, `section`, `header`,
+  `aside`, or `label` through `as`, forwarding that element's native props and ref.
+  `direction="row"` wraps its children; `align` and `justify` control alignment.
+  Gaps include `compact` (12px), `controls` (16px), `field` (20px), and `section`
+  (28px below 640px, 38px above), alongside the existing gaps.
+  `surface="outlined"` or `"muted"` controls appearance independently of padding.
+  `padding="sm"` uses 16px; `"panel"` uses 20px below 640px and 32px above.
+  `divider="top"` or `"bottom"` adds a border, `paddingTop="md"` adds 24px,
+  and `paddingBlock="row"` uses 24px below 640px and 32px above. All default to none.
+- `ContentContainer` supports an optional top `divider` and
+  `paddingBlock="section"` (32px above, 48px below), independent of its width.
+- `Heading preserveLines` preserves authored line breaks. `Text` supports
+  `tone="prose"`, `measure="prose"` (65ch) or `"wide"` (48rem), and semantic
+  `as="ul"`/`"ol"` lists with built-in markers and spacing. Text defaults to no
+  measure constraint. Native props and refs follow the chosen element.
+- `SelectTrigger width` defaults to `"content"`; `"standard"` uses 13rem.
+  It also accepts `{ base, sm? }` through `ResponsiveValue`, with `sm` from 640px.
 
 ## Data display
 
@@ -336,8 +356,8 @@ installed in another category. Adapt the source to the shared tokens, public nam
 and client boundaries. Do not overwrite existing customized components. Generated
 Base UI state class-name callbacks should use the local `mergeClassNames` helper.
 
-The initial Button, Card, Input, Checkbox, RadioGroup, Select, Label, Skeleton,
-and Spinner source was generated with shadcn 4.23.0 from its `base-nova` registry,
+The initial Button, Input, Checkbox, RadioGroup, Select, Label, and Spinner
+source was generated with shadcn 4.23.0 from its `base-nova` registry,
 then customized. shadcn/ui is MIT-licensed; see `LICENSE.shadcn`.
 
 The project Tailwind skill is pinned with provenance under
