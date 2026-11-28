@@ -88,9 +88,9 @@ Source folders, public import paths, and Storybook use functional categories:
 | Typography      | `typography/`    | `Heading`, `Text`                                                                                                                                           |
 | Navigation      | `navigation/`    | `TextLink`                                                                                                                                                  |
 | Forms and Input | `forms/`         | `Button`, `IconButton`, `ToggleButton`, `Form`, `FormRow`, `FormField`, `Label`, `TextInput`, `TextArea`, `SearchInput`, `Select`, `RadioGroup`, `Checkbox` |
-| Content         | `content/`       | `Divider`, `HeroBanner`, `PageIntroduction`, `ContentSection`                                                                                               |
+| Content         | `content/`       | `Divider`, `HeroBanner`, `PageIntroduction`, `ContentSection`, `RecipeTeaser`                                                                               |
 | Data display    | `data-display/`  | `Tag`, `PageTimestamps`                                                                                                                                     |
-| Feedback        | `feedback/`      | `Spinner`, `StatusMessage`                                                                                                                                  |
+| Feedback        | `feedback/`      | `Spinner`, `StatusMessage`, `Skeleton`                                                                                                                      |
 | Accessibility   | `accessibility/` | `SkipLink`, `VisuallyHidden`                                                                                                                                |
 | Layout          | `layout/`        | `ContentContainer`, `SiteHeader`, `SiteFooter`, `SiteLayout`, `PageContent`, `Stack`                                                                        |
 
@@ -135,6 +135,14 @@ dedicated ARIA Controls.
   exclusive. React's `key` stays on the element: `<ContentSection key={section.id} section={section} />`.
 - All `TextLink`s underline on hover, with consistent typography and sizing. They
   support the same optional `linkComponent` integration as the header.
+- `RecipeTeaser` previews a recipe with an `eyebrow`, `heading`, `description`,
+  and an arrow link using `href` and `linkLabel`. It owns the top divider and
+  spacing, preserves authored line breaks, and wraps within its available width.
+  `headingAs` defaults to `h2`; use `h3` beneath a section heading without changing
+  its visual size. A trailing arrow in `linkLabel` is replaced by the decorative
+  arrow. The summary has a maximum width of 28rem. Native article
+  attributes, events, and refs are forwarded. Supply `linkComponent` for router
+  navigation. Import it from `@small-bites/ui/content/recipe-teaser`.
 - `Button` has one fixed size and fills the available width below the `sm`
   breakpoint (640px), with natural sizing on larger screens. Its variants are
   `default` and `outline`. `IconButton` supports `default` and `ghost` and has
@@ -158,6 +166,11 @@ dedicated ARIA Controls.
   values follow native form resets. It has one fixed 44px height and its input
   type is always `search`. Supply a visible label or `aria-label`. Search queries
   and suggestions belong to the app.
+- `Skeleton` is a decorative placeholder, hidden from assistive technology.
+  `variant="text" | "heading"` controls height; `width="full" | "half"` controls
+  its proportion of the available space. Defaults are `text` and `full`. Its
+  pulse respects reduced-motion preferences. The consuming composition supplies
+  accessible loading text. Import it from `@small-bites/ui/feedback/skeleton`.
 - `TextInput` and `TextArea` accept optional `label`, `invalid`, and `errorMessage`
   props and render the complete field using shared `FormField` composition internally.
   Labels associate automatically, including when no `id` is supplied. An error message
