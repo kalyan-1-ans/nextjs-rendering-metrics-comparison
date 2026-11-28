@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { ContentContainer } from './content-container'
 const meta = {
-  title: 'Shared layout/ContentContainer',
+  title: 'Layout/ContentContainer',
   component: ContentContainer,
   argTypes: {
     children: { control: 'text' },

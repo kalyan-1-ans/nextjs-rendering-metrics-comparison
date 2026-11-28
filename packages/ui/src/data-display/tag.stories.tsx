@@ -10,7 +10,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A compact, non-interactive label for metadata such as a dietary category. Use children for its text; filtering and selection belong to form controls.',
+          'A compact, non-interactive metadata label with subtly rounded corners, a soft background, muted text, and no border. Use it for information such as a dietary category; filtering and selection belong to form controls. Its appearance stays the same across screen sizes.',
       },
     },
     controls: { include: ['children'] },

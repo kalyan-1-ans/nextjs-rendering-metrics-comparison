@@ -1,11 +1,9 @@
-import type { ComponentProps } from 'react'
 import Link from 'next/link'
 import { TextLink } from '@small-bites/ui/navigation/text-link'
 import { Divider } from '@small-bites/ui/content/divider'
 import { Heading } from '@small-bites/ui/typography/heading'
 import { Text } from '@small-bites/ui/typography/text'
-import { PageTimestamps } from '@small-bites/ui/data-display/page-timestamps'
-import { PageContent } from '@small-bites/ui/layout/page-content'
+import { PageContent, type PageContentProps } from '@small-bites/ui/layout/page-content'
 import { Stack } from '@small-bites/ui/layout/stack'
 import type { getRecipeContent } from '@small-bites/cms-data'
 
@@ -15,7 +13,7 @@ type RecipeDetailProps = {
   recipe: NonNullable<RecipeContent['recipe']>
   recommendation: RecipeContent['recommendation'] | undefined
   copy: RecipeContent['recipePage']
-  timestampLabels: ComponentProps<typeof PageTimestamps>['labels']
+  timestampLabels: PageContentProps['timestampLabels']
   renderedAt: string
 }
 
@@ -40,14 +38,10 @@ export function RecipeDetail({
 
   return (
     <PageContent
-      timestamps={
-        <PageTimestamps
-          createdAt={recipe.createdAt}
-          updatedAt={recipe.updatedAt}
-          renderedAt={renderedAt}
-          labels={timestampLabels}
-        />
-      }
+      createdAt={recipe.createdAt}
+      updatedAt={recipe.updatedAt}
+      renderedAt={renderedAt}
+      timestampLabels={timestampLabels}
     >
       <TextLink href="/" linkComponent={Link}>
         {copy.navigation.backLabel}

@@ -2,7 +2,7 @@ import { mobileViewport } from '../../.storybook/viewports'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { SiteFooter } from './site-footer'
 const meta = {
-  title: 'Shared layout/SiteFooter',
+  title: 'Layout/SiteFooter',
   component: SiteFooter,
   parameters: {
     docs: {

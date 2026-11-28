@@ -2,21 +2,30 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { TextLink } from '../navigation/text-link'
 import { PageIntroduction } from '../content/page-introduction'
 import { TextSection } from '../content/text-section'
-import { PageTimestamps } from '../data-display/page-timestamps'
 import { PageContent } from './page-content'
 
 const meta = {
-  title: 'Shared layout/PageContent',
+  title: 'Layout/PageContent',
   component: PageContent,
   parameters: {
     docs: {
       description: {
         component:
-          'A page body container with responsive section spacing, vertical padding, and an optional timestamps slot. It inherits the shared content width and gutters from ContentContainer.',
+          'A page body container with responsive section spacing, vertical padding, and built-in page timestamps. Supply the render time; created and updated dates are shown when available. It inherits the shared content width and gutters from ContentContainer.',
       },
     },
     layout: 'fullscreen',
-    controls: { include: ['as', 'width', 'children', 'timestamps'] },
+    controls: {
+      include: [
+        'as',
+        'width',
+        'children',
+        'createdAt',
+        'updatedAt',
+        'renderedAt',
+        'timestampLabels',
+      ],
+    },
   },
   argTypes: {
     as: { control: 'select', options: ['div', 'main', 'section'] },
@@ -48,24 +57,16 @@ const meta = {
         short: <TextSection heading="A small blog, on purpose." body="Good food, simply put." />,
       },
     },
-    timestamps: {
-      control: 'select',
-      options: ['shown', 'hidden'],
-      mapping: {
-        shown: (
-          <PageTimestamps
-            createdAt="2026-11-01T09:05:12Z"
-            updatedAt="2026-11-12T14:06:27Z"
-            renderedAt="2026-11-15T10:25:43Z"
-          />
-        ),
-        hidden: null,
-      },
-    },
+    createdAt: { control: 'text' },
+    updatedAt: { control: 'text' },
+    renderedAt: { control: 'text' },
+    timestampLabels: { control: 'object' },
   },
   args: {
     children: 'example',
-    timestamps: 'shown',
+    createdAt: '2026-11-01T09:05:12Z',
+    updatedAt: '2026-11-12T14:06:27Z',
+    renderedAt: '2026-11-15T10:25:43Z',
   },
 } satisfies Meta<typeof PageContent>
 export default meta

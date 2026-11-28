@@ -7,10 +7,7 @@ import { notFound } from 'next/navigation'
 import { cacheLife } from 'next/cache'
 import { getLatestRecipeSlugs, getRecipeContent } from '@small-bites/cms-data'
 import { RecipeDetail } from '@/components/recipe-detail'
-import { SiteLogo } from '@small-bites/ui/brand/site-logo'
-import { PageShell } from '@small-bites/ui/layout/page-shell'
-import { SiteHeader } from '@small-bites/ui/layout/site-header'
-import { SiteFooter } from '@small-bites/ui/layout/site-footer'
+import { SiteLayout } from '@small-bites/ui/layout/site-layout'
 
 type RecipeRouteProps = { params: Promise<{ slug: string }> }
 
@@ -42,19 +39,14 @@ export default async function RecipePage({ params }: RecipeRouteProps) {
   const renderedAt = new Date().toISOString()
 
   return (
-    <PageShell
-      header={
-        <SiteHeader
-          linkComponent={Link}
-          links={settings.navigation.links}
-          navigationLabel={settings.navigation.label}
-          currentHref="/"
-          brand={<SiteLogo>{settings.branding.siteName}</SiteLogo>}
-        />
-      }
-      footer={
-        <SiteFooter tagline={settings.footer.tagline} copyright={settings.footer.description} />
-      }
+    <SiteLayout
+      siteName={settings.branding.siteName}
+      links={settings.navigation.links}
+      navigationLabel={settings.navigation.label}
+      linkComponent={Link}
+      currentHref="/"
+      tagline={settings.footer.tagline}
+      copyright={settings.footer.description}
     >
       <RecipeDetail
         recipe={recipe}
@@ -67,6 +59,6 @@ export default async function RecipePage({ params }: RecipeRouteProps) {
         }}
         renderedAt={renderedAt}
       />
-    </PageShell>
+    </SiteLayout>
   )
 }

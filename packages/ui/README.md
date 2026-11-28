@@ -92,7 +92,7 @@ Source folders, public import paths, and Storybook use functional categories:
 | Data display    | `data-display/`  | `Tag`, `PageTimestamps`                                                                                                                                     |
 | Feedback        | `feedback/`      | `Spinner`, `StatusMessage`                                                                                                                                  |
 | Accessibility   | `accessibility/` | `SkipLink`, `VisuallyHidden`                                                                                                                                |
-| Shared layout   | `layout/`        | `ContentContainer`, `SiteHeader`, `SiteFooter`, `PageShell`, `PageContent`, `Stack`                                                                         |
+| Layout          | `layout/`        | `ContentContainer`, `SiteHeader`, `SiteFooter`, `SiteLayout`, `PageContent`, `Stack`                                                                         |
 
 For example, import `SearchInput` from `@small-bites/ui/forms/search-input`,
 `TextLink` from `@small-bites/ui/navigation/text-link`, and `PageTimestamps`
@@ -265,11 +265,15 @@ lets compact serving choices retain their width while food preferences can
 fill mobile rows. Other components adopt the same API pattern when needed;
 their existing sizing behavior remains component-owned.
 
-## Shared layout
+## Layout
 
-- `PageShell`: `header`, `children`, and `footer` slots with optional
-  `mainContentId`. It supplies the main landmark, skip-link destination, and
-  viewport-height layout without app-authored styling.
+- `SiteLayout`: built-in `SiteHeader`, `SiteLogo`, and `SiteFooter`, with page
+  content supplied through `children`. Pass `siteName`, navigation `links`,
+  `tagline`, and `copyright` as data, plus `currentHref`, `navigationLabel`, or
+  `linkComponent` when needed. It supplies the main landmark and viewport-height
+  layout, and keeps the header skip link synchronized with `mainContentId`
+  (default `main-content`). Native div attributes, events, and refs are forwarded.
+  Import it from `@small-bites/ui/layout/site-layout`.
 - `ContentContainer`: `as="div" | "main" | "section"`, and
   `width="content" | "wide"`, plus native element props.
 - `Stack`: vertical layout with `gap="none" | "xs" | "sm" | "md" | "lg"` and
@@ -277,7 +281,10 @@ their existing sizing behavior remains component-owned.
   stretched children. Use `align="start"` when children should size naturally;
   responsive button width remains owned by `Button`.
 - `PageContent`: content-width layout for information pages, with responsive
-  vertical spacing, room below short pages, and an optional `timestamps` slot.
+  vertical spacing, room below short pages, and built-in `PageTimestamps`.
+  Supply the required `renderedAt` ISO string from the page's render/cache boundary.
+  `createdAt` and `updatedAt` are shown when available; `timestampLabels` customizes
+  the labels. Callers supply data rather than a timestamp component slot.
 - `SiteHeader`: required `links` (`{ label, href }[]`); optional `currentHref`,
   `homeHref`, `linkComponent`, `brand` slot, `navigationLabel`, `skipLinkLabel`, and
   `mainContentId`. The app supplies its active route. Native anchors work without

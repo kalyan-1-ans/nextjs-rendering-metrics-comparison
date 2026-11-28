@@ -4,7 +4,7 @@ import { Text } from '../typography/text'
 import { Stack } from './stack'
 
 const meta = {
-  title: 'Shared layout/Stack',
+  title: 'Layout/Stack',
   component: Stack,
   argTypes: {
     gap: { control: 'select', options: ['none', 'xs', 'sm', 'md', 'lg', 'xl'] },

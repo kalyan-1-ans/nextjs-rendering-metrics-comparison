@@ -28,16 +28,6 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 export const Default: Story = {}
-export const CreatedOnly: Story = { args: { updatedAt: undefined, renderedAt: undefined } }
-export const CustomLabels: Story = {
-  args: { labels: { created: 'Published', updated: 'Last edited', rendered: 'Page generated' } },
-}
-export const MissingDates: Story = {
-  args: { createdAt: undefined, updatedAt: undefined, renderedAt: undefined },
-}
-export const InvalidDate: Story = {
-  args: { createdAt: 'invalid', updatedAt: undefined, renderedAt: undefined },
-}
 
 export const Mobile: Story = {
   ...mobileViewport,

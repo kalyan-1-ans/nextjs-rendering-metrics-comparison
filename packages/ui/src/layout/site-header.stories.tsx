@@ -5,7 +5,7 @@ import { ContentContainer } from './content-container'
 import { SiteHeader } from './site-header'
 import { SiteLogo } from '../brand/site-logo'
 const meta = {
-  title: 'Shared layout/SiteHeader',
+  title: 'Layout/SiteHeader',
   component: SiteHeader,
   parameters: {
     docs: {
