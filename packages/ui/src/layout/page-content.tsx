@@ -4,15 +4,19 @@ import { cn } from '#lib/utils'
 
 export type PageContentProps = ContentContainerProps &
   Pick<PageTimestampsProps, 'createdAt' | 'updatedAt'> & {
-    renderedAt: string
-    timestampLabels?: PageTimestampsProps['labels']
+    serverRenderedAt: string
+    timestampLabels?: {
+      createdLabel: string
+      updatedLabel: string
+      renderedLabel: string
+    }
   }
 
 export function PageContent({
   children,
   createdAt,
   updatedAt,
-  renderedAt,
+  serverRenderedAt,
   timestampLabels,
   className,
   ...props
@@ -25,8 +29,14 @@ export function PageContent({
       <PageTimestamps
         createdAt={createdAt}
         updatedAt={updatedAt}
-        renderedAt={renderedAt}
-        labels={timestampLabels}
+        serverRenderedAt={serverRenderedAt}
+        labels={
+          timestampLabels && {
+            created: timestampLabels.createdLabel,
+            updated: timestampLabels.updatedLabel,
+            rendered: timestampLabels.renderedLabel,
+          }
+        }
       />
     </ContentContainer>
   )

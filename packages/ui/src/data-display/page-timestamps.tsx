@@ -4,7 +4,7 @@ import { cn } from '#lib/utils'
 export type PageTimestampsProps = ComponentProps<'dl'> & {
   createdAt?: string
   updatedAt?: string
-  renderedAt?: string
+  serverRenderedAt?: string
   labels?: { created?: string; updated?: string; rendered?: string }
 }
 
@@ -17,7 +17,7 @@ const formatter = new Intl.DateTimeFormat('en-AU', {
 export function PageTimestamps({
   createdAt,
   updatedAt,
-  renderedAt,
+  serverRenderedAt,
   labels,
   className,
   ...props
@@ -25,7 +25,7 @@ export function PageTimestamps({
   const entries = [
     { label: labels?.created ?? 'Created', value: createdAt },
     { label: labels?.updated ?? 'Updated', value: updatedAt },
-    { label: labels?.rendered ?? 'Rendered', value: renderedAt },
+    { label: labels?.rendered ?? 'Rendered', value: serverRenderedAt },
   ].filter(
     (entry): entry is { label: string; value: string } =>
       Boolean(entry.value) && Number.isFinite(Date.parse(entry.value!)),

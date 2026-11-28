@@ -515,11 +515,19 @@ export const globals = {
     sections: [
       {
         heading: 'Nothing fancy. That’s the idea.',
-        body: 'Small bites is about everyday food: a reliable bowl of pasta, a better lunch, and simple ingredients that work well together. Short recommendations, a few useful tips, and no long stories before the good part.',
+        paragraphs: [
+          {
+            text: 'Small bites is about everyday food: a reliable bowl of pasta, a better lunch, and simple ingredients that work well together. Short recommendations, a few useful tips, and no long stories before the good part.',
+          },
+        ],
       },
       {
         heading: 'A small blog, on purpose.',
-        body: 'Small Bites is a demo recipe blog, built to explore different ways of rendering the same content with Next.js.',
+        paragraphs: [
+          {
+            text: 'Small Bites is a demo recipe blog, built to explore different ways of rendering the same content with Next.js.',
+          },
+        ],
       },
     ],
     backLinkLabel: '← Back to all recommendations',

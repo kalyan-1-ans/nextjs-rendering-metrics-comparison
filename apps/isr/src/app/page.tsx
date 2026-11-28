@@ -22,15 +22,7 @@ export default async function Home() {
   cacheLife('max')
   const [{ settings, home }, recipes] = await Promise.all([getHomeContent(), getHomeRecipes()])
   return (
-    <SiteLayout
-      siteName={settings.branding.siteName}
-      links={settings.navigation.links}
-      navigationLabel={settings.navigation.label}
-      linkComponent={Link}
-      currentHref="/"
-      tagline={settings.footer.tagline}
-      copyright={settings.footer.description}
-    >
+    <SiteLayout site={settings} linkComponent={Link} currentHref="/">
       <HeroBanner {...home.hero} />
       <RecipeExperience home={home} recipes={recipes} />
     </SiteLayout>

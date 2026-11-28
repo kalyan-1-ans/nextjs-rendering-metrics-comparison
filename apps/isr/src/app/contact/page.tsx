@@ -22,27 +22,15 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function Contact() {
   cacheLife('max')
   const { settings, contact } = await getContactContent()
-  const renderedAt = new Date().toISOString()
+  const serverRenderedAt = new Date().toISOString()
 
   return (
-    <SiteLayout
-      siteName={settings.branding.siteName}
-      links={settings.navigation.links}
-      navigationLabel={settings.navigation.label}
-      linkComponent={Link}
-      currentHref="/contact"
-      tagline={settings.footer.tagline}
-      copyright={settings.footer.description}
-    >
+    <SiteLayout site={settings} linkComponent={Link} currentHref="/contact">
       <PageContent
         createdAt={contact.createdAt ?? undefined}
         updatedAt={contact.updatedAt ?? undefined}
-        renderedAt={renderedAt}
-        timestampLabels={{
-          created: settings.timestamps.createdLabel,
-          updated: settings.timestamps.updatedLabel,
-          rendered: settings.timestamps.renderedLabel,
-        }}
+        serverRenderedAt={serverRenderedAt}
+        timestampLabels={settings.timestamps}
       >
         <PageIntroduction {...contact.introduction} />
         <ContactForm copy={contact.form} privacyCopy={contact.privacyCopy} />

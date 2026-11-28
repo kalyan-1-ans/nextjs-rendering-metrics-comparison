@@ -7,7 +7,7 @@ import { cacheLife } from 'next/cache'
 import { getAboutContent } from '@small-bites/cms-data'
 import { TextLink } from '@small-bites/ui/navigation/text-link'
 import { PageIntroduction } from '@small-bites/ui/content/page-introduction'
-import { TextSection } from '@small-bites/ui/content/text-section'
+import { ContentSection } from '@small-bites/ui/content/content-section'
 import { PageContent } from '@small-bites/ui/layout/page-content'
 import { SiteLayout } from '@small-bites/ui/layout/site-layout'
 
@@ -23,31 +23,19 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function About() {
   cacheLife('max')
   const { settings, about } = await getAboutContent()
-  const renderedAt = new Date().toISOString()
+  const serverRenderedAt = new Date().toISOString()
 
   return (
-    <SiteLayout
-      siteName={settings.branding.siteName}
-      links={settings.navigation.links}
-      navigationLabel={settings.navigation.label}
-      linkComponent={Link}
-      currentHref="/about"
-      tagline={settings.footer.tagline}
-      copyright={settings.footer.description}
-    >
+    <SiteLayout site={settings} linkComponent={Link} currentHref="/about">
       <PageContent
         createdAt={about.createdAt ?? undefined}
         updatedAt={about.updatedAt ?? undefined}
-        renderedAt={renderedAt}
-        timestampLabels={{
-          created: settings.timestamps.createdLabel,
-          updated: settings.timestamps.updatedLabel,
-          rendered: settings.timestamps.renderedLabel,
-        }}
+        serverRenderedAt={serverRenderedAt}
+        timestampLabels={settings.timestamps}
       >
         <PageIntroduction {...about.introduction} />
         {about.sections.map((section) => (
-          <TextSection key={section.id} heading={section.heading} body={section.body} />
+          <ContentSection key={section.id} section={section} />
         ))}
         <TextLink href="/" linkComponent={Link}>
           {about.backLinkLabel}

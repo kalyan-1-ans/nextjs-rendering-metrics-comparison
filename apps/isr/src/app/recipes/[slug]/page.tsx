@@ -36,28 +36,16 @@ export default async function RecipePage({ params }: RecipeRouteProps) {
   if (!recipe) {
     notFound()
   }
-  const renderedAt = new Date().toISOString()
+  const serverRenderedAt = new Date().toISOString()
 
   return (
-    <SiteLayout
-      siteName={settings.branding.siteName}
-      links={settings.navigation.links}
-      navigationLabel={settings.navigation.label}
-      linkComponent={Link}
-      currentHref="/"
-      tagline={settings.footer.tagline}
-      copyright={settings.footer.description}
-    >
+    <SiteLayout site={settings} linkComponent={Link} currentHref="/">
       <RecipeDetail
         recipe={recipe}
         recommendation={recommendation}
         copy={recipePage}
-        timestampLabels={{
-          created: settings.timestamps.createdLabel,
-          updated: settings.timestamps.updatedLabel,
-          rendered: settings.timestamps.renderedLabel,
-        }}
-        renderedAt={renderedAt}
+        timestampLabels={settings.timestamps}
+        serverRenderedAt={serverRenderedAt}
       />
     </SiteLayout>
   )

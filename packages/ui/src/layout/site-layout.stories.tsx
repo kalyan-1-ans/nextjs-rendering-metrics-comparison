@@ -18,43 +18,37 @@ const meta = {
     docs: {
       description: {
         component:
-          'Provides the full-height site layout with a built-in branded header, navigation, skip link, and footer. Supply site content as data and page content as children. The main area fills the remaining viewport; navigation wraps on narrow screens and footer content stacks below 640px.',
+          'Provides the full-height site layout with a built-in branded header, navigation, skip link, and footer. Supply branding, navigation, and footer content through one site object and page content as children. The main area fills the remaining viewport; navigation wraps on narrow screens and footer content stacks below 640px.',
       },
     },
     layout: 'fullscreen',
     controls: {
-      include: [
-        'siteName',
-        'links',
-        'currentHref',
-        'navigationLabel',
-        'tagline',
-        'copyright',
-        'children',
-        'mainContentId',
-      ],
+      include: ['site', 'currentHref', 'children', 'mainContentId'],
     },
   },
   args: {
-    siteName: 'Small bites.',
-    links: [
-      { label: 'Home', href: '/' },
-      { label: 'About', href: '/about' },
-      { label: 'Contact us', href: '/contact' },
-    ],
+    site: {
+      branding: { siteName: 'Small bites.' },
+      navigation: {
+        label: 'Main navigation',
+        links: [
+          { label: 'Home', href: '/' },
+          { label: 'About', href: '/about' },
+          { label: 'Contact us', href: '/contact' },
+        ],
+      },
+      footer: {
+        tagline: 'Small bites. Good food, simply put.',
+        description: 'A little food blog · 2026',
+      },
+    },
     currentHref: '/',
     mainContentId: 'main-content',
-    tagline: 'Small bites. Good food, simply put.',
-    copyright: 'A little food blog · 2026',
     children: 'hero',
   },
   argTypes: {
-    siteName: { control: 'text' },
-    links: { control: 'object' },
+    site: { control: 'object' },
     currentHref: { control: 'text' },
-    navigationLabel: { control: 'text' },
-    tagline: { control: 'text' },
-    copyright: { control: 'text' },
     children: {
       control: 'select',
       options: ['hero', 'short'],

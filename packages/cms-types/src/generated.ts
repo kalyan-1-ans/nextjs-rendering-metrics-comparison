@@ -575,7 +575,10 @@ export interface AboutPage {
   };
   sections: {
     heading: string;
-    body: string;
+    paragraphs: {
+      text: string;
+      id?: string | null;
+    }[];
     id?: string | null;
   }[];
   backLinkLabel: string;
@@ -845,7 +848,12 @@ export interface AboutPageSelect<T extends boolean = true> {
     | T
     | {
         heading?: T;
-        body?: T;
+        paragraphs?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
         id?: T;
       };
   backLinkLabel?: T;

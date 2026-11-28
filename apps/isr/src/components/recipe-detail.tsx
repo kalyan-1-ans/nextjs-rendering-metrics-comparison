@@ -14,7 +14,7 @@ type RecipeDetailProps = {
   recommendation: RecipeContent['recommendation'] | undefined
   copy: RecipeContent['recipePage']
   timestampLabels: PageContentProps['timestampLabels']
-  renderedAt: string
+  serverRenderedAt: string
 }
 
 const mealTypeKeys = {
@@ -32,7 +32,7 @@ export function RecipeDetail({
   recommendation,
   copy,
   timestampLabels,
-  renderedAt,
+  serverRenderedAt,
 }: RecipeDetailProps) {
   const mealLabel = copy.metadata[mealTypeKeys[recipe.mealType]]
 
@@ -40,7 +40,7 @@ export function RecipeDetail({
     <PageContent
       createdAt={recipe.createdAt}
       updatedAt={recipe.updatedAt}
-      renderedAt={renderedAt}
+      serverRenderedAt={serverRenderedAt}
       timestampLabels={timestampLabels}
     >
       <TextLink href="/" linkComponent={Link}>

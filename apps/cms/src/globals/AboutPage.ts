@@ -20,7 +20,13 @@ export const AboutPage: GlobalConfig = {
       minRows: 1,
       fields: [
         { name: 'heading', type: 'textarea', required: true },
-        { name: 'body', type: 'textarea', required: true },
+        {
+          name: 'paragraphs',
+          type: 'array',
+          required: true,
+          minRows: 1,
+          fields: [{ name: 'text', type: 'textarea', required: true }],
+        },
       ],
     },
     ...textFields('backLinkLabel'),

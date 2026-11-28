@@ -7,7 +7,7 @@ const meta = {
   argTypes: {
     createdAt: { control: 'text' },
     updatedAt: { control: 'text' },
-    renderedAt: { control: 'text' },
+    serverRenderedAt: { control: 'text' },
     labels: { control: 'object' },
   },
   parameters: {
@@ -17,12 +17,12 @@ const meta = {
           'Shows available created, updated, and rendered dates in Australia/Brisbane time. Entries wrap onto additional rows on narrow screens; missing or invalid dates are omitted.',
       },
     },
-    controls: { include: ['createdAt', 'updatedAt', 'renderedAt', 'labels'] },
+    controls: { include: ['createdAt', 'updatedAt', 'serverRenderedAt', 'labels'] },
   },
   args: {
     createdAt: '2026-11-20T00:00:00Z',
     updatedAt: '2026-11-24T04:30:00Z',
-    renderedAt: '2026-11-25T05:00:00Z',
+    serverRenderedAt: '2026-11-25T05:00:00Z',
   },
 } satisfies Meta<typeof PageTimestamps>
 export default meta

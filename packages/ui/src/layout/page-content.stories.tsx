@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { TextLink } from '../navigation/text-link'
 import { PageIntroduction } from '../content/page-introduction'
-import { TextSection } from '../content/text-section'
+import { ContentSection } from '../content/content-section'
 import { PageContent } from './page-content'
 
 const meta = {
@@ -22,7 +22,7 @@ const meta = {
         'children',
         'createdAt',
         'updatedAt',
-        'renderedAt',
+        'serverRenderedAt',
         'timestampLabels',
       ],
     },
@@ -43,30 +43,47 @@ const meta = {
                 'A small collection of things worth eating,\nfor people who just want a good meal.'
               }
             />
-            <TextSection
+            <ContentSection
               heading="Nothing fancy. That’s the idea."
-              body="Small bites is about everyday food: a reliable bowl of pasta, a better lunch, and simple ingredients that work well together. Short recommendations, a few useful tips, and no long stories before the good part."
+              paragraphs={[
+                'Small bites is about everyday food: a reliable bowl of pasta, a better lunch, and simple ingredients that work well together. Short recommendations, a few useful tips, and no long stories before the good part.',
+              ]}
             />
-            <TextSection
+            <ContentSection
               heading="A small blog, on purpose."
-              body="Small Bites is a demo recipe blog, built to explore different ways of rendering the same content with Next.js."
+              paragraphs={[
+                'Small Bites is a demo recipe blog, built to explore different ways of rendering the same content with Next.js.',
+              ]}
             />
             <TextLink href="#home">← Back to all recommendations</TextLink>
           </>
         ),
-        short: <TextSection heading="A small blog, on purpose." body="Good food, simply put." />,
+        short: (
+          <ContentSection
+            heading="A small blog, on purpose."
+            paragraphs={['Good food, simply put.']}
+          />
+        ),
       },
     },
     createdAt: { control: 'text' },
     updatedAt: { control: 'text' },
-    renderedAt: { control: 'text' },
-    timestampLabels: { control: 'object' },
+    serverRenderedAt: { control: 'text' },
+    timestampLabels: {
+      control: 'object',
+      description: 'Display labels using createdLabel, updatedLabel, and renderedLabel.',
+    },
   },
   args: {
     children: 'example',
     createdAt: '2026-11-01T09:05:12Z',
     updatedAt: '2026-11-12T14:06:27Z',
-    renderedAt: '2026-11-15T10:25:43Z',
+    serverRenderedAt: '2026-11-15T10:25:43Z',
+    timestampLabels: {
+      createdLabel: 'Created',
+      updatedLabel: 'Updated',
+      renderedLabel: 'Rendered',
+    },
   },
 } satisfies Meta<typeof PageContent>
 export default meta

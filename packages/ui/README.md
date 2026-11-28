@@ -88,7 +88,7 @@ Source folders, public import paths, and Storybook use functional categories:
 | Typography      | `typography/`    | `Heading`, `Text`                                                                                                                                           |
 | Navigation      | `navigation/`    | `TextLink`                                                                                                                                                  |
 | Forms and Input | `forms/`         | `Button`, `IconButton`, `ToggleButton`, `Form`, `FormRow`, `FormField`, `Label`, `TextInput`, `TextArea`, `SearchInput`, `Select`, `RadioGroup`, `Checkbox` |
-| Content         | `content/`       | `Divider`, `HeroBanner`, `PageIntroduction`, `TextSection`                                                                                                  |
+| Content         | `content/`       | `Divider`, `HeroBanner`, `PageIntroduction`, `ContentSection`                                                                                                  |
 | Data display    | `data-display/`  | `Tag`, `PageTimestamps`                                                                                                                                     |
 | Feedback        | `feedback/`      | `Spinner`, `StatusMessage`                                                                                                                                  |
 | Accessibility   | `accessibility/` | `SkipLink`, `VisuallyHidden`                                                                                                                                |
@@ -127,10 +127,14 @@ dedicated ARIA Controls.
   `Text`. Import it from `@small-bites/ui/feedback/status-message`.
 - `PageIntroduction` combines the eyebrow, page heading (32px on mobile, 42px
   on larger screens), and description, preserving authored line breaks.
-- `TextSection` combines a section heading and plain-text body with readable
-  typography and spacing. All `TextLink`s underline on hover, with consistent
-  typography and sizing. They support the same optional `linkComponent`
-  integration as the header.
+- `ContentSection` combines a heading and a `paragraphs` array of plain-text
+  strings. Each entry renders as its own paragraph, preserving internal line breaks,
+  with responsive typography and shared spacing. Import it from `content/content-section`.
+  Alternatively, pass `section={section}` with `{ heading, paragraphs: [{ text, id? }] }`,
+  matching a CMS section directly. The object form and separate props are mutually
+  exclusive. React's `key` stays on the element: `<ContentSection key={section.id} section={section} />`.
+- All `TextLink`s underline on hover, with consistent typography and sizing. They
+  support the same optional `linkComponent` integration as the header.
 - `Button` has one fixed size and fills the available width below the `sm`
   breakpoint (640px), with natural sizing on larger screens. Its variants are
   `default` and `outline`. `IconButton` supports `default` and `ghost` and has
@@ -268,10 +272,12 @@ their existing sizing behavior remains component-owned.
 ## Layout
 
 - `SiteLayout`: built-in `SiteHeader`, `SiteLogo`, and `SiteFooter`, with page
-  content supplied through `children`. Pass `siteName`, navigation `links`,
-  `tagline`, and `copyright` as data, plus `currentHref`, `navigationLabel`, or
-  `linkComponent` when needed. It supplies the main landmark and viewport-height
-  layout, and keeps the header skip link synchronized with `mainContentId`
+  content supplied through `children`. Pass one resolved `site` object containing
+  `branding.siteName`, `navigation.links`, optional `navigation.label`, and
+  `footer.tagline`/`footer.description`, plus `currentHref` or `linkComponent`
+  when needed. CMS query results can supply `site={settings}` directly; fetching
+  and router-specific caching stay in the app. It supplies the main landmark and
+  viewport-height layout, and keeps the header skip link synchronized with `mainContentId`
   (default `main-content`). Native div attributes, events, and refs are forwarded.
   Import it from `@small-bites/ui/layout/site-layout`.
 - `ContentContainer`: `as="div" | "main" | "section"`, and
@@ -282,9 +288,11 @@ their existing sizing behavior remains component-owned.
   responsive button width remains owned by `Button`.
 - `PageContent`: content-width layout for information pages, with responsive
   vertical spacing, room below short pages, and built-in `PageTimestamps`.
-  Supply the required `renderedAt` ISO string from the page's render/cache boundary.
-  `createdAt` and `updatedAt` are shown when available; `timestampLabels` customizes
-  the labels. Callers supply data rather than a timestamp component slot.
+  Supply the required `serverRenderedAt` ISO string from the page's render/cache boundary.
+  `createdAt` and `updatedAt` are shown when available. Pass
+  `timestampLabels={settings.timestamps}` directly, using `createdLabel`,
+  `updatedLabel`, and `renderedLabel`; PageContent maps these to its built-in
+  timestamps. Callers supply data rather than a timestamp component slot.
 - `SiteHeader`: required `links` (`{ label, href }[]`); optional `currentHref`,
   `homeHref`, `linkComponent`, `brand` slot, `navigationLabel`, `skipLinkLabel`, and
   `mainContentId`. The app supplies its active route. Native anchors work without
@@ -329,7 +337,7 @@ The existing primitives support these app compositions:
 
 ## Data display
 
-- `PageTimestamps`: optional ISO `createdAt`, `updatedAt`, and `renderedAt`
+- `PageTimestamps`: optional ISO `createdAt`, `updatedAt`, and `serverRenderedAt`
   strings plus label overrides. Missing or invalid dates are omitted. Values are
   formatted consistently in `en-AU` and `Australia/Brisbane` on server and client.
   The app supplies rendering time; the component never reads the current clock.

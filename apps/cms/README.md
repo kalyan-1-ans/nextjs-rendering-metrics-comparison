@@ -398,6 +398,12 @@ The package contains types only and has no runtime dependencies. The CMS uses it
 Regenerate and commit types after schema edits; do not edit generated types or
 maintain separate handwritten recipe/page interfaces in consumer apps.
 
+The About page stores each section as a heading and an ordered `paragraphs`
+array of `{ text }` entries. Paragraph text is plain text, with line breaks allowed
+inside a paragraph. The `about_section_paragraphs` migration preserves current
+content and saved versions, splitting the old body only at blank lines; rollback
+joins paragraphs with blank lines. Apply it before serving the updated About page.
+
 ## Database migrations and production
 
 Use a separate production database. Development schema synchronization does not
