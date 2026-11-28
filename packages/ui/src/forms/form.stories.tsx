@@ -36,13 +36,7 @@ const meta = {
         <Form {...args} aria-describedby={`${id}-description`}>
           <FormRow>
             <FormField label="Name" htmlFor={`${id}-name`}>
-              <TextInput
-                id={`${id}-name`}
-                name="name"
-                autoComplete="name"
-                controlSize="lg"
-                required
-              />
+              <TextInput id={`${id}-name`} name="name" autoComplete="name" required />
             </FormField>
             <FormField label="Email" htmlFor={`${id}-email`}>
               <TextInput
@@ -50,13 +44,12 @@ const meta = {
                 name="email"
                 type="email"
                 autoComplete="email"
-                controlSize="lg"
                 required
               />
             </FormField>
           </FormRow>
           <FormField label="About you" htmlFor={`${id}-bio`}>
-            <TextArea id={`${id}-bio`} name="bio" controlSize="lg" rows={5} />
+            <TextArea id={`${id}-bio`} name="bio" rows={5} />
           </FormField>
           <Stack gap="sm" align="start">
             <Button type="submit">Save details</Button>

@@ -1,6 +1,6 @@
 import type { ComponentProps, ReactNode } from 'react'
 import { ContentContainer } from './content-container'
-import { TextLink } from '../forms/text-link'
+import { TextLink } from '../navigation/text-link'
 import type { NavigationItem } from './site-header'
 import { cn } from '#lib/utils'
 

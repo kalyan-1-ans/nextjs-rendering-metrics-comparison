@@ -8,9 +8,7 @@ const meta = {
   argTypes: {
     value: { control: 'text' },
     placeholder: { control: 'text' },
-    controlSize: { control: 'select', options: ['default', 'lg'] },
     disabled: { control: 'boolean' },
-    readOnly: { control: 'boolean' },
     required: { control: 'boolean' },
     type: {
       control: 'select',
@@ -21,11 +19,11 @@ const meta = {
     docs: {
       description: {
         component:
-          'A single-line input with native attributes, refs, and both controlled and uncontrolled values. Use controlSize="lg" for a larger mobile touch target; native numeric size remains available. Pair it with Label or an accessible name. FormField is optional for field labels and validation.',
+          'A single-line input with one fixed 44px height, native attributes, refs, and controlled or uncontrolled values. Native numeric size remains supported. Pair it with Label or an accessible name; FormField is optional for field labels and validation.',
       },
     },
     controls: {
-      include: ['value', 'placeholder', 'controlSize', 'disabled', 'readOnly', 'required', 'type'],
+      include: ['value', 'placeholder', 'disabled', 'required', 'type'],
     },
   },
   args: {
@@ -44,5 +42,4 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 export const Default: Story = {}
-export const Large: Story = { args: { controlSize: 'lg' } }
 export const Disabled: Story = { args: { disabled: true } }

@@ -5,6 +5,8 @@ import { Field } from '@base-ui/react/field'
 import { Fieldset } from '@base-ui/react/fieldset'
 import { cn } from '#lib/utils'
 import { FormFieldContext } from '#lib/form-field-context'
+import { labelClasses } from '#lib/label-styles'
+import { Label } from './label'
 
 type ValidationProps = {
   invalid?: boolean
@@ -22,7 +24,6 @@ export type FormFieldProps = ValidationProps &
   )
 
 const fieldClasses = 'flex min-w-0 flex-col gap-2'
-const labelClasses = 'text-base leading-6 font-normal sm:text-sm sm:leading-[22px]'
 
 function FieldError({ invalid, errorMessage }: ValidationProps) {
   return invalid && errorMessage ? (
@@ -75,7 +76,7 @@ export function FormField(props: FormFieldProps) {
       {...fieldProps}
     >
       {label !== undefined && label !== null ? (
-        <Field.Label htmlFor={htmlFor} className={labelClasses}>
+        <Field.Label htmlFor={htmlFor} render={<Label />}>
           {label}
         </Field.Label>
       ) : null}

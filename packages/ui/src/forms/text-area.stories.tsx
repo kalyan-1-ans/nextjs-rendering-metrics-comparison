@@ -8,9 +8,7 @@ const meta = {
   argTypes: {
     value: { control: 'text' },
     placeholder: { control: 'text' },
-    controlSize: { control: 'select', options: ['default', 'lg'] },
     disabled: { control: 'boolean' },
-    readOnly: { control: 'boolean' },
     required: { control: 'boolean' },
     rows: { control: { type: 'number', min: 1, max: 20, step: 1 } },
   },
@@ -18,11 +16,11 @@ const meta = {
     docs: {
       description: {
         component:
-          'A multiline text control with native textarea attributes, resizing, and both controlled and uncontrolled values. Use controlSize="lg" for larger padding and responsive typography. Pair it with Label or an accessible name; FormField is optional for field labels and validation.',
+          'A multiline text control with one standard appearance, native rows and cols, vertical resizing, and controlled or uncontrolled values. Pair it with Label or an accessible name; FormField is optional for field labels and validation.',
       },
     },
     controls: {
-      include: ['value', 'placeholder', 'controlSize', 'disabled', 'readOnly', 'required', 'rows'],
+      include: ['value', 'placeholder', 'disabled', 'required', 'rows'],
     },
   },
   args: {
@@ -40,5 +38,4 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 export const Default: Story = {}
-export const Large: Story = { args: { controlSize: 'lg' } }
 export const Disabled: Story = { args: { disabled: true } }

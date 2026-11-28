@@ -14,28 +14,18 @@ const meta = {
     value: { control: 'text' },
     placeholder: { control: 'text' },
     clearLabel: { control: 'text' },
-    controlSize: { control: 'select', options: ['default', 'lg'] },
     disabled: { control: 'boolean' },
-    readOnly: { control: 'boolean' },
     required: { control: 'boolean' },
   },
   parameters: {
     docs: {
       description: {
         component:
-          'A search input with a decorative search icon and a clear action that restores input focus. It supports native attributes and both value modes; controlSize="lg" adjusts its height and typography across mobile and desktop.',
+          'A search input with one fixed 44px height, a decorative search icon, and a clear action that restores input focus. It supports native attributes and controlled value/onChange or onValueChange, plus uncontrolled defaultValue. Pair it with Label or an accessible name; FormField is optional for validation.',
       },
     },
     controls: {
-      include: [
-        'value',
-        'placeholder',
-        'clearLabel',
-        'controlSize',
-        'disabled',
-        'readOnly',
-        'required',
-      ],
+      include: ['value', 'placeholder', 'clearLabel', 'disabled', 'required'],
     },
   },
   render: function Render(args) {
@@ -46,7 +36,4 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 export const Default: Story = {}
-export const WithValue: Story = { args: { value: 'tomato' } }
 export const Disabled: Story = { args: { value: 'tomato', disabled: true } }
-export const ReadOnly: Story = { args: { value: 'tomato', readOnly: true } }
-export const Large: Story = { args: { controlSize: 'lg' } }

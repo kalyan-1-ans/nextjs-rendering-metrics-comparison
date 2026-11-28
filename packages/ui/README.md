@@ -86,23 +86,26 @@ Source folders, public import paths, and Storybook use functional categories:
 | --------------- | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Brand and icons | `brand/`         | `SiteLogo`, `BrandWordmark`, `BrandIcon`, `Icon`                                                                                                                        |
 | Typography      | `typography/`    | `Heading`, `Text`                                                                                                                                                       |
-| Forms and Input | `forms/`         | `Button`, `IconButton`, `ToggleButton`, `TextLink`, `Form`, `FormRow`, `FormField`, `Label`, `TextInput`, `TextArea`, `SearchInput`, `Select`, `RadioGroup`, `Checkbox` |
+| Navigation      | `navigation/`    | `TextLink` |
+| Forms and Input | `forms/`         | `Button`, `IconButton`, `ToggleButton`, `Form`, `FormRow`, `FormField`, `Label`, `TextInput`, `TextArea`, `SearchInput`, `Select`, `RadioGroup`, `Checkbox` |
 | Content         | `content/`       | `Card`, `Divider`, `HeroBanner`, `PageIntroduction`, `TextSection`                                                                                                      |
 | Data display    | `data-display/`  | `Tag`, `PageTimestamps`                                                                                                                                                 |
 | Feedback        | `feedback/`      | `Skeleton`, `Spinner`, `StatusMessage`                                                                                                                                  |
 | Accessibility   | `accessibility/` | `SkipLink`, `VisuallyHidden`                                                                                                                                            |
 | Shared layout   | `layout/`        | `ContentContainer`, `SiteHeader`, `SiteFooter`, `PageShell`, `PageContent`, `Stack`                                                                                     |
 
-For example, import `SearchInput` from `@small-bites/ui/forms/search-input`
-and `PageTimestamps` from `@small-bites/ui/data-display/page-timestamps`.
+For example, import `SearchInput` from `@small-bites/ui/forms/search-input`,
+`TextLink` from `@small-bites/ui/navigation/text-link`, and `PageTimestamps`
+from `@small-bites/ui/data-display/page-timestamps`.
+The former `forms/text-link` entry point has moved to `navigation/text-link`.
 The former `atoms/*` entry points and `layout/page-timestamps` have been replaced
 by these category paths. There is no `Atoms` group in Storybook.
 
 Storybook Controls describe the documented component's public props. Wrappers,
 child components, and demo fixtures use fixed examples or story parameters.
-For example, RadioGroup owns `options`, `layout`, and `variant`. Select trigger
-sizing appears in the Small story, and IconButton chooses icons through its
-`children` slot. Controls for validation state and error messages belong to FormField.
+For example, RadioGroup owns `options`, `layout`, and `variant`. IconButton
+chooses icons through its `children` slot. Controls for validation state and
+error messages belong to FormField.
 Form input stories keep accessible names in fixed fixtures. Named stories cover
 meaningful visual differences; behavior-only modes such as controlled/uncontrolled
 usage stay in the API documentation. Native attributes remain supported without
@@ -148,8 +151,9 @@ dedicated ARIA Controls.
 - `SearchInput` supports controlled `value` with native `onChange` or the optional
   `onValueChange` callback, and uncontrolled `defaultValue`. Typing and clearing
   use the same change callbacks; clearing restores input focus. Uncontrolled
-  values follow native form resets. Its input type is always `search`. Supply a
-  visible label or `aria-label`. Search queries and suggestions belong to the app.
+  values follow native form resets. It has one fixed 44px height and its input
+  type is always `search`. Supply a visible label or `aria-label`. Search queries
+  and suggestions belong to the app.
 - Every input works without `FormField`. `Checkbox` takes its option label as
   children, and `RadioGroup` labels each option from its `options` array. Use
   the public `Label` with matching `htmlFor`/`id` for `TextInput`, `TextArea`,
@@ -191,9 +195,9 @@ dedicated ARIA Controls.
   explanatory red message. Focus keeps its visible ring; selected choices retain
   their selected indicator. Validation schemas, timing, and focus management stay
   in the app; the UI package has no TanStack Form or Zod dependency.
-  `TextInput`, `TextArea`, and `SearchInput` accept `controlSize="lg"` for larger
-  form controls. TextInput and SearchInput preserve native numeric `size`;
-  TextArea preserves native `rows` and `cols`.
+  TextInput and SearchInput each have one fixed 44px height and preserve native
+  numeric `size`. TextArea has one standard
+  appearance and preserves native `rows`, `cols`, and vertical resizing.
 
 - `Form` and `FormRow` provide shared form spacing and responsive layout. Use
   `Stack gap="sm" align="start"` to group actions and helper text, and
@@ -223,7 +227,8 @@ dedicated ARIA Controls.
   labels wrap beside the box. Native props, events, refs, and input refs remain on
   the Base UI control. Without children, supply a Label or native ARIA name.
 - `Select` exports its trigger, value, content, item, group, label, and separator
-  parts. Associate `Label` with the `SelectTrigger` id or give the trigger an
+  parts. Its trigger has one fixed 44px height. Associate `Label` with the
+  `SelectTrigger` id or give the trigger an
   `aria-label`. `FormField` can optionally supply its label and error. Map option labels
   through the Base UI `items` prop. The popup is portaled above page content.
 - `Card` has optional header, title, description, content, action, and footer

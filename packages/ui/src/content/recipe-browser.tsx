@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react'
 import { FormField } from '../forms/form-field'
 import { RadioGroup } from '../forms/radio-group'
-import { TextLink } from '../forms/text-link'
+import { TextLink } from '../navigation/text-link'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../forms/select'
 import { Heading } from '../typography/heading'
 import { Text } from '../typography/text'

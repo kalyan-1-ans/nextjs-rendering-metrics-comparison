@@ -6,7 +6,7 @@ import { TextInput } from './text-input'
 import { IconButton } from './icon-button'
 import { cn } from '#lib/utils'
 
-export type SearchInputProps = Omit<ComponentProps<typeof TextInput>, 'type'> & {
+export type SearchInputProps = Omit<ComponentProps<'input'>, 'type'> & {
   onValueChange?: (value: string) => void
   clearLabel?: string
 }

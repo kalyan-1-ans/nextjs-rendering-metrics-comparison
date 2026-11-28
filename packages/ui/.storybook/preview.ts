@@ -13,6 +13,7 @@ const preview: Preview = {
           'Foundations',
           'Brand and icons',
           'Typography',
+          'Navigation',
           'Forms and Input',
           'Content',
           'Data display',

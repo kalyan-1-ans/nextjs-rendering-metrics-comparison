@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { TextLink } from './text-link'
 const meta = {
-  title: 'Forms and Input/TextLink',
+  title: 'Navigation/TextLink',
   component: TextLink,
   argTypes: {
     children: { control: 'text' },

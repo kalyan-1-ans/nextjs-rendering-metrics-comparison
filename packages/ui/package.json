@@ -13,6 +13,7 @@
   "exports": {
     "./brand/*": "./src/brand/*.tsx",
     "./typography/*": "./src/typography/*.tsx",
+    "./navigation/*": "./src/navigation/*.tsx",
     "./forms/*": "./src/forms/*.tsx",
     "./content/*": "./src/content/*.tsx",
     "./data-display/*": "./src/data-display/*.tsx",
@@ -27,10 +28,6 @@
     "storybook": "storybook dev -p 6006 --no-open --disable-telemetry",
     "build:storybook": "storybook build --disable-telemetry -o storybook-static",
     "typecheck": "tsc --noEmit"
-  },
-  "peerDependencies": {
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0"
   },
   "dependencies": {
     "@base-ui/react": "1.9.0",
@@ -55,5 +52,9 @@
     "storybook": "10.6.8",
     "tailwindcss": "4.3.5",
     "vite": "8.3.8"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
   }
 }

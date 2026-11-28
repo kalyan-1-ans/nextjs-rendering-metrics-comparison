@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { TextLink } from '../forms/text-link'
+import { TextLink } from '../navigation/text-link'
 import { PageIntroduction } from '../content/page-introduction'
 import { TextSection } from '../content/text-section'
 import { PageTimestamps } from '../data-display/page-timestamps'

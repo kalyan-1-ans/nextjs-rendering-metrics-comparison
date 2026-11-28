@@ -98,7 +98,6 @@ export function ContactForm({ copy, privacyCopy }: ContactFormProps) {
                 autoComplete="name"
                 placeholder={copy.namePlaceholder}
                 required
-                controlSize="lg"
                 value={field.state.value}
                 onChange={(event) => field.handleChange(event.target.value)}
                 onBlur={field.handleBlur}
@@ -121,7 +120,6 @@ export function ContactForm({ copy, privacyCopy }: ContactFormProps) {
                 autoComplete="email"
                 placeholder={copy.emailPlaceholder}
                 required
-                controlSize="lg"
                 value={field.state.value}
                 onChange={(event) => field.handleChange(event.target.value)}
                 onBlur={field.handleBlur}
@@ -144,7 +142,6 @@ export function ContactForm({ copy, privacyCopy }: ContactFormProps) {
               placeholder={copy.messagePlaceholder}
               required
               rows={5}
-              controlSize="lg"
               value={field.state.value}
               onChange={(event) => field.handleChange(event.target.value)}
               onBlur={field.handleBlur}

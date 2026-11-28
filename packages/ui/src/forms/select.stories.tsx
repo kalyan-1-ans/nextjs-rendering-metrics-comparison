@@ -17,11 +17,10 @@ type SelectStoryArgs = Pick<
 > & {
   items: { value: string; label: string; disabled?: boolean }[]
 }
-function SelectExample({ args, small = false }: { args: SelectStoryArgs; small?: boolean }) {
-  const size = small ? 'sm' : 'default'
+function SelectExample(args: SelectStoryArgs) {
   return (
     <Select<string> {...args}>
-      <SelectTrigger size={size} aria-label="Sort recipes">
+      <SelectTrigger aria-label="Sort recipes">
         <SelectValue placeholder="Choose an order" />
       </SelectTrigger>
       <SelectContent alignItemWithTrigger={false}>
@@ -64,24 +63,18 @@ const meta = {
     docs: {
       description: {
         component:
-          'A custom selection control composed from a root, trigger, value, and popup parts. The root owns selection and items. Associate Label with the trigger id or give the trigger an accessible name; FormField is optional for field labels and validation.',
+          'A custom selection control composed from a root, trigger, value, and popup parts, with one fixed 44px trigger height. The root owns selection and items. Associate Label with the trigger id or give the trigger an accessible name; FormField is optional for field labels and validation.',
       },
     },
     controls: { include: ['value', 'disabled', 'required', 'name', 'items'] },
   },
-  render: function Render(args, { parameters }) {
+  render: function Render(args) {
     const [, updateArgs] = useArgs()
-    return (
-      <SelectExample
-        args={{ ...args, onValueChange: (value) => updateArgs({ value }) }}
-        small={parameters.smallTrigger === true}
-      />
-    )
+    return <SelectExample {...args} onValueChange={(value) => updateArgs({ value })} />
   },
 } satisfies Meta<SelectStoryArgs>
 export default meta
 type Story = StoryObj<typeof meta>
 export const Default: Story = {}
 export const Disabled: Story = { args: { disabled: true } }
-export const Small: Story = { parameters: { smallTrigger: true } }
 export const Placeholder: Story = { args: { value: null } }
