@@ -12,18 +12,18 @@ This is a demo app. Do not add unit tests or end-to-end tests.
 The following is the intended stack for the demo. Listing a tool here does not
 mean it has been installed or configured yet.
 
-| Area | Tools |
-| --- | --- |
-| Monorepo | pnpm |
-| Framework | Next.js 16, React 19, Vite |
+| Area                      | Tools                                                                                 |
+| ------------------------- | ------------------------------------------------------------------------------------- |
+| Monorepo                  | pnpm                                                                                  |
+| Framework                 | Next.js 16, React 19, Vite                                                            |
 | Forms, state, and caching | React Hook Form, Zod, TanStack Query (React Query), Zustand, Next.js Cache Components |
-| CMS | Payload CMS |
-| Database | PostgreSQL |
-| UI | Tailwind CSS v4, Base UI, shadcn/ui |
-| Coding agents | Cursor, Codex |
-| Skills and MCP | Vercel, Payload, Context7 |
-| Linting and formatting | Oxlint, Oxfmt, TypeScript |
-| Demos and metrics | Storybook, Playwright |
+| CMS                       | Payload CMS                                                                           |
+| Database                  | PostgreSQL                                                                            |
+| UI                        | Tailwind CSS v4, Base UI, shadcn/ui                                                   |
+| Coding agents             | Cursor, Codex                                                                         |
+| Skills and MCP            | Vercel, Payload, Context7                                                             |
+| Linting and formatting    | Oxlint, Oxfmt, TypeScript                                                             |
+| Demos and metrics         | Storybook, Playwright                                                                 |
 
 Playwright is intended for collecting rendering metrics, and Storybook for
 component demos. Neither calls for unit or end-to-end test suites.
@@ -65,7 +65,7 @@ layout; no test runner or testing addons are configured.
 ## ISR app
 
 [`@small-bites/cms-data`](packages/cms-data/README.md) provides the typed Payload
-REST client and shared content queries, including `getHomeContent()`,
+REST client and shared content queries, including `getSiteSettings()`, `getHomeContent()`,
 `getAboutContent()`, and `getContactContent()`. The package
 reads `CMS_URL` from the consuming app's environment. App Router and Pages Router
 consumers own their server boundaries and caching strategy. Run `pnpm typecheck:cms-data` to
@@ -132,18 +132,18 @@ consumer apps will access the CMS over HTTP and can be deployed independently.
 
 Useful root commands:
 
-| Command | Purpose |
-| --- | --- |
-| `pnpm dev:cms` | Start the CMS in development |
-| `pnpm build:cms` | Build the CMS for production |
-| `pnpm start:cms` | Start the production build |
-| `pnpm typecheck:cms` | Check CMS TypeScript |
-| `pnpm typecheck:cms-types` | Check shared content types without Payload dependencies |
-| `pnpm cms:db:start` | Start the local Docker PostgreSQL database |
-| `pnpm cms:db:stop` | Stop the local database while retaining data |
-| `pnpm cms:seed` | Seed an empty content database; safely skip existing content |
-| `pnpm cms:reset-content` | Delete editorial content/history and recreate it from the seed; preserve administrators |
-| `pnpm cms:generate:types` | Regenerate Payload types |
-| `pnpm cms:generate:importmap` | Regenerate admin component imports |
-| `pnpm cms:migrate` | Apply committed database migrations |
-| `pnpm cms:migrate:create migration_name` | Generate a schema migration |
+| Command                                  | Purpose                                                                                 |
+| ---------------------------------------- | --------------------------------------------------------------------------------------- |
+| `pnpm dev:cms`                           | Start the CMS in development                                                            |
+| `pnpm build:cms`                         | Build the CMS for production                                                            |
+| `pnpm start:cms`                         | Start the production build                                                              |
+| `pnpm typecheck:cms`                     | Check CMS TypeScript                                                                    |
+| `pnpm typecheck:cms-types`               | Check shared content types without Payload dependencies                                 |
+| `pnpm cms:db:start`                      | Start the local Docker PostgreSQL database                                              |
+| `pnpm cms:db:stop`                       | Stop the local database while retaining data                                            |
+| `pnpm cms:seed`                          | Seed an empty content database; safely skip existing content                            |
+| `pnpm cms:reset-content`                 | Delete editorial content/history and recreate it from the seed; preserve administrators |
+| `pnpm cms:generate:types`                | Regenerate Payload types                                                                |
+| `pnpm cms:generate:importmap`            | Regenerate admin component imports                                                      |
+| `pnpm cms:migrate`                       | Apply committed database migrations                                                     |
+| `pnpm cms:migrate:create migration_name` | Generate a schema migration                                                             |

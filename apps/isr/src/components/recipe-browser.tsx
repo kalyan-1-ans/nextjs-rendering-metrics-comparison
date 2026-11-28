@@ -13,7 +13,7 @@ import {
 import { ContentListing } from './content-listing'
 import type { getHomeContent, HomeRecipe } from '@small-bites/cms-data'
 
-type HomeCopy = Awaited<ReturnType<typeof getHomeContent>>['home']
+type HomeCopy = Awaited<ReturnType<typeof getHomeContent>>
 type MealFilter = 'all' | HomeRecipe['mealType']
 type SortOption = 'newest' | 'oldest' | 'quickest' | 'title'
 

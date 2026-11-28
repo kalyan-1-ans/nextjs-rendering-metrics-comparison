@@ -7,7 +7,6 @@ import { useRouter } from 'next/navigation'
 import type { ContactPage } from '@small-bites/cms-types'
 import { Button } from '@small-bites/ui/forms/button'
 import { Form, FormRow } from '@small-bites/ui/forms/form'
-import { FormField } from '@small-bites/ui/forms/form-field'
 import { TextInput } from '@small-bites/ui/forms/text-input'
 import { TextArea } from '@small-bites/ui/forms/text-area'
 import { Stack } from '@small-bites/ui/layout/stack'
@@ -57,50 +56,38 @@ export function ContactForm({ copy, privacyCopy }: ContactFormProps) {
       onSubmit={handleSubmit(onSubmit)}
     >
       <FormRow>
-        <FormField
+        <TextInput
           label={copy.nameLabel}
-          htmlFor="contact-name"
+          id="contact-name"
           invalid={Boolean(errors.name)}
           errorMessage={errors.name?.message}
-        >
-          <TextInput
-            id="contact-name"
-            autoComplete="name"
-            placeholder={copy.namePlaceholder}
-            required
-            {...register('name')}
-          />
-        </FormField>
-        <FormField
+          autoComplete="name"
+          placeholder={copy.namePlaceholder}
+          required
+          {...register('name')}
+        />
+        <TextInput
           label={copy.emailLabel}
-          htmlFor="contact-email"
+          id="contact-email"
           invalid={Boolean(errors.email)}
           errorMessage={errors.email?.message}
-        >
-          <TextInput
-            id="contact-email"
-            type="email"
-            autoComplete="email"
-            placeholder={copy.emailPlaceholder}
-            required
-            {...register('email')}
-          />
-        </FormField>
+          type="email"
+          autoComplete="email"
+          placeholder={copy.emailPlaceholder}
+          required
+          {...register('email')}
+        />
       </FormRow>
-      <FormField
+      <TextArea
         label={copy.messageLabel}
-        htmlFor="contact-message"
+        id="contact-message"
         invalid={Boolean(errors.message)}
         errorMessage={errors.message?.message}
-      >
-        <TextArea
-          id="contact-message"
-          placeholder={copy.messagePlaceholder}
-          required
-          rows={5}
-          {...register('message')}
-        />
-      </FormField>
+        placeholder={copy.messagePlaceholder}
+        required
+        rows={5}
+        {...register('message')}
+      />
       <Stack gap="sm" align="start">
         {errors.root?.server ? (
           <Text role="alert" tone="error">

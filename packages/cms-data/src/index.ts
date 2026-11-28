@@ -8,3 +8,4 @@ export {
 } from './home'
 export { getAboutContent } from './about'
 export { getContactContent } from './contact'
+export { getSiteSettings } from './site-settings'

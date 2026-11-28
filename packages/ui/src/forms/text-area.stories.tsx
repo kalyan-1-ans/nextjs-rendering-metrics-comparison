@@ -6,6 +6,9 @@ const meta = {
   title: 'Forms and Input/TextArea',
   component: TextArea,
   argTypes: {
+    label: { control: 'text' },
+    invalid: { control: 'boolean' },
+    errorMessage: { control: 'text' },
     value: { control: 'text' },
     placeholder: { control: 'text' },
     disabled: { control: 'boolean' },
@@ -16,15 +19,24 @@ const meta = {
     docs: {
       description: {
         component:
-          'A multiline text control with one standard appearance, native rows and cols, vertical resizing, and controlled or uncontrolled values. Pair it with Label or an accessible name; FormField is optional for field labels and validation.',
+          'A multiline text control with one standard appearance, native rows and cols, vertical resizing, and controlled or uncontrolled values. Supply label and errorMessage for a complete field; errorMessage implies invalid unless explicitly overridden. Label and error associations are automatic, with no responsive layout changes. Native props and refs target the control. Inside FormField, the parent owns the label and validation.',
       },
     },
     controls: {
-      include: ['value', 'placeholder', 'disabled', 'required', 'rows'],
+      include: [
+        'label',
+        'invalid',
+        'errorMessage',
+        'value',
+        'placeholder',
+        'disabled',
+        'required',
+        'rows',
+      ],
     },
   },
   args: {
-    'aria-label': 'Message',
+    label: 'Message',
     value: '',
     placeholder: 'What’s on your mind?',
   },
@@ -39,3 +51,6 @@ export default meta
 type Story = StoryObj<typeof meta>
 export const Default: Story = {}
 export const Disabled: Story = { args: { disabled: true } }
+export const Invalid: Story = {
+  args: { errorMessage: 'Enter a message before sending.' },
+}

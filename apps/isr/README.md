@@ -4,6 +4,8 @@ The first consumer app renders the homepage recipe search, recommendations, and
 filterable recipe list, plus the About and Contact pages from published Payload
 content. The Contact form is UI-only.
 All UI comes from `@small-bites/ui`; the app has no custom styles.
+The root layout owns the shared `SiteLayout` header, main region, and footer.
+Its client link adapter keeps active navigation in sync with the current route.
 
 Recipe search, browsing, recommendations, details, and the content-listing
 composition live in `src/components`. These app components own CMS content,
@@ -37,7 +39,9 @@ Use `pnpm typecheck:isr` for TypeScript checks. No testing tools are configured.
 
 ## Content
 
-The homepage reads `site-settings` and `home-page` through `getHomeContent()` and
+The root layout reads `site-settings` through `getSiteSettings()` for the shared shell.
+Pages also read settings for metadata and timestamp labels where needed.
+The homepage reads `home-page` through `getHomeContent()` and
 all published recipes through `getHomeRecipes()` from
 `@small-bites/cms-data`. The package's `createCMSClient()` creates the
 official `@payloadcms/sdk` REST client, typed with the generated `Config` in
@@ -61,15 +65,16 @@ published recipe routes render on first request and then use the ISR cache.
 
 Publish Site settings and each page Global before building. Required content is validated by Payload;
 the app uses the typed SDK responses directly and lets request errors propagate.
-The About page reads `site-settings` and `about-page` through `getAboutContent()`.
+The About page reads `site-settings` through `getSiteSettings()` and `about-page`
+through `getAboutContent()` in parallel.
 Its introduction, text sections, back-link label, metadata description, and timestamp
 labels come from Payload. Creation/update dates come from the About Global; the
 render time is captured inside the page cache boundary, so it changes when the
 cached page regenerates. The existing timestamp component formats dates in
 `Australia/Brisbane`.
 
-The Contact page reads `site-settings` and `contact-page` through
-`getContactContent()`. It renders the CMS introduction, field labels/placeholders,
+The Contact page reads `site-settings` through `getSiteSettings()` and `contact-page`
+through `getContactContent()` in parallel. It renders the CMS introduction, field labels/placeholders,
 submit label, and privacy copy. Name and email appear side by side on larger
 screens and stack on mobile. The message field uses the shared `TextArea` atom.
 The Contact form itself lives in `src/app/contact/_components/contact-form.tsx`; it composes
@@ -105,6 +110,8 @@ directive in each completed page file caches its output and CMS-derived metadata
 Both exports use `cacheLife('max')`: background revalidation after 30 days and
 expiration after one year, with a five-minute client router stale time. Payload
 publishing invalidates the affected path earlier through `revalidatePath()`.
+The root layout also uses `'use cache'` and `cacheLife('max')` for the shared
+site shell, passing page children through to their own cache boundaries.
 
 The shared CMS client and `getHomeContent()` have no cache directive. Payload
 requests explicitly use `cache: 'no-store'`, so there is no separate persistent

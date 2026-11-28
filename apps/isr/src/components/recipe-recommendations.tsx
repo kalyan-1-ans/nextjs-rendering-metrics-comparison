@@ -12,7 +12,7 @@ import { ContentContainer } from '@small-bites/ui/layout/content-container'
 import type { getHomeContent, HomeRecipe } from '@small-bites/cms-data'
 import { Stack } from '@small-bites/ui/layout/stack'
 
-type HomeCopy = Awaited<ReturnType<typeof getHomeContent>>['home']
+type HomeCopy = Awaited<ReturnType<typeof getHomeContent>>
 
 type DietStyle = 'any' | 'vegetarian' | 'non-vegetarian' | 'vegan' | 'pescatarian'
 type FreeFrom = 'dairy-free' | 'gluten-free'

@@ -13,6 +13,6 @@ export async function submitContact(data: unknown): Promise<ContactActionResult>
     return { success: false }
   }
 
-  await delay(500)
+  await delay(2000)
   return { success: true, data: result.data }
 }

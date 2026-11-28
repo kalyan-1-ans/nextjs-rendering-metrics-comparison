@@ -3,12 +3,27 @@
 import * as React from 'react'
 import { Input as InputPrimitive } from '@base-ui/react/input'
 import { cn } from '#lib/utils'
+import { FormFieldContext } from '#lib/form-field-context'
+import { FormField, type FormFieldProps } from './form-field'
 
-export type TextInputProps = React.ComponentProps<'input'>
+export type TextInputProps = React.ComponentProps<'input'> &
+  Pick<FormFieldProps, 'label' | 'invalid' | 'errorMessage'>
 
-function TextInput({ className, type, ...props }: TextInputProps) {
-  return (
+function TextInput({
+  label,
+  invalid,
+  errorMessage,
+  className,
+  type,
+  id,
+  ...props
+}: TextInputProps) {
+  const generatedId = React.useId()
+  const controlId = id ?? generatedId
+  const inFormField = React.use(FormFieldContext)
+  const control = (
     <InputPrimitive
+      id={controlId}
       type={type}
       data-slot="input"
       className={cn(
@@ -17,6 +32,14 @@ function TextInput({ className, type, ...props }: TextInputProps) {
       )}
       {...props}
     />
+  )
+
+  return inFormField ? (
+    control
+  ) : (
+    <FormField label={label} htmlFor={controlId} invalid={invalid} errorMessage={errorMessage}>
+      {control}
+    </FormField>
   )
 }
 

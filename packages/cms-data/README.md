@@ -7,20 +7,21 @@ separate package build. Generated types remain in `@small-bites/cms-types`.
 ## Usage
 
 ```ts
-import { getHomeContent } from '@small-bites/cms-data'
+import { getHomeContent, getSiteSettings } from '@small-bites/cms-data'
 
-const { settings, home } = await getHomeContent()
+const [settings, home] = await Promise.all([getSiteSettings(), getHomeContent()])
 ```
 
 - `createCMSClient()` reads and validates `process.env.CMS_URL` and creates the
   official Payload SDK client, typed with the generated `Config`. Requests use
   `cache: 'no-store'` and receive a fresh 15-second timeout each time.
-- `getHomeContent()` creates a client and reads published `site-settings` and
-  `home-page` Globals in parallel, with relationship depth set to zero.
-- `getAboutContent()` reads published `site-settings` and `about-page` Globals
-  with the same uncached, parallel request pattern.
-- `getContactContent()` reads published `site-settings` and `contact-page` Globals
-  with the same uncached, parallel request pattern.
+- `getSiteSettings()` returns the published `site-settings` Global.
+- `getHomeContent()`, `getAboutContent()`, and `getContactContent()` return their
+  published page Global directly, without site settings.
+- `getRecipeContent(slug)` returns the recipe-page copy, matching recipe, and
+  recommendation, without site settings.
+- All content queries use uncached requests with relationship depth set to zero.
+  Consumers fetch site settings alongside page content in parallel when needed.
 - `CMSClient` exports the shared client type for additional content queries.
 
 ## Router integration
@@ -40,10 +41,11 @@ Pages Router consumers can use the same package in `getStaticProps()` or
 `getServerSideProps()`:
 
 ```ts
-import { getHomeContent } from '@small-bites/cms-data'
+import { getHomeContent, getSiteSettings } from '@small-bites/cms-data'
 
 export async function getStaticProps() {
-  return { props: await getHomeContent() }
+  const [settings, home] = await Promise.all([getSiteSettings(), getHomeContent()])
+  return { props: { settings, home } }
 }
 ```
 

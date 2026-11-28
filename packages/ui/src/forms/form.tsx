@@ -6,11 +6,5 @@ export function Form({ className, ...props }: ComponentProps<'form'>) {
 }
 
 export function FormRow({ className, ...props }: ComponentProps<'div'>) {
-  return (
-    <div
-      className={cn('grid gap-5 sm:min-h-25 sm:grid-cols-2 sm:gap-6', className)}
-      {...props}
-    />
-  )
+  return <div className={cn('grid gap-5 sm:grid-cols-2 sm:gap-6', className)} {...props} />
 }
-

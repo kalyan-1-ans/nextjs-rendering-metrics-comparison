@@ -6,6 +6,9 @@ const meta = {
   title: 'Forms and Input/TextInput',
   component: TextInput,
   argTypes: {
+    label: { control: 'text' },
+    invalid: { control: 'boolean' },
+    errorMessage: { control: 'text' },
     value: { control: 'text' },
     placeholder: { control: 'text' },
     disabled: { control: 'boolean' },
@@ -19,15 +22,24 @@ const meta = {
     docs: {
       description: {
         component:
-          'A single-line input with one fixed 44px height, native attributes, refs, and controlled or uncontrolled values. Native numeric size remains supported. Pair it with Label or an accessible name; FormField is optional for field labels and validation.',
+          'A single-line input with one fixed 44px height, native attributes, refs, and controlled or uncontrolled values. Native numeric size remains supported. Supply label and errorMessage for a complete field; errorMessage implies invalid unless explicitly overridden. Label and error associations are automatic, with no responsive layout changes. Native props and refs target the control. Inside FormField, the parent owns the label and validation.',
       },
     },
     controls: {
-      include: ['value', 'placeholder', 'disabled', 'required', 'type'],
+      include: [
+        'label',
+        'invalid',
+        'errorMessage',
+        'value',
+        'placeholder',
+        'disabled',
+        'required',
+        'type',
+      ],
     },
   },
   args: {
-    'aria-label': 'Email',
+    label: 'Email',
     value: '',
     type: 'email',
     placeholder: 'you@example.com',
@@ -43,3 +55,6 @@ export default meta
 type Story = StoryObj<typeof meta>
 export const Default: Story = {}
 export const Disabled: Story = { args: { disabled: true } }
+export const Invalid: Story = {
+  args: { errorMessage: 'Enter a valid email address.' },
+}

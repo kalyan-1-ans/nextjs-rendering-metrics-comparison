@@ -30,7 +30,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Arranges related fields in two equal columns from 640px, stacking them on smaller screens. Use it inside Form for short fields such as name and email; it controls layout and spacing only.',
+          'Arranges related fields in two equal columns from 640px, stacking them on smaller screens. Rows size to their content without a minimum height. Use it inside Form for short fields such as name and email; it controls layout and spacing only.',
       },
     },
     controls: { include: ['children'] },

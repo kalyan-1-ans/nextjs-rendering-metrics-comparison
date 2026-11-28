@@ -1,12 +1,18 @@
 'use client'
 
 import { Field } from '@base-ui/react/field'
-import type { ComponentProps } from 'react'
+import { use, useId, type ComponentProps } from 'react'
 import { cn } from '#lib/utils'
+import { FormFieldContext } from '#lib/form-field-context'
+import { FormField, type FormFieldProps } from './form-field'
 
-export type TextAreaProps = ComponentProps<'textarea'>
+export type TextAreaProps = ComponentProps<'textarea'> &
+  Pick<FormFieldProps, 'label' | 'invalid' | 'errorMessage'>
 
 export function TextArea({
+  label,
+  invalid,
+  errorMessage,
   className,
   value,
   defaultValue,
@@ -22,10 +28,14 @@ export function TextArea({
   'aria-labelledby': ariaLabelledBy,
   ...props
 }: TextAreaProps) {
-  return (
+  const generatedId = useId()
+  const controlId = id ?? generatedId
+  const inFormField = use(FormFieldContext)
+  const control = (
     <Field.Control
       render={<textarea {...props} />}
-      {...{ value, defaultValue, disabled, id, name, autoFocus, readOnly, required }}
+      {...{ value, defaultValue, disabled, name, autoFocus, readOnly, required }}
+      id={controlId}
       aria-describedby={ariaDescribedBy}
       aria-invalid={ariaInvalid}
       aria-label={ariaLabel}
@@ -36,5 +46,13 @@ export function TextArea({
         className,
       )}
     />
+  )
+
+  return inFormField ? (
+    control
+  ) : (
+    <FormField label={label} htmlFor={controlId} invalid={invalid} errorMessage={errorMessage}>
+      {control}
+    </FormField>
   )
 }

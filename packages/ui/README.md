@@ -88,11 +88,11 @@ Source folders, public import paths, and Storybook use functional categories:
 | Typography      | `typography/`    | `Heading`, `Text`                                                                                                                                           |
 | Navigation      | `navigation/`    | `TextLink`                                                                                                                                                  |
 | Forms and Input | `forms/`         | `Button`, `IconButton`, `ToggleButton`, `Form`, `FormRow`, `FormField`, `Label`, `TextInput`, `TextArea`, `SearchInput`, `Select`, `RadioGroup`, `Checkbox` |
-| Content         | `content/`       | `Divider`, `HeroBanner`, `PageIntroduction`, `ContentSection`                                                                                                  |
+| Content         | `content/`       | `Divider`, `HeroBanner`, `PageIntroduction`, `ContentSection`                                                                                               |
 | Data display    | `data-display/`  | `Tag`, `PageTimestamps`                                                                                                                                     |
 | Feedback        | `feedback/`      | `Spinner`, `StatusMessage`                                                                                                                                  |
 | Accessibility   | `accessibility/` | `SkipLink`, `VisuallyHidden`                                                                                                                                |
-| Layout          | `layout/`        | `ContentContainer`, `SiteHeader`, `SiteFooter`, `SiteLayout`, `PageContent`, `Stack`                                                                         |
+| Layout          | `layout/`        | `ContentContainer`, `SiteHeader`, `SiteFooter`, `SiteLayout`, `PageContent`, `Stack`                                                                        |
 
 For example, import `SearchInput` from `@small-bites/ui/forms/search-input`,
 `TextLink` from `@small-bites/ui/navigation/text-link`, and `PageTimestamps`
@@ -105,7 +105,7 @@ Storybook Controls describe the documented component's public props. Wrappers,
 child components, and demo fixtures use fixed examples or story parameters.
 For example, RadioGroup owns `options`, `layout`, and `variant`. IconButton
 chooses icons through its `children` slot. Controls for validation state and
-error messages belong to FormField.
+error messages belong to the component that owns them: TextInput, TextArea, or FormField.
 Form input stories keep accessible names in fixed fixtures. Named stories cover
 meaningful visual differences; behavior-only modes such as controlled/uncontrolled
 usage stay in the API documentation. Native attributes remain supported without
@@ -158,7 +158,25 @@ dedicated ARIA Controls.
   values follow native form resets. It has one fixed 44px height and its input
   type is always `search`. Supply a visible label or `aria-label`. Search queries
   and suggestions belong to the app.
-- Every input works without `FormField`. `Checkbox` takes its option label as
+- `TextInput` and `TextArea` accept optional `label`, `invalid`, and `errorMessage`
+  props and render the complete field using shared `FormField` composition internally.
+  Labels associate automatically, including when no `id` is supplied. An error message
+  implies invalid state unless `invalid={false}` explicitly hides it. Native attributes,
+  events, and refs remain on the input or textarea; controlled and uncontrolled values
+  and native form resets remain supported. When placed inside an existing `FormField`,
+  they use its label and validation instead; pass field props to that parent.
+
+  ```tsx
+  <TextInput
+    label="Email address"
+    name="email"
+    type="email"
+    errorMessage={errors.email?.message}
+  />
+  <TextArea label="Message" name="message" rows={5} />
+  ```
+
+- Every input works without an app-authored `FormField`. `Checkbox` takes its option label as
   children, and `RadioGroup` labels each option from its `options` array. Use
   the public `Label` with matching `htmlFor`/`id` for `TextInput`, `TextArea`,
   `SearchInput`, or a `SelectTrigger`. Native `aria-label` and `aria-labelledby`
@@ -179,18 +197,17 @@ dedicated ARIA Controls.
   `RadioGroup`, and `Checkbox`. An error message implies invalid state unless
   `invalid={false}` explicitly hides it. Apps do not need to repeat error IDs,
   `aria-invalid`, or `aria-describedby`; additional native ARIA descriptions are
-  preserved. Raw controls do not render validation messages. When composing
+  preserved. TextInput and TextArea can render their own field messages; other
+  controls use FormField for messages. When composing
   validation, give each independent control its own field; related choices can
   share one `FormField legend="…"` and one error message. Each labeled Checkbox
   automatically isolates its Base UI label association inside a field, including
   groups. In Storybook, control-owned labels appear with their controls; field
-  composition and validation appear under FormField.
+  composition appears under FormField. TextInput and TextArea also document their
+  own label and validation props and states.
 
   ```tsx
-  <FormField
-    invalid={Boolean(error)}
-    errorMessage={error}
-  >
+  <FormField invalid={Boolean(error)} errorMessage={error}>
     <Checkbox name="terms">I agree to the terms</Checkbox>
   </FormField>
   ```

@@ -8,7 +8,7 @@ import { Stack } from '@small-bites/ui/layout/stack'
 import type { getHomeContent, HomeRecipe } from '@small-bites/cms-data'
 
 type RecipeExperienceProps = {
-  home: Awaited<ReturnType<typeof getHomeContent>>['home']
+  home: Awaited<ReturnType<typeof getHomeContent>>
   recipes: HomeRecipe[]
 }
 

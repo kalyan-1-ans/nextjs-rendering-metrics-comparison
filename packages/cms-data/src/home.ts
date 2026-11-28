@@ -17,11 +17,7 @@ export type HomeRecipe = Pick<
 export async function getHomeContent() {
   const cms = createCMSClient()
 
-  const [settings, home] = await Promise.all([
-    cms.findGlobal({ slug: 'site-settings', depth: 0, draft: false }),
-    cms.findGlobal({ slug: 'home-page', depth: 0, draft: false }),
-  ])
-  return { settings, home }
+  return cms.findGlobal({ slug: 'home-page', depth: 0, draft: false })
 }
 
 export async function getHomeRecipes(): Promise<HomeRecipe[]> {
@@ -62,8 +58,7 @@ export async function getLatestRecipeSlugs(): Promise<{ slug: string }[]> {
 
 export async function getRecipeContent(slug: string) {
   const cms = createCMSClient()
-  const [settings, recipePage, recipeResult, recommendationResult] = await Promise.all([
-    cms.findGlobal({ slug: 'site-settings', depth: 0, draft: false }),
+  const [recipePage, recipeResult, recommendationResult] = await Promise.all([
     cms.findGlobal({ slug: 'recipe-page', depth: 0, draft: false }),
     cms.find({
       collection: 'recipes',
@@ -94,7 +89,6 @@ export async function getRecipeContent(slug: string) {
   ])
 
   return {
-    settings,
     recipePage,
     recipe: recipeResult.docs[0],
     recommendation: recommendationResult.docs[0],
