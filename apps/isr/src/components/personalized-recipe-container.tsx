@@ -31,12 +31,12 @@ const freeFromOptions = [
   ['gluten-free', 'glutenFreeLabel'],
 ] as const satisfies [FreeFrom, keyof HomeCopy['recommendations']][]
 
-type RecipeRecommendationsProps = {
+type PersonalizedRecipeContainerProps = {
   copy: HomeCopy['recommendations']
   recipes: HomeRecipe[]
 }
 
-export function RecipeRecommendations({ copy, recipes }: RecipeRecommendationsProps) {
+export function PersonalizedRecipeContainer({ copy, recipes }: PersonalizedRecipeContainerProps) {
   const [dietStyle, setDietStyle] = useState<DietStyle>('any')
   const [freeFrom, setFreeFrom] = useState<FreeFrom[]>([])
   const recommendedRecipes = useMemo(

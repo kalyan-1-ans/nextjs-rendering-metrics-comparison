@@ -345,7 +345,7 @@ their existing sizing behavior remains component-owned.
   responsive button width remains owned by `Button`.
 - `PageContent`: content-width layout for information pages, with responsive
   vertical spacing, room below short pages, and built-in `PageTimestamps`.
-  Gaps between items are 24px below 640px and 38px on larger screens.
+  Gaps between items are 32px below 640px and 64px on larger screens.
   Supply the required `serverRenderedAt` ISO string from the page's render/cache boundary.
   `createdAt` and `updatedAt` are shown when available. Pass
   `timestampLabels={settings.timestamps}` directly, using `createdLabel`,
