@@ -4,6 +4,7 @@ import type { ComponentProps } from 'react'
 import { ContentContainer } from './content-container'
 import { SiteHeader } from './site-header'
 import { SiteLogo } from '../brand/site-logo'
+import { action } from 'storybook/actions'
 const meta = {
   title: 'Layout/SiteHeader',
   component: SiteHeader,
@@ -11,7 +12,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Combines the brand, optional badge, main navigation, and a keyboard skip link. Brand and navigation wrap when space is limited, with smaller outer spacing on mobile; currentHref marks the active destination.',
+          'Combines the brand, optional badge, main navigation, and a keyboard skip link. Shows Log in / Sign up by default, or AccountMenu when isLoggedIn is true and account supplies its props. Below 640px, navigation takes its own full-width row with compact gaps and the account control aligned to the right. On larger screens it sits beside the brand when space allows; currentHref marks the active destination.',
       },
     },
     layout: 'fullscreen',
@@ -25,6 +26,9 @@ const meta = {
         'navigationLabel',
         'skipLinkLabel',
         'mainContentId',
+        'isLoggedIn',
+        'loginHref',
+        'account',
       ],
     },
   },
@@ -41,9 +45,19 @@ const meta = {
     navigationLabel: { control: 'text' },
     skipLinkLabel: { control: 'text' },
     mainContentId: { control: 'text' },
+    isLoggedIn: { control: 'boolean' },
+    loginHref: { control: 'text' },
+    account: { control: 'object' },
   },
   args: {
     currentHref: '/',
+    isLoggedIn: false,
+    loginHref: '/login',
+    account: {
+      initial: 'K',
+      'aria-label': 'Account menu for Kalyan',
+      onSignOut: action('onSignOut'),
+    },
     links: [
       { label: 'Home', href: '/' },
       { label: 'About', href: '/about' },
@@ -65,6 +79,7 @@ function HeaderExample(args: ComponentProps<typeof SiteHeader>) {
   )
 }
 export const Default: Story = { render: (args) => <HeaderExample {...args} /> }
+export const LoggedIn: Story = { ...Default, args: { isLoggedIn: true } }
 export const CustomBrandName: Story = {
   ...Default,
   args: {
@@ -87,13 +102,20 @@ export const WithBadge: Story = {
 }
 
 export const Mobile: Story = {
+  ...Default,
   ...mobileViewport,
   parameters: {
     ...mobileViewport.parameters,
     docs: {
       description: {
-        story: 'The brand and navigation wrap into separate rows with smaller mobile spacing.',
+        story:
+          'Navigation has its own full-width row with compact gaps and the login link aligned to the right.',
       },
     },
   },
+}
+
+export const LoggedInMobile: Story = {
+  ...Mobile,
+  args: { isLoggedIn: true },
 }

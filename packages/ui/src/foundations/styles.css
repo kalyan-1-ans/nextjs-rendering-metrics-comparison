@@ -26,6 +26,7 @@
   --input-background: var(--popover);
   --ring: #315e43;
   --radius: 0rem;
+  --card-radius: 0.5rem;
 }
 
 @theme inline {
@@ -54,6 +55,7 @@
   --radius-md: var(--radius);
   --radius-lg: var(--radius);
   --radius-xl: var(--radius);
+  --radius-card: var(--card-radius);
 }
 
 @theme {

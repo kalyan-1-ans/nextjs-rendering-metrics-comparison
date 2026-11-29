@@ -2,22 +2,32 @@ import type { ComponentProps, ComponentType, ReactNode } from 'react'
 import { SiteLogo } from '../brand/site-logo'
 import { SkipLink } from '../accessibility/skip-link'
 import { ContentContainerBase as ContentContainer } from '../lib/content-container-base'
+import { AccountMenu, type AccountMenuProps } from '../navigation/account-menu'
+import { TextLink } from '../navigation/text-link'
 
 export interface NavigationItem {
   label: string
   href: string
 }
-export type SiteHeaderProps = Omit<ComponentProps<'header'>, 'className'> & {
-  links: readonly NavigationItem[]
-  currentHref?: string
-  homeHref?: string
-  linkComponent?: 'a' | ComponentType<ComponentProps<'a'> & { href: string }>
-  brand?: ReactNode
-  badge?: string
-  navigationLabel?: string
-  skipLinkLabel?: string
-  mainContentId?: string
-}
+export type SiteHeaderAccountProps = {
+  loginHref?: string
+} & (
+  | { isLoggedIn: true; account: AccountMenuProps }
+  | { isLoggedIn?: false; account?: AccountMenuProps }
+)
+
+export type SiteHeaderProps = Omit<ComponentProps<'header'>, 'className'> &
+  SiteHeaderAccountProps & {
+    links: readonly NavigationItem[]
+    currentHref?: string
+    homeHref?: string
+    linkComponent?: 'a' | ComponentType<ComponentProps<'a'> & { href: string }>
+    brand?: ReactNode
+    badge?: string
+    navigationLabel?: string
+    skipLinkLabel?: string
+    mainContentId?: string
+  }
 
 export function SiteHeader({
   links,
@@ -29,6 +39,9 @@ export function SiteHeader({
   navigationLabel = 'Main navigation',
   skipLinkLabel = 'Skip to main content',
   mainContentId = 'main-content',
+  isLoggedIn,
+  account,
+  loginHref = '/login',
   ...props
 }: SiteHeaderProps) {
   return (
@@ -45,8 +58,8 @@ export function SiteHeader({
             </span>
           ) : null}
         </div>
-        <nav aria-label={navigationLabel}>
-          <ul className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
+        <nav aria-label={navigationLabel} className="w-full min-w-0 sm:w-auto">
+          <ul className="flex flex-wrap items-center gap-x-4 gap-y-3 text-sm sm:gap-x-6">
             {links.map(({ href, label }) => (
               <li key={href}>
                 <Link
@@ -58,6 +71,19 @@ export function SiteHeader({
                 </Link>
               </li>
             ))}
+            <li className="ml-auto sm:ml-0">
+              {isLoggedIn ? (
+                <AccountMenu {...account} />
+              ) : (
+                <TextLink
+                  href={loginHref}
+                  linkComponent={Link}
+                  aria-current={loginHref === currentHref ? 'page' : undefined}
+                >
+                  Log in / Sign up
+                </TextLink>
+              )}
+            </li>
           </ul>
         </nav>
       </ContentContainer>

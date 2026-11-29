@@ -91,6 +91,9 @@ export const Borders: Story = {
       <div className="max-w-sm border border-border bg-card p-6">
         Square borders and generous spacing.
       </div>
+      <div className="max-w-sm rounded-card border border-border bg-card p-6">
+        Cards and account popups use the dedicated 8px radius.
+      </div>
     </div>
   ),
 }

@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState } from 'react'
+import { action } from 'storybook/actions'
 import { SiteLayout } from './site-layout'
 import { PageContent } from './page-content'
 import { HeroBanner } from '../content/hero-banner'
@@ -63,7 +64,16 @@ const meta = {
     },
     layout: 'fullscreen',
     controls: {
-      include: ['site', 'currentHref', 'badge', 'children', 'mainContentId'],
+      include: [
+        'site',
+        'currentHref',
+        'badge',
+        'children',
+        'mainContentId',
+        'isLoggedIn',
+        'loginHref',
+        'account',
+      ],
     },
   },
   args: {
@@ -83,6 +93,13 @@ const meta = {
       },
     },
     currentHref: '/',
+    isLoggedIn: false,
+    loginHref: '/login',
+    account: {
+      initial: 'K',
+      'aria-label': 'Account menu for Kalyan',
+      onSignOut: action('onSignOut'),
+    },
     badge: undefined,
     mainContentId: 'main-content',
     children: 'hero',
@@ -90,6 +107,9 @@ const meta = {
   argTypes: {
     site: { control: 'object' },
     currentHref: { control: 'text' },
+    isLoggedIn: { control: 'boolean' },
+    loginHref: { control: 'text' },
+    account: { control: 'object' },
     badge: { control: 'text' },
     children: {
       control: 'select',
@@ -102,6 +122,7 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 export const Default: Story = {}
+export const LoggedIn: Story = { args: { isLoggedIn: true } }
 export const SearchSuggestions: Story = {
   args: { children: 'search' },
   parameters: {

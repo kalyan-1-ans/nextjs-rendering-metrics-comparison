@@ -93,9 +93,9 @@ Source folders, public import paths, and Storybook use functional categories:
 | --------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Brand and icons | `brand/`         | `SiteLogo`, `BrandWordmark`, `BrandIcon`, `Icon`                                                                                                             |
 | Typography      | `typography/`    | `Heading`, `Text`                                                                                                                                            |
-| Navigation      | `navigation/`    | `TextLink`, `RecipeLink`, `RecipeTeaserLink`                                                                                                                 |
+| Navigation      | `navigation/`    | `TextLink`, `RecipeLink`, `RecipeTeaserLink`, `AccountMenu`                                                                                                  |
 | Forms and Input | `forms/`         | `Button`, `IconButton`, `ToggleButton`, `Form`, `FormRow`, `FormField`, `Label`, `TextInput`, `TextArea`, `RecipeSearch`, `Select`, `RadioGroup`, `Checkbox` |
-| Content         | `content/`       | `Divider`, `HeroBanner`, `PageIntroduction`, `ContentSection`, `Callout`, `RecipeTeaser`, `RecipeCarousel`                                                   |
+| Content         | `content/`       | `Card`, `Divider`, `HeroBanner`, `PageIntroduction`, `ContentSection`, `Callout`, `RecipeTeaser`, `RecipeCarousel`                                           |
 | Data display    | `data-display/`  | `Tag`, `PageTimestamps`                                                                                                                                      |
 | Feedback        | `feedback/`      | `Spinner`, `StatusMessage`, `Skeleton`                                                                                                                       |
 | Accessibility   | `accessibility/` | `SkipLink`, `VisuallyHidden`                                                                                                                                 |
@@ -149,6 +149,29 @@ dedicated ARIA Controls.
 - All `TextLink`s underline on hover, with consistent typography and sizing. They
   support the same optional `linkComponent` integration as the header. `TextLink`
   and `RecipeLink` navigate in the current tab and do not expose a `target` prop.
+- `AccountMenu` combines an Ink avatar with a cream `initial` and a secondary-surface
+  chevron into one button. The avatar is 24px below 640px and 28px on larger
+  screens; the chevron circle stays 20px. The button retains a
+  44px-high click target. Supply a required `aria-label` that names the account
+  and `onSignOut` for its single Sign out action. Opening and dismissal are
+  managed internally, with no public open-state props or disabled state.
+  It forwards native button attributes, events, and refs, except `disabled`
+  and the fixed button `type`.
+  Base UI handles keyboard navigation, Escape, outside dismissal, and focus return.
+  The 128px-wide menu is portaled, aligned to the trigger's end, and constrained
+  by available viewport width and height, with 16px collision padding.
+  Import it from `@small-bites/ui/navigation/account-menu`. Event handlers belong
+  in a consuming client component; authentication stays in the app.
+- `Card` provides a cream surface, subtle border, and 8px corners using a dedicated
+  radius token. Existing components keep their square corners. Padding increases
+  from 20px to 32px at 640px. `width` defaults to `full`; `form` caps the width at
+  24rem. It accepts scalar values or `{ base, sm? }` through `ResponsiveValue`.
+  Compose `CardHeader` for centered branding/headings, `CardContent` for the body,
+  and `CardFooter` for centered supporting copy. All parts forward native div
+  attributes, events, and refs. Import the parts from `@small-bites/ui/content/card`.
+  Reuse `Form`, `TextInput`, `Button`, and `TextLink` for authentication forms;
+  validation and submission belong to the consuming app. Storybook's Login and
+  Signup examples are static compositions with no authentication requests.
 - `RecipeLink` is a full-row recipe link with a serif `title` and supporting
   `metadata`. It owns row spacing, dividers between adjacent rows, hover and
   keyboard-focus feedback, and wrapping within the available width. Native anchor
@@ -406,6 +429,28 @@ their existing sizing behavior remains component-owned.
   `linkComponent={Link}`. The header forwards the logo and navigation links'
   `href`, children, styles, and accessibility props to that component. The default
   is a native anchor; the skip link always remains a native anchor.
+  It shows a combined Log in / Sign up link by default, using `loginHref`
+  (default `/login`). Set `isLoggedIn` to true and supply `account` with the
+  `AccountMenu` props to replace that link with the account menu. TypeScript requires
+  `account` in the logged-in state. `SiteLayout` accepts and forwards the same
+  `isLoggedIn`, `account`, and `loginHref` props, independently of CMS site content.
+  The login and signup routes and authentication behavior are app-owned.
+  Below 640px, navigation takes a full-width row beneath the brand, with 16px
+  gaps and the account control aligned to the right. On larger screens, gaps
+  increase to 24px and navigation sits alongside the brand when space allows.
+
+  ```tsx
+  <SiteHeader
+    links={links}
+    isLoggedIn
+    account={{
+      initial: 'K',
+      'aria-label': 'Account menu for Kalyan',
+      onSignOut: handleSignOut,
+    }}
+  />
+  ```
+
 - `SiteFooter`: required `tagline` and `copyright` content; optional footer
   `links` and `navigationLabel`. The app supplies the copyright year.
 
