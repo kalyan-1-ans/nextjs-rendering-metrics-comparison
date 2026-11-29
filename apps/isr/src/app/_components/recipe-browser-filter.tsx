@@ -13,10 +13,10 @@ import {
 import { Stack } from '@small-bites/ui/layout/stack'
 import { Text } from '@small-bites/ui/typography/text'
 import { StatusMessage } from '@small-bites/ui/feedback/status-message'
-import type { getHomeContent, HomeRecipe } from '@small-bites/cms-data'
+import type { HomeRecipe } from '@small-bites/cms-data'
 import { recipeFilterAtom } from '@/state/recipe-filter'
+import { HomePage } from '@small-bites/cms-types'
 
-type HomeCopy = Awaited<ReturnType<typeof getHomeContent>>
 type MealFilter = 'all' | HomeRecipe['mealType']
 
 const mealOptions = [
@@ -26,14 +26,15 @@ const mealOptions = [
   ['lunch', 'lunchLabel'],
   ['dinner', 'dinnerLabel'],
   ['snack', 'snackLabel'],
-] as const satisfies [MealFilter, keyof HomeCopy['mealFilters']][]
+] as const satisfies [MealFilter, keyof HomePage['mealFilters']][]
 
 type RecipeBrowserFilterProps = {
-  copy: HomeCopy
+  copy: HomePage
   countMessage?: string
+  isLoading: boolean
 }
 
-export function RecipeBrowserFilter({ copy, countMessage }: RecipeBrowserFilterProps) {
+export function RecipeBrowserFilter({ copy, countMessage, isLoading }: RecipeBrowserFilterProps) {
   const filters = useAtomValue(recipeFilterAtom)
   const setFilters = useSetAtom(recipeFilterAtom)
 
@@ -54,7 +55,7 @@ export function RecipeBrowserFilter({ copy, countMessage }: RecipeBrowserFilterP
         />
       </FormField>
       <Stack direction="row" align="center" justify="between" gap="controls">
-        <StatusMessage>{countMessage ?? ''}</StatusMessage>
+        <StatusMessage>{!isLoading ? countMessage : ''}</StatusMessage>
         <Stack as="label" direction="row" align="center" gap="compact">
           <Text as="span" variant="caption" tone="muted">
             {copy.sorting.label}

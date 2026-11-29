@@ -1,1 +1,1 @@
-export { recipeFilterAtom, type RecipeFilterState } from './atom'
+export { defaultRecipeFilters, recipeFilterAtom, type RecipeFilterState } from './atom'

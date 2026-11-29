@@ -6,7 +6,9 @@ export type RecipeFilterState = {
   sort: RecipeSort
 }
 
-export const recipeFilterAtom = atom<RecipeFilterState>({
+export const defaultRecipeFilters: RecipeFilterState = {
   mealType: 'all',
   sort: 'newest',
-})
+}
+
+export const recipeFilterAtom = atom<RecipeFilterState>(defaultRecipeFilters)

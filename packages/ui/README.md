@@ -159,6 +159,10 @@ dedicated ARIA Controls.
   arrow. The summary has a maximum width of 28rem. Native article
   attributes, events, and refs are forwarded. Supply `linkComponent` for router
   navigation. Import it from `@small-bites/ui/content/recipe-teaser`.
+- `RecipeTeaserSkeleton` shows two decorative loading placeholders with a top
+  divider on each item. It fills the available width, keeps its vertical layout
+  on smaller screens, and respects reduced-motion preferences. Supply accessible
+  loading text alongside it. Import it from `content/recipe-teaser-skeleton`.
 - `Button` has one fixed size and fills the available width below the `sm`
   breakpoint (640px), with natural sizing on larger screens. Its variants are
   `default` and `outline`. `IconButton` supports `default` and `ghost` and has

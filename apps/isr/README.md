@@ -19,10 +19,14 @@ sorting are held in the Jotai `recipeFilterAtom` and drive the paginated recipe 
 
 ## Client recipe state
 
-TanStack React Query manages browser-fetched recipe data. `src/app/providers.tsx`
+TanStack React Query manages recipe data. The cached homepage fetches the first
+five recipes for the default filters on the server, using a query client created
+for that render. It dehydrates the infinite query into a `HydrationBoundary`
+around `RecipeBrowser`, so the initial HTML includes the recipe list, count, and
+pagination controls. `src/app/providers.tsx`
 creates one stable query client and a request-scoped Jotai store using
 `src/state/query-client.ts`.
-Queries stay fresh for 60 seconds and retry up to three times after a failure. The provider
+Queries stay fresh for five minutes and retry up to three times after a failure. The provider
 wraps page children inside the site layout; the layout and pages retain their
 existing server rendering and ISR caching.
 
@@ -36,8 +40,11 @@ only in development.
   `/api/recipes` using native `fetch`, forwards the query's abort signal, and throws
   on unsuccessful responses. CMS URLs and clients stay on the server.
 - `types.ts` reuses the API's existing TypeScript contract and defines list parameters.
-- `queries.ts` exports `useRecipeSearchQuery(q)`, `useRecipesQuery()`, and
-  the `recipeKeys` factory. `index.ts` exposes the resource's public API.
+- `options.ts` shares `recipeKeys`, the page size, and infinite query options
+  between the server prefetch and browser hook. The server uses `getRecipes()`
+  directly; browser requests use the same-origin API.
+- `queries.ts` exports `useRecipeSearchQuery(q)` and `useRecipesQuery()`.
+  `index.ts` exposes the resource's public API.
   The search hook returns memoized `suggestions` with titles, recipe links, and
   meal/cooking-time metadata alongside the query result.
 - `recipe-filter/atom.ts` defines the Jotai `recipeFilterAtom` for the selected meal
@@ -61,8 +68,13 @@ respective CMS-managed messages. Cached current-term data can be reused while fr
 The suggestion count reflects the displayed previews, capped at five.
 
 The list hook reads meal type and sorting from Jotai, then uses React Query's
-infinite query pagination with page 1 and limit 5 as its initial request. Each
-filter and sort combination has a separate query cache entry. The homepage
+infinite query pagination, hydrated with page 1 and limit 5 for the default
+filters. Filter changes and subsequent pages fetch through the recipe API. Each
+filter and sort combination has a separate query cache entry. Hydrated data keeps
+the five-minute freshness period, measured from the server fetch, and can
+refresh in the background once stale. Server rendering treats the snapshot as
+static so React Query does not read the current time while Next.js prerenders
+Client Components. The homepage
 recommendations continue to use the server-provided recipe array.
 
 ## Run locally
@@ -166,8 +178,8 @@ the page cache boundary, using the shared `PageTimestamps` component.
 `GET /api/recipes` provides a public, same-origin API for recipe search and
 paginated browsing. It calls `getRecipes()` from `@small-bites/cms-data` over
 HTTP to Payload; the CMS origin remains server-only. Homepage search uses this
-endpoint through the recipe resource. Browsing retains its existing client-side
-filtering of server-provided recipes.
+endpoint through the recipe resource. Browsing starts with the server-prefetched
+first page, then uses this endpoint for filtering, sorting, and pagination.
 
 | Query parameter | Supported values                                         | Default              |
 | --------------- | -------------------------------------------------------- | -------------------- |

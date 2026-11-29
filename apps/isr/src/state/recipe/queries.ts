@@ -4,16 +4,8 @@ import { useMemo } from 'react'
 import { useAtomValue } from 'jotai'
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query'
 import { recipeApi } from './api'
-import { recipeFilterAtom, type RecipeFilterState } from '../recipe-filter'
-import type { RecipeQueryOptions } from './types'
-
-const recipePageSize = 5
-
-export const recipeKeys = {
-  all: ['recipes'] as const,
-  search: (params: Required<RecipeQueryOptions>) => [...recipeKeys.all, 'search', params] as const,
-  list: (filters: RecipeFilterState) => [...recipeKeys.all, 'list', filters] as const,
-}
+import { recipeKeys, recipeListOptions } from './options'
+import { recipeFilterAtom } from '../recipe-filter'
 
 export function useRecipeSearchQuery(q: string) {
   const params = {
@@ -44,13 +36,7 @@ export function useRecipeSearchQuery(q: string) {
 export function useRecipesQuery() {
   const filters = useAtomValue(recipeFilterAtom)
 
-  const query = useInfiniteQuery({
-    queryKey: recipeKeys.list(filters),
-    initialPageParam: 1,
-    queryFn: ({ pageParam, signal }) =>
-      recipeApi.getRecipes({ ...filters, page: pageParam, limit: recipePageSize }, signal),
-    getNextPageParam: (lastPage) => lastPage.nextPage ?? undefined,
-  })
+  const query = useInfiniteQuery(recipeListOptions(filters))
 
   const recipes = useMemo(() => query.data?.pages.flatMap(({ docs }) => docs) ?? [], [query.data])
   const totalDocs = query.data?.pages[0]?.totalDocs ?? 0

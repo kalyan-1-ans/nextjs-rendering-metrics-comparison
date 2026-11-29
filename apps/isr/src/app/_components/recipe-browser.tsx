@@ -3,51 +3,47 @@
 import Link from 'next/link'
 import { RecipeBrowserFilter } from './recipe-browser-filter'
 import { RecipeBrowserFooter } from './recipe-browser-footer'
+import { VisuallyHidden } from '@small-bites/ui/accessibility/visually-hidden'
 import { RecipeTeaser } from '@small-bites/ui/content/recipe-teaser'
+import { RecipeTeaserSkeleton } from '@small-bites/ui/content/recipe-teaser-skeleton'
 import { StatusMessage } from '@small-bites/ui/feedback/status-message'
 import { ContentContainer } from '@small-bites/ui/layout/content-container'
 import { Stack } from '@small-bites/ui/layout/stack'
 import { Heading } from '@small-bites/ui/typography/heading'
 import { Text } from '@small-bites/ui/typography/text'
-import type { getHomeContent } from '@small-bites/cms-data'
 import { useRecipesQuery } from '@/state/recipe'
-
-type HomeCopy = Awaited<ReturnType<typeof getHomeContent>>
+import { HomePage } from '@small-bites/cms-types'
 
 type RecipeBrowserProps = {
-  copy: HomeCopy
+  copy: HomePage
 }
 
 export function RecipeBrowser({ copy }: RecipeBrowserProps) {
   const query = useRecipesQuery()
   const listingCopy = copy.recipeListing
-  const countMessage =
-    query.isPending || (query.isError && !query.data)
-      ? undefined
-      : (query.totalDocs === 1
-          ? listingCopy.countSingularTemplate
-          : listingCopy.countPluralTemplate
-        ).replace('{count}', String(query.totalDocs))
-  const progressMessage = query.recipes.length
-    ? listingCopy.progressTemplate
-        .replace('{shown}', String(query.recipes.length))
-        .replace('{total}', String(query.totalDocs))
-    : undefined
 
-  const emptyMessage = query.isPending
-    ? listingCopy.loadingMessage
-    : query.isError && !query.data
-      ? listingCopy.errorMessage
-      : listingCopy.emptyMessage
+  const countMessage = (
+    query.totalDocs === 1 ? listingCopy.countSingularTemplate : listingCopy.countPluralTemplate
+  ).replace('{count}', String(query.totalDocs))
+
+  const progressMessage = listingCopy.progressTemplate
+    .replace('{shown}', String(query.recipes.length))
+    .replace('{total}', String(query.totalDocs))
+
+  const isEmpty = query.recipes.length === 0
 
   return (
     <ContentContainer width="wide" divider paddingBlock="section">
       <Stack as="section" gap="lg">
         <Stack gap="field">
           <Heading size="title">{listingCopy.heading}</Heading>
-          <RecipeBrowserFilter copy={copy} countMessage={countMessage} />
+          <RecipeBrowserFilter
+            copy={copy}
+            countMessage={countMessage}
+            isLoading={query.isPending}
+          />
         </Stack>
-        {query.recipes.length ? (
+        {!isEmpty && (
           <Stack gap="md">
             {query.recipes.map((recipe) => (
               <RecipeTeaser
@@ -63,23 +59,29 @@ export function RecipeBrowser({ copy }: RecipeBrowserProps) {
               />
             ))}
           </Stack>
-        ) : (
-          <Stack divider="top" paddingTop="md" gap="xs">
-            {query.isPending || (query.isError && !query.data) ? (
-              <StatusMessage>{emptyMessage}</StatusMessage>
-            ) : (
-              <Text tone="muted">{emptyMessage}</Text>
-            )}
-          </Stack>
         )}
-        {progressMessage ? (
+        {isEmpty &&
+          (query.isPending ? (
+            <Stack gap="xs">
+              <VisuallyHidden>
+                <StatusMessage>{listingCopy.loadingMessage}</StatusMessage>
+              </VisuallyHidden>
+              <RecipeTeaserSkeleton />
+            </Stack>
+          ) : (
+            <Stack divider="top" paddingTop="md" gap="xs">
+              <Text tone="muted">{listingCopy.emptyMessage}</Text>
+            </Stack>
+          ))}
+        {!isEmpty && (
           <RecipeBrowserFooter
             progressMessage={progressMessage}
             loadMoreLabel={listingCopy.loadMoreLabel}
             onLoadMore={() => void query.fetchNextPage()}
             hasNextPage={query.hasNextPage}
+            isLoading={query.isFetchingNextPage}
           />
-        ) : null}
+        )}
       </Stack>
     </ContentContainer>
   )

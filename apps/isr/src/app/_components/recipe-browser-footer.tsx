@@ -6,6 +6,7 @@ type RecipeBrowserFooterProps = {
   progressMessage: string
   loadMoreLabel: string
   hasNextPage: boolean
+  isLoading: boolean
   onLoadMore: () => void
 }
 
@@ -14,6 +15,7 @@ export function RecipeBrowserFooter({
   loadMoreLabel,
   onLoadMore,
   hasNextPage,
+  isLoading
 }: RecipeBrowserFooterProps) {
   return (
     <Stack direction="row" align="center" justify="between" gap="controls">
@@ -21,7 +23,7 @@ export function RecipeBrowserFooter({
         {progressMessage}
       </Text>
       {hasNextPage && (
-        <Button variant="outline" onClick={onLoadMore}>
+        <Button variant="outline" onClick={onLoadMore} loading={isLoading}>
           {loadMoreLabel}
         </Button>
       )}

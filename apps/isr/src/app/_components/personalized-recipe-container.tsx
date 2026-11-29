@@ -10,10 +10,10 @@ import { Heading } from '@small-bites/ui/typography/heading'
 import { Text } from '@small-bites/ui/typography/text'
 import { StatusMessage } from '@small-bites/ui/feedback/status-message'
 import { ContentContainer } from '@small-bites/ui/layout/content-container'
-import type { getHomeContent, HomeRecipe } from '@small-bites/cms-data'
+import type { HomeRecipe } from '@small-bites/cms-data'
 import { Stack } from '@small-bites/ui/layout/stack'
+import { HomePage } from '@small-bites/cms-types'
 
-type HomeCopy = Awaited<ReturnType<typeof getHomeContent>>
 
 type DietStyle = 'any' | 'vegetarian' | 'non-vegetarian' | 'vegan' | 'pescatarian'
 type FreeFrom = 'dairy-free' | 'gluten-free'
@@ -24,15 +24,15 @@ const dietOptions = [
   ['non-vegetarian', 'nonVegetarianLabel'],
   ['vegan', 'veganLabel'],
   ['pescatarian', 'pescatarianLabel'],
-] as const satisfies [DietStyle, keyof HomeCopy['recommendations']][]
+] as const satisfies [DietStyle, keyof HomePage['recommendations']][]
 
 const freeFromOptions = [
   ['dairy-free', 'dairyFreeLabel'],
   ['gluten-free', 'glutenFreeLabel'],
-] as const satisfies [FreeFrom, keyof HomeCopy['recommendations']][]
+] as const satisfies [FreeFrom, keyof HomePage['recommendations']][]
 
 type PersonalizedRecipeContainerProps = {
-  copy: HomeCopy['recommendations']
+  copy: HomePage['recommendations']
   recipes: HomeRecipe[]
 }
 
