@@ -93,9 +93,9 @@ Source folders, public import paths, and Storybook use functional categories:
 | --------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Brand and icons | `brand/`         | `SiteLogo`, `BrandWordmark`, `BrandIcon`, `Icon`                                                                                                             |
 | Typography      | `typography/`    | `Heading`, `Text`                                                                                                                                            |
-| Navigation      | `navigation/`    | `TextLink`, `RecipeLink`                                                                                                                                     |
+| Navigation      | `navigation/`    | `TextLink`, `RecipeLink`, `RecipeTeaserLink`                                                                                                                 |
 | Forms and Input | `forms/`         | `Button`, `IconButton`, `ToggleButton`, `Form`, `FormRow`, `FormField`, `Label`, `TextInput`, `TextArea`, `RecipeSearch`, `Select`, `RadioGroup`, `Checkbox` |
-| Content         | `content/`       | `Divider`, `HeroBanner`, `PageIntroduction`, `ContentSection`, `RecipeTeaser`                                                                                |
+| Content         | `content/`       | `Divider`, `HeroBanner`, `PageIntroduction`, `ContentSection`, `RecipeTeaser`, `RecipeCarousel`                                                              |
 | Data display    | `data-display/`  | `Tag`, `PageTimestamps`                                                                                                                                      |
 | Feedback        | `feedback/`      | `Spinner`, `StatusMessage`, `Skeleton`                                                                                                                       |
 | Accessibility   | `accessibility/` | `SkipLink`, `VisuallyHidden`                                                                                                                                 |
@@ -157,8 +157,44 @@ dedicated ARIA Controls.
   `headingAs` defaults to `h2`; use `h3` beneath a section heading without changing
   its visual size. A trailing arrow in `linkLabel` is replaced by the decorative
   arrow. The summary has a maximum width of 28rem. Native article
-  attributes, events, and refs are forwarded. Supply `linkComponent` for router
+  attributes, events, and refs are forwarded. Optional `metadata` displays caller-authored
+  text such as `"128 saves"` between the description and link. Supply `linkComponent` for router
   navigation. Import it from `@small-bites/ui/content/recipe-teaser`.
+- `RecipeTeaserLink` is a bordered card with the same content props, including
+  optional `metadata`. Its entire surface is one anchor; the arrow CTA is text
+  inside that link. `headingAs` defaults to `h3`. It fills its available height
+  and keeps metadata and the CTA at the bottom. Native anchor attributes other
+  than `target`, events, and refs are forwarded, with `linkComponent` for router
+  navigation. Import it from `@small-bites/ui/navigation/recipe-teaser-link`.
+- `RecipeCarousel` uses shadcn/ui's Base carousel composition with Embla. Import
+  it and its `RecipeCarouselContent`, `RecipeCarouselItem`,
+  `RecipeCarouselPrevious`, and `RecipeCarouselNext` parts from
+  `@small-bites/ui/content/recipe-carousel`. Supply an accessible name through
+  `aria-label` or `aria-labelledby`; compose the visible section heading separately.
+  Place direct item children inside the content, with a `RecipeTeaserLink` in
+  each item. Slide position labels are automatic; an item's `aria-label` overrides
+  its position label. Cards have 16px gaps and show one per view below 640px, two
+  from 640px, and three from 1024px. Circular arrow controls sit below the cards
+  on smaller screens and beside them on desktop. Arrows advance one card and
+  disable at the ends. Swipe, left/right keys, focus navigation, and reduced motion
+  are supported. Native attributes, events, and refs follow each part's element;
+  the root is a section, content and items are divs, and controls are buttons.
+  Embla options remain internal; there is no looping or autoplay.
+
+  ```tsx
+  <RecipeCarousel aria-label="Reader favourites">
+    <RecipeCarouselContent>
+      {recipes.map((recipe) => (
+        <RecipeCarouselItem key={recipe.href}>
+          <RecipeTeaserLink {...recipe} />
+        </RecipeCarouselItem>
+      ))}
+    </RecipeCarouselContent>
+    <RecipeCarouselPrevious />
+    <RecipeCarouselNext />
+  </RecipeCarousel>
+  ```
+
 - `RecipeTeaserSkeleton` shows two decorative loading placeholders with a top
   divider on each item. It fills the available width, keeps its vertical layout
   on smaller screens, and respects reduced-motion preferences. Supply accessible
@@ -437,7 +473,8 @@ Base UI state class-name callbacks should use the local `mergeClassNames` helper
 
 The initial Button, Input, Checkbox, RadioGroup, Select, Label, and Spinner
 source was generated with shadcn 4.23.0 from its `base-nova` registry,
-then customized. shadcn/ui is MIT-licensed; see `LICENSE.shadcn`.
+then customized. RecipeCarousel adapts the same registry's Embla carousel source.
+shadcn/ui is MIT-licensed; see `LICENSE.shadcn`.
 
 The project Tailwind skill is pinned with provenance under
 `.agents/skills/tailwind-design-system`. Base UI, the Figma design, and the root

@@ -1,6 +1,5 @@
 import type { ComponentProps } from 'react'
-import { HeadingBase as Heading } from '../lib/heading-base'
-import { TextBase as Text } from '../lib/text-base'
+import { RecipeTeaserContent, RecipeTeaserLinkLabel } from '../lib/recipe-teaser-content'
 import { TextLink, type TextLinkProps } from '../navigation/text-link'
 import type { HeadingProps } from '../typography/heading'
 
@@ -10,6 +9,7 @@ export type RecipeTeaserProps = Omit<ComponentProps<'article'>, 'children' | 'cl
     heading: string
     headingAs?: HeadingProps['as']
     description: string
+    metadata?: string
     linkLabel: string
   }
 
@@ -18,6 +18,7 @@ export function RecipeTeaser({
   heading,
   headingAs = 'h2',
   description,
+  metadata,
   href,
   linkLabel,
   linkComponent,
@@ -25,24 +26,17 @@ export function RecipeTeaser({
 }: RecipeTeaserProps) {
   return (
     <article className="flex flex-col items-start gap-3 border-t pt-6 break-words" {...props}>
-      <Text
-        variant="eyebrow"
-        tone="accent"
-        className="text-[11px] leading-[18px] font-normal tracking-normal"
+      <RecipeTeaserContent
+        eyebrow={eyebrow}
+        heading={heading}
+        headingAs={headingAs}
+        description={description}
+        metadata={metadata}
       >
-        {eyebrow}
-      </Text>
-      <div className="flex w-full flex-col gap-2">
-        <Heading as={headingAs} className="text-hero text-wrap whitespace-pre-line">
-          {heading}
-        </Heading>
-        <Text tone="muted" className="max-w-md text-base leading-[1.625] whitespace-pre-line">
-          {description}
-        </Text>
-      </div>
-      <TextLink href={href} linkComponent={linkComponent}>
-        {linkLabel.replace(/\s*→\s*$/u, '')} <span aria-hidden="true">→</span>
-      </TextLink>
+        <TextLink href={href} linkComponent={linkComponent}>
+          <RecipeTeaserLinkLabel>{linkLabel}</RecipeTeaserLinkLabel>
+        </TextLink>
+      </RecipeTeaserContent>
     </article>
   )
 }
