@@ -9,3 +9,9 @@ export {
 export { getAboutContent } from './about'
 export { getContactContent } from './contact'
 export { getSiteSettings } from './site-settings'
+export {
+  getRecipes,
+  type RecipeQueryOptions,
+  type RecipeQueryResult,
+  type RecipeSort,
+} from './recipes'

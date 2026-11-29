@@ -1,5 +1,8 @@
 import { PayloadSDK } from '@payloadcms/sdk'
+import { setTimeout } from 'node:timers/promises'
 import type { Config } from '@small-bites/cms-types/generated'
+
+const CMS_REQUEST_DELAY_MS = 1000
 
 export type CMSClient = PayloadSDK<Config>
 
@@ -12,6 +15,9 @@ export function createCMSClient() {
   return new PayloadSDK<Config>({
     baseURL: new URL('/api', origin).toString(),
     baseInit: { cache: 'no-store' },
-    fetch: (url, init) => fetch(url, { ...init, signal: AbortSignal.timeout(15000) }),
+    fetch: async (url, init) => {
+      await setTimeout(CMS_REQUEST_DELAY_MS)
+      return fetch(url, { ...init, signal: AbortSignal.timeout(15000) })
+    },
   })
 }

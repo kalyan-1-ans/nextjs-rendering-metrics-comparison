@@ -6,6 +6,7 @@ import { cacheLife } from 'next/cache'
 import { getSiteSettings } from '@small-bites/cms-data'
 import { SiteLayout } from '@small-bites/ui/layout/site-layout'
 import { ActiveLink } from '@/components/active-link'
+import { Providers } from './providers'
 import './globals.css'
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
@@ -16,7 +17,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
     <html lang="en">
       <body>
         <SiteLayout site={settings} linkComponent={ActiveLink}>
-          {children}
+          <Providers>{children}</Providers>
         </SiteLayout>
       </body>
     </html>

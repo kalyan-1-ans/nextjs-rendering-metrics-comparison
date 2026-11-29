@@ -11,10 +11,53 @@ Recipe search, browsing, recommendations, details, and the content-listing
 composition live in `src/components`. These app components own CMS content,
 filtering, sorting, and recipe formatting, using the shared layout, typography,
 and form primitives for all styling. They are not part of the UI package or Storybook.
-The app's `RecipeSearch` matches recipe titles and summaries and supplies preview
-data to `@small-bites/ui/forms/recipe-search`, which owns the label and dropdown.
-It owns its query independently of
+The app's `RecipeSearchContainer` queries the recipe API for title and summary matches and supplies
+up to five previews to `@small-bites/ui/forms/recipe-search`, which owns the label and dropdown.
+It owns its input independently of
 `RecipeBrowser`, whose meal filters and sorting control the recipe listing.
+
+## Client recipe state
+
+TanStack React Query manages browser-fetched recipe data. `src/app/providers.tsx`
+creates one stable query client per provider using `src/state/query-client.ts`.
+Queries stay fresh for 60 seconds and retry up to three times after a failure. The provider
+wraps page children inside the site layout; the layout and pages retain their
+existing server rendering and ISR caching.
+
+React Query Devtools is mounted inside the provider and starts closed. Open its
+floating toggle in development to inspect queries and cached data. Devtools render
+only in development.
+
+`src/state/recipe` follows the resource structure from the React Query example:
+
+- `api.ts` exposes `recipeApi.getRecipes()`, which calls the same-origin BFF
+  `/api/recipes` using native `fetch`, forwards the query's abort signal, and throws
+  on unsuccessful responses. CMS URLs and clients stay on the server.
+- `types.ts` reuses the API's existing TypeScript contract and defines list parameters.
+- `queries.ts` exports `useRecipeSearchQuery(q)`, `useRecipesQuery(params)`, and
+  the `recipeKeys` factory. `index.ts` exposes the resource's public API.
+  The search hook returns memoized `suggestions` with titles, recipe links, and
+  meal/cooking-time metadata alongside the query result.
+
+The key factory uses `['recipes']` as its root, with
+`['recipes', 'search', params]` and `['recipes', 'list', params]` for each query.
+Parameter objects contain effective defaults so equivalent requests share a key.
+Search and list results occupy separate cache entries.
+
+The search component trims input and uses TanStack Pacer's `useDebouncedValue`
+to wait 300 ms after the last change. It passes only the debounced text to the
+search query hook, which owns fetching, caching, and the two-character minimum.
+Search queries page 1 with limit 5, all meal types, and newest sorting.
+The dropdown uses the query's `isEnabled` state for visibility and `isFetching`
+for loading. Existing results can remain during the debounce delay; the dropdown
+closes once the debounced text falls below the minimum length.
+Successful empty responses and request failures display their
+respective CMS-managed messages. Cached current-term data can be reused while fresh.
+The suggestion count reflects the displayed previews, capped at five.
+
+The list hook supports meal type, sorting, page, and limit, with API defaults of
+all meals, newest sorting, page 1, and limit 5. It is available for future integration;
+the homepage listing and recommendations still use the server-provided recipe array.
 
 ## Run locally
 
@@ -30,6 +73,11 @@ pnpm dev:isr
 The CMS uses port 3000 and the site uses <http://localhost:3001>. `CMS_URL` is a
 server-only origin and must be reachable during both build and regeneration.
 The local environment files are ignored by Git.
+
+The shared CMS client adds one second before each CMS request, including search
+API calls and page generation/regeneration. Cached ISR visits and fresh React
+Query cache hits incur no delay. The 15-second network timeout
+starts after the artificial wait. See the [shared client documentation](../../packages/cms-data/README.md#simulate-cms-latency).
 
 To observe production caching, use:
 
@@ -106,6 +154,63 @@ link. It is excluded from indexing and is displayed after the dummy submit.
 Both Contact routes cache page output and metadata with `cacheLife('max')`.
 Both display CMS creation/update dates and a render timestamp captured inside
 the page cache boundary, using the shared `PageTimestamps` component.
+
+## Recipe API
+
+`GET /api/recipes` provides a public, same-origin API for recipe search and
+paginated browsing. It calls `getRecipes()` from `@small-bites/cms-data` over
+HTTP to Payload; the CMS origin remains server-only. Homepage search uses this
+endpoint through the recipe resource. Browsing retains its existing client-side
+filtering of server-provided recipes.
+
+| Query parameter | Supported values                                         | Default              |
+| --------------- | -------------------------------------------------------- | -------------------- |
+| `q`             | Case-insensitive partial match against title or summary  | No search constraint |
+| `mealType`      | `all`, `breakfast`, `brunch`, `lunch`, `dinner`, `snack` | `all`                |
+| `sort`          | `newest`, `oldest`, `quickest`, `title`                  | `newest`             |
+| `page`          | Positive integer, starting at 1                          | `1`                  |
+| `limit`         | Integer from 1–100                                       | `5`                  |
+
+Search text is trimmed and matched literally; empty or whitespace-only text applies no search
+constraint. Search and meal type combine before sorting and pagination. Newest
+and oldest use publication date; quickest uses cooking minutes ascending; title
+uses ascending database title order. Recipe ID ascending breaks ties for every
+sort. Only published recipes are returned, and caller-supplied Payload query
+options such as `where`, `draft`, or `select` are not forwarded.
+
+For five search suggestions:
+
+```sh
+curl 'http://localhost:3001/api/recipes?q=pasta&limit=5'
+```
+
+For the second page of dinners, quickest first:
+
+```sh
+curl 'http://localhost:3001/api/recipes?mealType=dinner&sort=quickest&page=2&limit=5'
+```
+
+The JSON response uses Payload's pagination envelope:
+
+- `docs`: recipe previews containing `id`, `title`, `slug`, `summary`,
+  `recommendationSummary`, `mealType`, `dietaryTags`, `cookingMinutes`, and `publishedAt`.
+- `totalDocs` and `totalPages`: counts across all matching recipes before pagination.
+- `page` and `limit`: the requested page and page size.
+- `hasNextPage`, `hasPrevPage`, `nextPage`, and `prevPage`: navigation metadata;
+  unavailable adjacent pages are `null`.
+- `pagingCounter`: Payload's one-based position of the first item on the page.
+
+Use `docs` to render the current page, `totalDocs` for the matching-recipe count,
+and `nextPage` when `hasNextPage` is true to fetch more. Keep `limit` fixed across
+successive pages. No matches and pages beyond the final page return HTTP 200
+with an empty `docs` array.
+
+Invalid supported parameters return HTTP 400 with
+`{ error, issues: [{ parameter, message }] }`. Server or CMS failures are logged
+server-side and return HTTP 500 with `{ "error": "Unable to fetch recipes." }`.
+All endpoint responses use `Cache-Control: no-store`; SDK requests retain their
+existing `cache: 'no-store'` and 15-second timeout. This endpoint adds no
+persistent cache and does not change page ISR or publication revalidation.
 
 ## Cache the rendered page
 
