@@ -11,6 +11,10 @@ Recipe search, browsing, recommendations, details, and the content-listing
 composition live in `src/components`. These app components own CMS content,
 filtering, sorting, and recipe formatting, using the shared layout, typography,
 and form primitives for all styling. They are not part of the UI package or Storybook.
+The app's `RecipeSearch` matches recipe titles and summaries and supplies preview
+data to `@small-bites/ui/forms/recipe-search`, which owns the label and dropdown.
+It owns its query independently of
+`RecipeBrowser`, whose meal filters and sorting control the recipe listing.
 
 ## Run locally
 

@@ -35,10 +35,13 @@
 
 ## Design system
 
+- Create, modify, move, rename, or delete components in `packages/ui` only when explicitly requested by the user or covered by their approval.
+- App, Storybook, documentation, or validation work does not implicitly authorize UI component changes, API additions, or changes to shared styles, tokens, or helpers that affect components.
+- For a required UI change outside the authorized scope, describe the affected files and proposed change, explain why it is needed, and wait for approval before editing. Keep approved changes within that scope.
 - All app-authored visual design in `apps/`, including layout, typography, spacing, and responsive behavior, must come from `@small-bites/ui` in `packages/ui`.
 - Do not add app-specific CSS, Sass, CSS Modules, CSS-in-JS, Tailwind utility classes, inline styles, or styling overrides through `className` or `style` props in apps.
 - App stylesheets may only import design-system styles/fonts and framework-required styles; do not define custom CSS rules or override design tokens in apps.
-- Add missing styles, tokens, component variants, and layouts to `packages/ui` first. Apps compose the design system through its public component props, children, and slots.
+- Once a UI change is authorized, add missing styles, tokens, component variants, and layouts to `packages/ui` first. Apps compose the design system through its public component props, children, and slots.
 - Keep appearance, layout, and width independent. When a component needs configurable responsive sizing, use a scalar or `{ base, sm? }` through the shared `ResponsiveValue` type; implement breakpoints in CSS inside `packages/ui`, avoid device-specific booleans such as `fullWidthOnMobile`, and document a component-appropriate default. See [responsive sizing](packages/ui/README.md#responsive-sizing).
 - Expose component-specific configuration only when required by a current consumer, requested behavior, or concrete accessibility need. Do not expose Base UI/shadcn options merely because upstream types provide them; use Pick/Omit to restrict the public API.
 - Do not expose `className` in public `@small-bites/ui` component props. Keep component styling internal and expose semantic variants or layout props when a consumer needs configuration.

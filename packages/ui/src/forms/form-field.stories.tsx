@@ -1,9 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { useId, useState, type ReactNode } from 'react'
+import { useId, type ReactNode } from 'react'
 import { FormField, type FormFieldProps } from './form-field'
 import { TextInput } from './text-input'
 import { TextArea } from './text-area'
-import { SearchInput } from './search-input'
 import { Checkbox } from './checkbox'
 import { RadioGroup } from './radio-group'
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from './select'
@@ -11,7 +10,6 @@ import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '.
 type FieldKind =
   | 'textInput'
   | 'textArea'
-  | 'searchInput'
   | 'checkbox'
   | 'checkboxGroup'
   | 'radioGroup'
@@ -31,17 +29,11 @@ function FieldExample({
   selected,
 }: FieldExampleProps) {
   const id = useId()
-  const [query, setQuery] = useState('a')
   let control: ReactNode
 
   switch (kind) {
     case 'textArea':
       control = <TextArea id={id} required placeholder="What’s on your mind?" />
-      break
-    case 'searchInput':
-      control = (
-        <SearchInput id={id} value={query} onValueChange={setQuery} placeholder="Search recipes" />
-      )
       break
     case 'checkbox':
       control = (
@@ -175,15 +167,6 @@ export const TextAreaField: Story = {
 export const InvalidTextArea: Story = {
   ...TextAreaField,
   args: { ...TextAreaField.args, invalid: true },
-}
-
-export const SearchInputField: Story = {
-  args: { label: 'Search recipes', errorMessage: 'Enter at least two characters to search.' },
-  parameters: { fieldControl: 'searchInput' },
-}
-export const InvalidSearchInput: Story = {
-  ...SearchInputField,
-  args: { ...SearchInputField.args, invalid: true },
 }
 
 export const CheckboxField: Story = {

@@ -29,22 +29,15 @@ const mealOptions = [
 type RecipeBrowserProps = {
   home: HomeCopy
   recipes: HomeRecipe[]
-  query: string
 }
 
-export function RecipeBrowser({ home, recipes, query }: RecipeBrowserProps) {
+export function RecipeBrowser({ home, recipes }: RecipeBrowserProps) {
   const [meal, setMeal] = useState<MealFilter>('all')
   const [sort, setSort] = useState<SortOption>('newest')
 
   const filteredRecipes = useMemo(() => {
-    const normalizedQuery = query.trim().toLocaleLowerCase()
     return [...recipes]
       .filter((recipe) => meal === 'all' || recipe.mealType === meal)
-      .filter(
-        (recipe) =>
-          !normalizedQuery ||
-          `${recipe.title} ${recipe.summary}`.toLocaleLowerCase().includes(normalizedQuery),
-      )
       .sort((first, second) => {
         if (sort === 'quickest') {
           return first.cookingMinutes - second.cookingMinutes
@@ -55,7 +48,7 @@ export function RecipeBrowser({ home, recipes, query }: RecipeBrowserProps) {
         const dateOrder = (first.publishedAt ?? '').localeCompare(second.publishedAt ?? '')
         return sort === 'oldest' ? dateOrder : -dateOrder
       })
-  }, [meal, query, recipes, sort])
+  }, [meal, recipes, sort])
 
   const mealFilterLabel = home.mealFilters
 

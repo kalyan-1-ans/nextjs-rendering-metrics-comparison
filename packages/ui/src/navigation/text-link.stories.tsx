@@ -6,16 +6,15 @@ const meta = {
   argTypes: {
     children: { control: 'text' },
     href: { control: 'text' },
-    target: { control: 'select', options: ['_self', '_blank'] },
   },
   parameters: {
     docs: {
       description: {
         component:
-          'A text navigation link that inherits surrounding typography and uses the shared link color with an underline on hover. Native anchor attributes, events, and refs are forwarded. Supply linkComponent when integrating an app router.',
+          'A text navigation link that stays in the current tab, inherits surrounding typography, and uses the shared link color with an underline on hover. Native anchor attributes other than target, events, and refs are forwarded. Supply linkComponent when integrating an app router.',
       },
     },
-    controls: { include: ['children', 'href', 'target'] },
+    controls: { include: ['children', 'href'] },
   },
   args: { href: '#recipe', children: 'Read recommendation →' },
 } satisfies Meta<typeof TextLink>

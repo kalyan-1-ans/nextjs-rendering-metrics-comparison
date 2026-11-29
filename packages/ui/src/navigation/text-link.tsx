@@ -1,6 +1,6 @@
 import type { ComponentProps, ComponentType } from 'react'
 
-export type TextLinkProps = Omit<ComponentProps<'a'>, 'className'> & {
+export type TextLinkProps = Omit<ComponentProps<'a'>, 'className' | 'target'> & {
   href: string
   linkComponent?: 'a' | ComponentType<ComponentProps<'a'> & { href: string }>
 }

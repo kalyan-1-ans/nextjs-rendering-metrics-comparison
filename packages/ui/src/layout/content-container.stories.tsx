@@ -33,12 +33,3 @@ export default meta
 type Story = StoryObj<typeof meta>
 export const Default: Story = {}
 export const Wide: Story = { args: { width: 'wide' } }
-export const Nested: Story = {
-  decorators: [
-    (Story) => (
-      <ContentContainer>
-        <Story />
-      </ContentContainer>
-    ),
-  ],
-}

@@ -75,26 +75,27 @@ the design's 8px rhythm and smaller control details. Motion respects
 `prefers-reduced-motion`.
 
 Default content and wide containers have readable widths of 45rem and 70rem,
-with responsive gutters outside that width. Interactive input borders use a darker
+with 16px side gutters below 640px and 32px on larger screens. Nested containers
+reuse the outer mobile gutter instead of adding horizontal padding. Interactive input borders use a darker
 token than decorative dividers.
 
 ## Component categories
 
 Source folders, public import paths, and Storybook use functional categories:
 
-| Category        | Import prefix    | Components                                                                                                                                                  |
-| --------------- | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Brand and icons | `brand/`         | `SiteLogo`, `BrandWordmark`, `BrandIcon`, `Icon`                                                                                                            |
-| Typography      | `typography/`    | `Heading`, `Text`                                                                                                                                           |
-| Navigation      | `navigation/`    | `TextLink`                                                                                                                                                  |
-| Forms and Input | `forms/`         | `Button`, `IconButton`, `ToggleButton`, `Form`, `FormRow`, `FormField`, `Label`, `TextInput`, `TextArea`, `SearchInput`, `Select`, `RadioGroup`, `Checkbox` |
-| Content         | `content/`       | `Divider`, `HeroBanner`, `PageIntroduction`, `ContentSection`, `RecipeTeaser`                                                                               |
-| Data display    | `data-display/`  | `Tag`, `PageTimestamps`                                                                                                                                     |
-| Feedback        | `feedback/`      | `Spinner`, `StatusMessage`, `Skeleton`                                                                                                                      |
-| Accessibility   | `accessibility/` | `SkipLink`, `VisuallyHidden`                                                                                                                                |
-| Layout          | `layout/`        | `ContentContainer`, `SiteHeader`, `SiteFooter`, `SiteLayout`, `PageContent`, `Stack`                                                                        |
+| Category        | Import prefix    | Components                                                                                                                                                   |
+| --------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Brand and icons | `brand/`         | `SiteLogo`, `BrandWordmark`, `BrandIcon`, `Icon`                                                                                                             |
+| Typography      | `typography/`    | `Heading`, `Text`                                                                                                                                            |
+| Navigation      | `navigation/`    | `TextLink`, `RecipeLink`                                                                                                                                     |
+| Forms and Input | `forms/`         | `Button`, `IconButton`, `ToggleButton`, `Form`, `FormRow`, `FormField`, `Label`, `TextInput`, `TextArea`, `RecipeSearch`, `Select`, `RadioGroup`, `Checkbox` |
+| Content         | `content/`       | `Divider`, `HeroBanner`, `PageIntroduction`, `ContentSection`, `RecipeTeaser`                                                                                |
+| Data display    | `data-display/`  | `Tag`, `PageTimestamps`                                                                                                                                      |
+| Feedback        | `feedback/`      | `Spinner`, `StatusMessage`, `Skeleton`                                                                                                                       |
+| Accessibility   | `accessibility/` | `SkipLink`, `VisuallyHidden`                                                                                                                                 |
+| Layout          | `layout/`        | `ContentContainer`, `SiteHeader`, `SiteFooter`, `SiteLayout`, `PageContent`, `Stack`                                                                         |
 
-For example, import `SearchInput` from `@small-bites/ui/forms/search-input`,
+For example, import `TextInput` from `@small-bites/ui/forms/text-input`,
 `TextLink` from `@small-bites/ui/navigation/text-link`, and `PageTimestamps`
 from `@small-bites/ui/data-display/page-timestamps`.
 The former `forms/text-link` entry point has moved to `navigation/text-link`.
@@ -113,7 +114,9 @@ dedicated ARIA Controls.
 
 - `HeroBanner` receives `eyebrow`, `heading`, and `description`, preserving line breaks.
   It keeps its green panel and light text across viewport sizes, with a 32px
-  heading below 640px and a 54px heading on larger screens. Apps supply only the copy.
+  heading below 640px and a 54px heading on larger screens. Panel padding is 24px
+  horizontally and 32px vertically below 640px, increasing to 44px and 48px on
+  larger screens. Apps supply only the copy.
 - `BrandWordmark` accepts a string as `children` for CMS-managed branding, with
   the existing Small Bites text as its default.
 - `SiteLogo` always combines `BrandIcon` and `BrandWordmark`, including their
@@ -134,7 +137,14 @@ dedicated ARIA Controls.
   matching a CMS section directly. The object form and separate props are mutually
   exclusive. React's `key` stays on the element: `<ContentSection key={section.id} section={section} />`.
 - All `TextLink`s underline on hover, with consistent typography and sizing. They
-  support the same optional `linkComponent` integration as the header.
+  support the same optional `linkComponent` integration as the header. `TextLink`
+  and `RecipeLink` navigate in the current tab and do not expose a `target` prop.
+- `RecipeLink` is a full-row recipe link with a serif `title` and supporting
+  `metadata`. It owns row spacing, dividers between adjacent rows, hover and
+  keyboard-focus feedback, and wrapping within the available width. Native anchor
+  attributes other than `target`, events, and refs are forwarded; `linkComponent`
+  supports app routers.
+  Import it from `@small-bites/ui/navigation/recipe-link`.
 - `RecipeTeaser` previews a recipe with an `eyebrow`, `heading`, `description`,
   and an arrow link using `href` and `linkLabel`. It owns the top divider and
   spacing, preserves authored line breaks, and wraps within its available width.
@@ -160,12 +170,22 @@ dedicated ARIA Controls.
   It manages `aria-pressed` and keeps its natural width on every screen size.
   Use it for the “Also free from” preferences, where either or both options can
   be selected. Import it from `@small-bites/ui/forms/toggle-button`.
-- `SearchInput` supports controlled `value` with native `onChange` or the optional
-  `onValueChange` callback, and uncontrolled `defaultValue`. Typing and clearing
-  use the same change callbacks; clearing restores input focus. Uncontrolled
-  values follow native form resets. It has one fixed 44px height and its input
-  type is always `search`. Supply a visible label or `aria-label`. Search queries
-  and suggestions belong to the app.
+- `RecipeSearch` owns a visible `label` through FormField and a dropdown of
+  `RecipeLink` rows. Supply prefiltered `items` (`{ title, href, metadata }[]`),
+  `suggestionsLabel` for the list's accessible name, `formatSuggestionCount(count)`
+  for the visible result summary, `loadingMessage`, and `emptyMessage`. Optional
+  `emptyDescription` adds supporting text. Set `loading` to announce the loading
+  message and show decorative skeleton lines while hiding stale results. Arrow
+  keys highlight results, Enter follows a link, and Escape dismisses the dropdown.
+  Pass `linkComponent` for router navigation. The popup matches the input width
+  and scrolls within the viewport. `value` (a string) and `onValueChange` are required;
+  the app owns the query. Native input attributes, events, and refs are forwarded.
+  Optional `open`/`onOpenChange` lets the app keep suggestions closed for an empty
+  query. Import it from `@small-bites/ui/forms/recipe-search`. Enabled Storybook
+  examples automatically type their queries through `play` demos, search five local
+  recipes, and log query changes, popup changes, and search results in Actions.
+  The Loading example keeps its search pending to show skeletons; Empty searches
+  for an unmatched query. Disabled remains static.
 - `Skeleton` is a decorative placeholder, hidden from assistive technology.
   `variant="text" | "heading"` controls height; `width="full" | "half"` controls
   its proportion of the available space. Defaults are `text` and `full`. Its
@@ -192,7 +212,7 @@ dedicated ARIA Controls.
 - Every input works without an app-authored `FormField`. `Checkbox` takes its option label as
   children, and `RadioGroup` labels each option from its `options` array. Use
   the public `Label` with matching `htmlFor`/`id` for `TextInput`, `TextArea`,
-  `SearchInput`, or a `SelectTrigger`. Native `aria-label` and `aria-labelledby`
+  or a `SelectTrigger`. Native `aria-label` and `aria-labelledby`
   remain available when appropriate. Label forwards native attributes and refs.
 
   ```tsx
@@ -206,7 +226,7 @@ dedicated ARIA Controls.
   `htmlFor` for one control, or a `legend` for a related group rendered as a
   native fieldset. Omit the label when the control already supplies its own.
   Its `invalid` state and `errorMessage` are associated with Base UI controls
-  automatically, including `TextInput`, `TextArea`, `SearchInput`, `Select`,
+  automatically, including `TextInput`, `TextArea`, `Select`,
   `RadioGroup`, and `Checkbox`. An error message implies invalid state unless
   `invalid={false}` explicitly hides it. Apps do not need to repeat error IDs,
   `aria-invalid`, or `aria-describedby`; additional native ARIA descriptions are
@@ -229,7 +249,7 @@ dedicated ARIA Controls.
   explanatory red message. Focus keeps its visible ring; selected choices retain
   their selected indicator. Validation schemas, timing, and focus management stay
   in the app; the UI package has no React Hook Form or Zod dependency.
-  TextInput and SearchInput each have one fixed 44px height and preserve native
+  TextInput and RecipeSearch each have one fixed 44px input height and preserve native
   numeric `size`. TextArea has one standard
   appearance and preserves native `rows`, `cols`, and vertical resizing.
 
@@ -272,17 +292,17 @@ dedicated ARIA Controls.
   Native props come from the appropriate element type. For composite controls,
   put DOM attributes on the rendered part, such as `aria-label` on SelectTrigger.
 
-| Control              | Controlled                              | Uncontrolled     |
-| -------------------- | --------------------------------------- | ---------------- |
-| TextInput / TextArea | `value` + `onChange`                    | `defaultValue`   |
-| SearchInput          | `value` + `onChange` or `onValueChange` | `defaultValue`   |
-| Checkbox             | `checked` + `onCheckedChange`           | `defaultChecked` |
-| RadioGroup / Select  | `value` + `onValueChange`               | `defaultValue`   |
-| ToggleButton         | `pressed` + `onPressedChange`           | `defaultPressed` |
+| Control              | Controlled                    | Uncontrolled     |
+| -------------------- | ----------------------------- | ---------------- |
+| TextInput / TextArea | `value` + `onChange`          | `defaultValue`   |
+| RecipeSearch         | `value` + `onValueChange`     | Not supported    |
+| Checkbox             | `checked` + `onCheckedChange` | `defaultChecked` |
+| RadioGroup / Select  | `value` + `onValueChange`     | `defaultValue`   |
+| ToggleButton         | `pressed` + `onPressedChange` | `defaultPressed` |
 
-Use one mode for a mounted control. Changing an uncontrolled default prop does
-not replace an edited value. Both modes are supported without separate visual
-stories when their rendered appearance is the same.
+For controls that support both modes, use one mode for each mounted control.
+Changing an uncontrolled default prop does not replace an edited value. Behavior-only
+modes are documented through APIs and Controls instead of separate visual stories.
 
 ## Responsive sizing
 
@@ -319,6 +339,7 @@ their existing sizing behavior remains component-owned.
   responsive button width remains owned by `Button`.
 - `PageContent`: content-width layout for information pages, with responsive
   vertical spacing, room below short pages, and built-in `PageTimestamps`.
+  Gaps between items are 24px below 640px and 38px on larger screens.
   Supply the required `serverRenderedAt` ISO string from the page's render/cache boundary.
   `createdAt` and `updatedAt` are shown when available. Pass
   `timestampLabels={settings.timestamps}` directly, using `createdLabel`,
@@ -352,7 +373,8 @@ The existing primitives support these app compositions:
   `aside`, or `label` through `as`, forwarding that element's native props and ref.
   `direction="row"` wraps its children; `align` and `justify` control alignment.
   Gaps include `compact` (12px), `controls` (16px), `field` (20px), and `section`
-  (28px below 640px, 38px above), alongside the existing gaps.
+  (24px below 640px, 38px above), alongside the existing gaps. The `xl` gap used
+  between homepage sections is 32px below 640px and 64px above.
   `surface="outlined"` or `"muted"` controls appearance independently of padding.
   `padding="sm"` uses 16px; `"panel"` uses 20px below 640px and 32px above.
   `divider="top"` or `"bottom"` adds a border, `paddingTop="md"` adds 24px,

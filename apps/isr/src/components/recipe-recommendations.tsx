@@ -1,10 +1,11 @@
 'use client'
 
 import { useMemo, useState } from 'react'
+import Link from 'next/link'
+import { RecipeTeaser } from '@small-bites/ui/content/recipe-teaser'
 import { ToggleButton } from '@small-bites/ui/forms/toggle-button'
 import { FormField } from '@small-bites/ui/forms/form-field'
 import { RadioGroup } from '@small-bites/ui/forms/radio-group'
-import { TextLink } from '@small-bites/ui/navigation/text-link'
 import { Heading } from '@small-bites/ui/typography/heading'
 import { Text } from '@small-bites/ui/typography/text'
 import { StatusMessage } from '@small-bites/ui/feedback/status-message'
@@ -96,24 +97,25 @@ export function RecipeRecommendations({ copy, recipes }: RecipeRecommendationsPr
             </Stack>
           </FormField>
         </Stack>
-        <Stack divider="top" paddingTop="md" gap="xs">
-          <Stack gap="none">
-            <Text variant="eyebrow" tone="accent">
-              {copy.resultHeading}
-            </Text>
-            <StatusMessage>{featuredRecipe ? '' : copy.emptyMessage}</StatusMessage>
-          </Stack>
+        <Stack gap="none">
           {featuredRecipe ? (
-            <Stack gap="xs">
-              <Heading size="title">{featuredRecipe.title}</Heading>
-              <Stack gap="compact">
-                <Text tone="muted">
-                  {featuredRecipe.recommendationSummary || featuredRecipe.summary}
-                </Text>
-                <TextLink href={`/recipes/${featuredRecipe.slug}`}>{copy.readRecipeLabel}</TextLink>
-              </Stack>
+            <RecipeTeaser
+              eyebrow={copy.resultHeading}
+              heading={featuredRecipe.title}
+              headingAs="h3"
+              description={featuredRecipe.recommendationSummary || featuredRecipe.summary}
+              href={`/recipes/${featuredRecipe.slug}`}
+              linkLabel={copy.readRecipeLabel}
+              linkComponent={Link}
+            />
+          ) : (
+            <Stack divider="top" paddingTop="md" gap="xs">
+              <Text variant="eyebrow" tone="accent">
+                {copy.resultHeading}
+              </Text>
             </Stack>
-          ) : null}
+          )}
+          <StatusMessage>{featuredRecipe ? '' : copy.emptyMessage}</StatusMessage>
         </Stack>
       </Stack>
     </ContentContainer>

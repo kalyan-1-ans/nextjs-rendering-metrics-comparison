@@ -1,6 +1,3 @@
-'use client'
-
-import { useState } from 'react'
 import { RecipeBrowser } from './recipe-browser'
 import { RecipeRecommendations } from './recipe-recommendations'
 import { RecipeSearch } from './recipe-search'
@@ -13,18 +10,11 @@ type RecipeExperienceProps = {
 }
 
 export function RecipeExperience({ home, recipes }: RecipeExperienceProps) {
-  const [query, setQuery] = useState('')
-
   return (
     <Stack gap="xl">
-      <RecipeSearch
-        label={home.search.label}
-        placeholder={home.search.placeholder}
-        value={query}
-        onValueChange={setQuery}
-      />
+      <RecipeSearch copy={home.search} recipes={recipes} />
       <RecipeRecommendations copy={home.recommendations} recipes={recipes} />
-      <RecipeBrowser home={home} recipes={recipes} query={query} />
+      <RecipeBrowser home={home} recipes={recipes} />
     </Stack>
   )
 }

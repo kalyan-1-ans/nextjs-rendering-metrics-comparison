@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { TextLink } from '@small-bites/ui/navigation/text-link'
 import { Divider } from '@small-bites/ui/content/divider'
+import { RecipeTeaser } from '@small-bites/ui/content/recipe-teaser'
 import { Heading } from '@small-bites/ui/typography/heading'
 import { Text } from '@small-bites/ui/typography/text'
 import { PageContent, type PageContentProps } from '@small-bites/ui/layout/page-content'
@@ -114,27 +115,26 @@ export function RecipeDetail({
           </Stack>
         ) : null}
 
-        <Divider />
-        <Stack as="section" gap="compact" aria-labelledby="more-recipes-heading">
-          <Text id="more-recipes-heading" variant="eyebrow" tone="accent">
-            {copy.recommendations.heading}
-          </Text>
-          {recommendation ? (
-            <>
-              <Heading as="h2" size="section">
-                {recommendation.title}
-              </Heading>
-              <Text tone="muted">
-                {recommendation.recommendationSummary || recommendation.summary}
+        {recommendation ? (
+          <RecipeTeaser
+            eyebrow={copy.recommendations.heading}
+            heading={recommendation.title}
+            description={recommendation.recommendationSummary || recommendation.summary}
+            href={`/recipes/${recommendation.slug}`}
+            linkLabel={copy.recommendations.readRecipeLabel}
+            linkComponent={Link}
+          />
+        ) : (
+          <>
+            <Divider />
+            <Stack as="section" gap="compact" aria-labelledby="more-recipes-heading">
+              <Text id="more-recipes-heading" variant="eyebrow" tone="accent">
+                {copy.recommendations.heading}
               </Text>
-              <TextLink href={`/recipes/${recommendation.slug}`} linkComponent={Link}>
-                {copy.recommendations.readRecipeLabel}
-              </TextLink>
-            </>
-          ) : (
-            <Text tone="muted">{copy.recommendations.emptyMessage}</Text>
-          )}
-        </Stack>
+              <Text tone="muted">{copy.recommendations.emptyMessage}</Text>
+            </Stack>
+          </>
+        )}
       </Stack>
     </PageContent>
   )
