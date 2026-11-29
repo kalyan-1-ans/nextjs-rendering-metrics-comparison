@@ -444,7 +444,7 @@ export const globals = {
       countPluralTemplate: '{count} recipes',
       progressTemplate: 'Showing {shown} of {total} recipes',
       readRecipeLabel: 'Read recommendation →',
-      loadMoreLabel: 'Show next 10 recipes',
+      loadMoreLabel: 'Show next 5 recipes',
       loadingMessage: 'Loading more good things…',
       emptyMessage: 'No recipes here yet. Try another meal filter.',
       errorMessage: 'We couldn’t load the recipes. Please try again.',

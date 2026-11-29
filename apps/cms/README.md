@@ -318,6 +318,7 @@ Consumers replace only these named placeholders with calculated values:
 | ----------------------------------------------------------------------- | -------------------- |
 | `home-page.recipeListing.countSingularTemplate` / `countPluralTemplate` | `{count}`            |
 | `home-page.recipeListing.progressTemplate`                              | `{shown}`, `{total}` |
+| `home-page.recipeListing.loadMoreLabel`                                 | —                    |
 | `home-page.recommendations.filteredRecipesTemplate`                     | `{preferences}`      |
 | `recipe-page.metadata.cookingTimeTemplate`                              | `{minutes}`          |
 | `recipe-page.metadata.servingsTemplate`                                 | `{servings}`         |

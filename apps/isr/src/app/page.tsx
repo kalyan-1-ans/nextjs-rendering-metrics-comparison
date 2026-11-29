@@ -6,9 +6,9 @@ import { cacheLife } from 'next/cache'
 import { getHomeContent, getHomeRecipes, getSiteSettings } from '@small-bites/cms-data'
 import { HeroBanner } from '@small-bites/ui/content/hero-banner'
 import { PageContent } from '@small-bites/ui/layout/page-content'
-import { PersonalizedRecipeContainer } from '@/components/personalized-recipe-container'
-import { RecipeBrowser } from '@/components/recipe-browser'
-import { RecipeSearchContainer } from '@/components/recipe-search-container'
+import { PersonalizedRecipeContainer } from '@/app/_components/personalized-recipe-container'
+import { RecipeBrowser } from '@/app/_components/recipe-browser'
+import { RecipeSearchContainer } from '@/app/_components/recipe-search-container'
 
 export async function generateMetadata(): Promise<Metadata> {
   cacheLife('max')
@@ -21,7 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function Home() {
   cacheLife('max')
-  const [home, recipes, settings] = await Promise.all([
+  const [homeCopy, recipes, settingsCopy] = await Promise.all([
     getHomeContent(),
     getHomeRecipes(),
     getSiteSettings(),
@@ -30,15 +30,15 @@ export default async function Home() {
 
   return (
     <PageContent
-      createdAt={home.createdAt ?? undefined}
-      updatedAt={home.updatedAt ?? undefined}
+      createdAt={homeCopy.createdAt ?? undefined}
+      updatedAt={homeCopy.updatedAt ?? undefined}
       serverRenderedAt={serverRenderedAt}
-      timestampLabels={settings.timestamps}
+      timestampLabels={settingsCopy.timestamps}
     >
-      <HeroBanner {...home.hero} />
-      <RecipeSearchContainer copy={home.search} />
-      <PersonalizedRecipeContainer copy={home.recommendations} recipes={recipes} />
-      <RecipeBrowser home={home} recipes={recipes} />
+      <HeroBanner {...homeCopy.hero} />
+      <RecipeSearchContainer copy={homeCopy.search} />
+      <PersonalizedRecipeContainer copy={homeCopy.recommendations} recipes={recipes} />
+      <RecipeBrowser copy={homeCopy} />
     </PageContent>
   )
 }

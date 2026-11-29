@@ -7,19 +7,21 @@ All UI comes from `@small-bites/ui`; the app has no custom styles.
 The root layout owns the shared `SiteLayout` header, main region, and footer.
 Its client link adapter keeps active navigation in sync with the current route.
 
-Recipe search, browsing, recommendations, details, and the content-listing
-composition live in `src/components`. These app components own CMS content,
-filtering, sorting, and recipe formatting, using the shared layout, typography,
-and form primitives for all styling. They are not part of the UI package or Storybook.
+Homepage recipe search, browsing, and recommendations live in `src/app/_components`,
+colocated with the homepage as non-routable page components. Recipe details and
+the shared client link adapter live in `src/components`. These app components
+own CMS content, recipe formatting, and recipe-list controls, using shared layout,
+typography, and form primitives for all styling. They are not part of the UI package or Storybook.
 The app's `RecipeSearchContainer` queries the recipe API for title and summary matches and supplies
 up to five previews to `@small-bites/ui/forms/recipe-search`, which owns the label and dropdown.
-It owns its input independently of
-`RecipeBrowser`, whose meal filters and sorting control the recipe listing.
+It owns its input independently of `RecipeBrowser`, whose meal filters and
+sorting are held in the Jotai `recipeFilterAtom` and drive the paginated recipe API query.
 
 ## Client recipe state
 
 TanStack React Query manages browser-fetched recipe data. `src/app/providers.tsx`
-creates one stable query client per provider using `src/state/query-client.ts`.
+creates one stable query client and a request-scoped Jotai store using
+`src/state/query-client.ts`.
 Queries stay fresh for 60 seconds and retry up to three times after a failure. The provider
 wraps page children inside the site layout; the layout and pages retain their
 existing server rendering and ISR caching.
@@ -34,10 +36,13 @@ only in development.
   `/api/recipes` using native `fetch`, forwards the query's abort signal, and throws
   on unsuccessful responses. CMS URLs and clients stay on the server.
 - `types.ts` reuses the API's existing TypeScript contract and defines list parameters.
-- `queries.ts` exports `useRecipeSearchQuery(q)`, `useRecipesQuery(params)`, and
+- `queries.ts` exports `useRecipeSearchQuery(q)`, `useRecipesQuery()`, and
   the `recipeKeys` factory. `index.ts` exposes the resource's public API.
   The search hook returns memoized `suggestions` with titles, recipe links, and
   meal/cooking-time metadata alongside the query result.
+- `recipe-filter/atom.ts` defines the Jotai `recipeFilterAtom` for the selected meal
+  type and sort order. The list query reads this state and fetches five recipes
+  per page; the browser appends another page when the user selects “Show next 5 recipes.”
 
 The key factory uses `['recipes']` as its root, with
 `['recipes', 'search', params]` and `['recipes', 'list', params]` for each query.
@@ -55,9 +60,10 @@ Successful empty responses and request failures display their
 respective CMS-managed messages. Cached current-term data can be reused while fresh.
 The suggestion count reflects the displayed previews, capped at five.
 
-The list hook supports meal type, sorting, page, and limit, with API defaults of
-all meals, newest sorting, page 1, and limit 5. It is available for future integration;
-the homepage listing and recommendations still use the server-provided recipe array.
+The list hook reads meal type and sorting from Jotai, then uses React Query's
+infinite query pagination with page 1 and limit 5 as its initial request. Each
+filter and sort combination has a separate query cache entry. The homepage
+recommendations continue to use the server-provided recipe array.
 
 ## Run locally
 
