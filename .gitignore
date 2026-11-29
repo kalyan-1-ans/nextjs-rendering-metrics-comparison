@@ -11,6 +11,7 @@ build/
 .netlify/
 out/
 storybook-static/
+apps/isr/src/generated/prisma/
 
 # Local environment files (retain documented examples)
 .env

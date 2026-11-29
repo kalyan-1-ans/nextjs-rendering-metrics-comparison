@@ -4,8 +4,8 @@ The first consumer app renders the homepage recipe search, recommendations, and
 filterable recipe list, plus the About and Contact pages from published Payload
 content. The Contact form is UI-only. `/login` and `/signup` match the Card
 component's Login and Signup stories, with required-field and email validation
-and links between the forms. Both forms are UI-only: successful submission is
-a no-op without sending credentials or creating an account.
+and links between the forms. They submit to Server Actions backed by Auth.js
+Credentials and the separate PostgreSQL application database.
 All UI comes from `@small-bites/ui`; the app has no custom styles.
 The root layout owns the document and global styles. The `(site)` route group
 owns the shared `SiteLayout` header, main region, footer, and recipe state providers.
@@ -20,7 +20,8 @@ Both forms use React Hook Form and Zod, with field-level messages from their
 CMS Global's `form` group. Validation runs on submit and focuses the first invalid
 field. Login requires a valid email and a nonempty password. Signup additionally
 requires a nonblank name and a password of at least eight characters. Email and
-name are trimmed for validation; passwords are preserved exactly as entered.
+name are trimmed for validation, and email is normalized to lowercase; passwords
+are preserved exactly as entered. Successful login and signup navigate to the homepage.
 
 Homepage recipe search, browsing, and recommendations live in `src/app/_components`,
 used by the homepage as non-routable page components. Recipe details live in
@@ -122,6 +123,101 @@ pnpm start:isr
 
 Development mode is intended for editing and does not demonstrate production ISR.
 Use `pnpm typecheck:isr` for TypeScript checks. No testing tools are configured.
+
+## Application database
+
+Prisma 7.10.1 owns the visitor-account schema in `prisma/schema.prisma` and
+committed migrations in `prisma/migrations`. The local `rendering_metrics_app`
+database uses the existing CMS PostgreSQL server at `127.0.0.1:55432`, with its
+own `small_bites_app` login. Provision that empty database and login before
+applying migrations. `pnpm cms:db:start` starts the shared local server; it
+does not create the application database on an existing Docker volume.
+
+Set `DATABASE_URL` in `apps/isr/.env.local` using the application database's
+credentials, as shown in `.env.example`. Prisma CLI loads the app's environment
+files through `@next/env`; supplied process environment variables take precedence.
+Keep database credentials server-only and out of Git.
+
+Run from the repository root:
+
+```sh
+pnpm isr:db:generate
+pnpm isr:db:migrate
+pnpm isr:db:status
+```
+
+Generation writes the ignored TypeScript client to `src/generated/prisma`.
+The development and production build commands also generate it automatically.
+The migration command applies committed migrations without resetting data or
+requiring a shadow database. Use the same migration command as a controlled
+release step against a separate production application database.
+
+The initial migration creates `User` with a generated ID, name, unique email,
+password hash, and creation/update timestamps. Prisma generates IDs and maintains
+`updatedAt` when records are written through its client.
+Signup normalizes emails and hashes passwords before saving. Credentials with JWT
+sessions use this table without OAuth account or database-session tables.
+
+The `seed_demo_users` data migration adds these accounts locally and in deployed
+environments when `pnpm isr:db:migrate` runs:
+
+| Name | Email | Password |
+| --- | --- | --- |
+| Alice Demo | `alice@example.com` | `password123` |
+| Bob Demo | `bob@example.com` | `password123` |
+| Charlie Demo | `charlie@example.com` | `password123` |
+
+The migration stores independently salted scrypt hashes and skips an email that
+already exists, preserving that account's name and password. It runs once per
+database through Prisma migration history. There is no separate seed command or
+startup seed. Include `pnpm isr:db:migrate` in the deployment release step; client
+generation and the Next.js build do not apply migrations.
+
+## Authentication
+
+Auth.js `next-auth@5.0.0-beta.32` follows the reference app's Credentials/JWT
+approach. Set a stable, private `AUTH_SECRET` in `.env.local` (generate one with
+`openssl rand -hex 32`) and set `AUTH_URL=http://localhost:3001` locally.
+In production, configure these through the deployment environment and use the
+public HTTPS origin for `AUTH_URL`. Do not commit or rotate the secret on startup.
+Apply the CMS `auth_result_messages` migration before serving the updated forms;
+it fills missing error copy in existing Globals and versions without replacing edits.
+
+`src/auth.ts` configures Credentials and exposes `auth`, `signIn`, and `signOut`.
+`/api/auth/[...nextauth]` serves the Auth.js endpoints, including
+`GET /api/auth/session` and the built-in signout flow at `/api/auth/signout`.
+Cookies use the `small-bites-isr` prefix to avoid conflicts with other localhost
+demo apps. Auth.js controls cookie security and JWT encryption; session user data
+contains only ID, name, and email.
+
+The forms and Server Actions share their Zod validation rules. Signup requires
+name, a valid email, and at least eight password characters. It handles the
+database's unique-email constraint, creates an account, then signs in. Login
+uses a generic incorrect-credentials message for both unknown emails and wrong
+passwords. Failures show CMS-owned messages, and submit buttons remain loading
+through the request and navigation. If automatic signup sign-in fails after the
+account is created, the message directs the visitor to log in.
+
+`src/server/db.ts` owns the server-only Prisma client and PostgreSQL adapter,
+reusing the pool during development reloads. Passwords use asynchronous scrypt
+with a random salt, a 64-byte key, and parameters N=131072, r=8, p=1; verification
+uses a timing-safe comparison. Passwords and hashes never enter action results
+or session data. Visitor credentials stay outside Payload.
+
+Authentication runs in Server Actions and API routes. CMS-backed pages and
+metadata keep their existing `'use cache'`/`cacheLife('max')` boundaries; no
+session is read inside shared page caches. Public content routes remain public.
+Read `auth()` at request time when adding authenticated features, and authorize
+each protected server mutation.
+
+The cached `SiteLayoutGroup` composes a client `AuthenticatedSiteLayout` with
+`SessionProvider`. Its initial public shell shows the login link, then the
+session endpoint supplies each visitor's account state after hydration.
+Authenticated visitors see their initial and an account menu named for them;
+Sign out clears the session and returns to the homepage. Successful login/signup
+broadcasts a session refresh before navigation so retained layouts and other tabs
+update. Only the public CMS settings and page children enter the layout cache;
+session data stays in the client provider.
 
 ## Content
 

@@ -660,6 +660,8 @@ export interface LoginPage {
     emailRequiredMessage: string;
     invalidEmailMessage: string;
     passwordRequiredMessage: string;
+    invalidCredentialsMessage: string;
+    errorMessage: string;
   };
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
@@ -697,6 +699,9 @@ export interface SignupPage {
     invalidEmailMessage: string;
     passwordRequiredMessage: string;
     passwordMinLengthMessage: string;
+    emailInUseMessage: string;
+    errorMessage: string;
+    signInErrorMessage: string;
   };
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
@@ -1013,6 +1018,8 @@ export interface LoginPageSelect<T extends boolean = true> {
         emailRequiredMessage?: T;
         invalidEmailMessage?: T;
         passwordRequiredMessage?: T;
+        invalidCredentialsMessage?: T;
+        errorMessage?: T;
       };
   _status?: T;
   updatedAt?: T;
@@ -1053,6 +1060,9 @@ export interface SignupPageSelect<T extends boolean = true> {
         invalidEmailMessage?: T;
         passwordRequiredMessage?: T;
         passwordMinLengthMessage?: T;
+        emailInUseMessage?: T;
+        errorMessage?: T;
+        signInErrorMessage?: T;
       };
   _status?: T;
   updatedAt?: T;

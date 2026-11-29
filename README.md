@@ -97,6 +97,16 @@ select `apps/isr` as the package directory when connecting the repository.
 The app is not deployed by setup.
 Use `pnpm typecheck:isr` for its TypeScript check.
 
+The ISR app also owns a separate PostgreSQL application database for
+email/password authentication through Auth.js Credentials and JWT sessions.
+See its [database setup](apps/isr/README.md#application-database) and
+[authentication setup](apps/isr/README.md#authentication).
+Run `pnpm isr:db:generate`, `pnpm isr:db:migrate`, and `pnpm isr:db:status` to
+generate the Prisma client, apply committed migrations, and inspect migration status.
+Signup creates an account and signs in; both forms return to the homepage on success.
+The application migrations also seed Alice, Bob, and Charlie demo accounts with
+password `password123`; their emails are listed in the ISR app's database setup.
+
 ## Rendering comparison scaffolds
 
 [`apps/pages-router`](apps/pages-router/README.md) is a minimal Next.js Pages

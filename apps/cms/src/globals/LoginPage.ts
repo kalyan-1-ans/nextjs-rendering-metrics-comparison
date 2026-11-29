@@ -27,6 +27,8 @@ export const LoginPage: GlobalConfig = {
         'emailRequiredMessage',
         'invalidEmailMessage',
         'passwordRequiredMessage',
+        'invalidCredentialsMessage',
+        'errorMessage',
       ],
       'Interface copy only. Visitor authentication is handled outside the CMS.',
     ),

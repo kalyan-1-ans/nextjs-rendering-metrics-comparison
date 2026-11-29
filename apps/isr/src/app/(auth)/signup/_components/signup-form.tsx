@@ -1,6 +1,9 @@
 'use client'
 
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
+import { useTransition } from 'react'
+import { getSession } from 'next-auth/react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import type { SignupPage } from '@small-bites/cms-types'
@@ -12,7 +15,8 @@ import { TextInput } from '@small-bites/ui/forms/text-input'
 import { TextLink } from '@small-bites/ui/navigation/text-link'
 import { Heading } from '@small-bites/ui/typography/heading'
 import { Text } from '@small-bites/ui/typography/text'
-import { createSignupSchema } from '../_lib/signup.schema'
+import { signup } from '../_lib/signup.action'
+import { createSignupSchema, type SignupData } from '../_lib/signup.schema'
 
 interface SignupFormProps {
   copy: SignupPage['form']
@@ -21,10 +25,13 @@ interface SignupFormProps {
 }
 
 export function SignupForm({ copy, navigation, siteName }: SignupFormProps) {
+  const router = useRouter()
+  const [isPending, startTransition] = useTransition()
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    setError,
+    formState: { errors, isSubmitting },
   } = useForm({
     resolver: zodResolver(createSignupSchema(copy)),
     defaultValues: { name: '', email: '', password: '' },
@@ -32,6 +39,24 @@ export function SignupForm({ copy, navigation, siteName }: SignupFormProps) {
     reValidateMode: 'onSubmit',
     shouldFocusError: true,
   })
+
+  async function onSubmit(value: SignupData) {
+    try {
+      const result = await signup(value)
+      if (result.success) {
+        await getSession()
+        startTransition(() => router.replace('/'))
+      } else if (result.reason === 'email-in-use') {
+        setError('email', { message: copy.emailInUseMessage }, { shouldFocus: true })
+      } else {
+        setError('root.server', {
+          message: result.reason === 'sign-in-failed' ? copy.signInErrorMessage : copy.errorMessage,
+        })
+      }
+    } catch {
+      setError('root.server', { message: copy.errorMessage })
+    }
+  }
 
   return (
     <Card width="form">
@@ -48,7 +73,8 @@ export function SignupForm({ copy, navigation, siteName }: SignupFormProps) {
           noValidate
           aria-label={copy.heading}
           method="post"
-          onSubmit={handleSubmit(() => undefined)}
+          aria-describedby={errors.root?.server ? 'signup-error' : undefined}
+          onSubmit={handleSubmit(onSubmit)}
         >
           <TextInput
             label={copy.nameLabel}
@@ -82,7 +108,14 @@ export function SignupForm({ copy, navigation, siteName }: SignupFormProps) {
             required
             {...register('password')}
           />
-          <Button type="submit">{copy.submitLabel}</Button>
+          {errors.root?.server ? (
+            <Text id="signup-error" role="alert" tone="error">
+              {errors.root.server.message}
+            </Text>
+          ) : null}
+          <Button type="submit" loading={isSubmitting || isPending}>
+            {copy.submitLabel}
+          </Button>
         </Form>
       </CardContent>
       <CardFooter>

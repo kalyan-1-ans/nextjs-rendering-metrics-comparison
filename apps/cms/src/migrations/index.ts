@@ -6,6 +6,7 @@ import * as migration_20261128_142051_about_section_paragraphs from './20261128_
 import * as migration_20261129_000000_recipe_browser_page_size from './20261129_000000_recipe_browser_page_size'
 import * as migration_20261129_193212_auth_pages from './20261129_193212_auth_pages'
 import * as migration_20261129_193702_auth_validation_messages from './20261129_193702_auth_validation_messages'
+import * as migration_20261129_195759_auth_result_messages from './20261129_195759_auth_result_messages'
 
 export const migrations = [
   {
@@ -47,5 +48,10 @@ export const migrations = [
     up: migration_20261129_193702_auth_validation_messages.up,
     down: migration_20261129_193702_auth_validation_messages.down,
     name: '20261129_193702_auth_validation_messages',
+  },
+  {
+    up: migration_20261129_195759_auth_result_messages.up,
+    down: migration_20261129_195759_auth_result_messages.down,
+    name: '20261129_195759_auth_result_messages',
   },
 ]

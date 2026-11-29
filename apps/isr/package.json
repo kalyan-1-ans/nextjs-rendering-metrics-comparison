@@ -4,13 +4,18 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "next dev --port 3001",
-    "build": "next build",
+    "dev": "prisma generate && next dev --port 3001",
+    "build": "prisma generate && next build",
     "start": "next start --hostname 0.0.0.0 --port ${PORT:-3001}",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate deploy",
+    "db:status": "prisma migrate status"
   },
   "dependencies": {
     "@hookform/resolvers": "7.0.9",
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
     "@small-bites/cms-data": "workspace:*",
     "@small-bites/ui": "workspace:*",
     "@tanstack/react-pacer": "0.24.1",
@@ -18,6 +23,7 @@
     "@tanstack/react-query-devtools": "5.108.4",
     "jotai": "^3.0.2",
     "next": "16.4.6",
+    "next-auth": "5.0.0-beta.32",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-hook-form": "7.92.0",
@@ -25,11 +31,13 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
+    "@next/env": "16.4.6",
     "@small-bites/cms-types": "workspace:*",
     "@tailwindcss/postcss": "4.3.5",
     "@types/node": "^24.19.2",
     "@types/react": "^19.3.1",
     "@types/react-dom": "^19.3.0",
+    "prisma": "7.10.1",
     "tailwindcss": "4.3.5"
   },
   "engines": {

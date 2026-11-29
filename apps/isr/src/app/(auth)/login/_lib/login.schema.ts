@@ -6,13 +6,16 @@ type LoginValidationMessages = Pick<
   'emailRequiredMessage' | 'invalidEmailMessage' | 'passwordRequiredMessage'
 >
 
-export function createLoginSchema(messages: LoginValidationMessages) {
+export function createLoginSchema(messages?: LoginValidationMessages) {
   return z.object({
     email: z
       .string()
       .trim()
-      .min(1, messages.emailRequiredMessage)
-      .pipe(z.email(messages.invalidEmailMessage)),
-    password: z.string().min(1, messages.passwordRequiredMessage),
+      .toLowerCase()
+      .min(1, messages?.emailRequiredMessage)
+      .pipe(z.email(messages?.invalidEmailMessage)),
+    password: z.string().min(1, messages?.passwordRequiredMessage),
   })
 }
+
+export type LoginData = z.infer<ReturnType<typeof createLoginSchema>>

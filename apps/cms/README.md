@@ -274,6 +274,11 @@ the required-name message, and the eight-character password message. Validation
 rules and timing stay in the consuming app; these message fields are required.
 The `auth_validation_messages` migration fills missing messages in existing
 Globals and saved versions without replacing authored copy or publication status.
+Login also owns incorrect-credentials and request-failure messages. Signup owns
+duplicate-email, registration-failure, and automatic-sign-in-failure messages.
+The `auth_result_messages` migration adds these fields and fills missing values
+in existing Globals and versions while preserving authored copy, publication
+status, and timestamps.
 Branding stays in `site-settings`; route destinations stay in the app. These Globals contain
 interface copy only and do not add visitor accounts or authentication.
 

@@ -10,17 +10,20 @@ type SignupValidationMessages = Pick<
   | 'passwordMinLengthMessage'
 >
 
-export function createSignupSchema(messages: SignupValidationMessages) {
+export function createSignupSchema(messages?: SignupValidationMessages) {
   return z.object({
-    name: z.string().trim().min(1, messages.nameRequiredMessage),
+    name: z.string().trim().min(1, messages?.nameRequiredMessage),
     email: z
       .string()
       .trim()
-      .min(1, messages.emailRequiredMessage)
-      .pipe(z.email(messages.invalidEmailMessage)),
+      .toLowerCase()
+      .min(1, messages?.emailRequiredMessage)
+      .pipe(z.email(messages?.invalidEmailMessage)),
     password: z
       .string()
-      .min(1, messages.passwordRequiredMessage)
-      .pipe(z.string().min(8, messages.passwordMinLengthMessage)),
+      .min(1, messages?.passwordRequiredMessage)
+      .pipe(z.string().min(8, messages?.passwordMinLengthMessage)),
   })
 }
+
+export type SignupData = z.infer<ReturnType<typeof createSignupSchema>>
