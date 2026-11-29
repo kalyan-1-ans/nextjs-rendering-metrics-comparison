@@ -79,7 +79,13 @@ export function RecipeSearch({
           />
         </Autocomplete.InputGroup>
         <Autocomplete.Portal>
-          <Autocomplete.Positioner sideOffset={8} align="start" className="z-50">
+          <Autocomplete.Positioner
+            side="bottom"
+            sideOffset={8}
+            align="start"
+            collisionAvoidance={{ side: 'none', align: 'shift' }}
+            className="z-50"
+          >
             <Autocomplete.Popup
               data-slot="recipe-search-popup"
               className="max-h-(--available-height) w-(--anchor-width) overflow-y-auto border border-border bg-popover text-popover-foreground data-empty:min-h-32"

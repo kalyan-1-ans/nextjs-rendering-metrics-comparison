@@ -22,7 +22,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A single-line input with one fixed 44px height, native attributes, refs, and controlled or uncontrolled values. Native numeric size remains supported. Supply label and errorMessage for a complete field; errorMessage implies invalid unless explicitly overridden. Label and error associations are automatic, with no responsive layout changes. Native props and refs target the control. Inside FormField, the parent owns the label and validation.',
+          'A single-line input with a cream background matching recipe-result panels, one fixed 44px height, native attributes, refs, and controlled or uncontrolled values. Native numeric size remains supported. Supply label and errorMessage for a complete field; errorMessage implies invalid unless explicitly overridden. Label and error associations are automatic, with no responsive layout changes. Native props and refs target the control. Inside FormField, the parent owns the label and validation.',
       },
     },
     controls: {

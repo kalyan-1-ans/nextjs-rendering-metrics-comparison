@@ -7,6 +7,7 @@ import { getHomeContent, getHomeRecipes, getSiteSettings } from '@small-bites/cm
 import { HeroBanner } from '@small-bites/ui/content/hero-banner'
 import { PageContent } from '@small-bites/ui/layout/page-content'
 import { RecipeExperience } from '@/components/recipe-experience'
+import { RecipeSearch } from '@/components/recipe-search'
 
 export async function generateMetadata(): Promise<Metadata> {
   cacheLife('max')
@@ -34,6 +35,7 @@ export default async function Home() {
       timestampLabels={settings.timestamps}
     >
       <HeroBanner {...home.hero} />
+      <RecipeSearch copy={home.search} recipes={recipes} />
       <RecipeExperience home={home} recipes={recipes} />
     </PageContent>
   )

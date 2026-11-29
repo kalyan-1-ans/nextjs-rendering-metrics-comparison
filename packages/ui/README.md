@@ -67,14 +67,20 @@ bundler; the source files imported by Next.js retain those directives.
 
 ## Foundations
 
-The Figma palette is surface `#FCFBF8`, ink `#242C26`, muted text `#626B64`, accent
+The site background is light warm gray `#F8F8F5`, with cream card and popover surfaces
+`#FCFBF8` to distinguish raised content. The palette uses ink `#242C26`, muted text `#626B64`, accent
 `#315E43`, and border `#DCDDD5`. Noto Serif headings and Inter body text follow an
 8px spacing rhythm. CSS semantic tokens cover colors, typography, borders, focus,
 widths, and radii. Tailwind's responsive breakpoints and 4px spacing step support
 the design's 8px rhythm and smaller control details. Motion respects
 `prefers-reduced-motion`.
 
-Default content and wide containers have readable widths of 45rem and 70rem,
+TextInput, TextArea, RecipeSearch inputs, Select triggers, unchecked checkboxes,
+unselected radio options, and unpressed ToggleButtons use the cream `input-background`
+token, which follows the popover surface (`#FCFBF8`). Selected, hover, and disabled
+states retain their existing feedback.
+
+Default content and wide containers have maximum inner widths of 60rem (960px) and 70rem (1120px),
 with 16px side gutters below 640px and 32px on larger screens. Nested containers
 reuse the outer mobile gutter instead of adding horizontal padding. Interactive input borders use a darker
 token than decorative dividers.

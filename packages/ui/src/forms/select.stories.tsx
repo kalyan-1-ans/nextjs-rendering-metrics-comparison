@@ -63,7 +63,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A custom selection control composed from a root, trigger, value, and popup parts, with one fixed 44px trigger height. The root owns selection and items. Associate Label with the trigger id or give the trigger an accessible name; FormField is optional for field labels and validation.',
+          'A custom selection control composed from a root, trigger, value, and popup parts, with a cream trigger background matching recipe-result panels and one fixed 44px trigger height. The root owns selection and items. Associate Label with the trigger id or give the trigger an accessible name; FormField is optional for field labels and validation.',
       },
     },
     controls: { include: ['value', 'disabled', 'required', 'name', 'items'] },

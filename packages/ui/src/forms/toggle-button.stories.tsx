@@ -18,7 +18,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'An independent on/off preference displayed as a square-cornered button. It supports pressed or defaultPressed, manages aria-pressed, and keeps its natural width; related choices may be selected together.',
+          'An independent on/off preference displayed as a square-cornered button, with a cream input surface when unpressed. It supports pressed or defaultPressed, manages aria-pressed, and keeps its natural width; related choices may be selected together.',
       },
     },
     controls: { include: ['children', 'pressed', 'disabled'] },

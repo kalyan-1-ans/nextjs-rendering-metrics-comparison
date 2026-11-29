@@ -19,7 +19,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A multiline text control with one standard appearance, native rows and cols, vertical resizing, and controlled or uncontrolled values. Supply label and errorMessage for a complete field; errorMessage implies invalid unless explicitly overridden. Label and error associations are automatic, with no responsive layout changes. Native props and refs target the control. Inside FormField, the parent owns the label and validation.',
+          'A multiline text control with a cream input surface, one standard appearance, native rows and cols, vertical resizing, and controlled or uncontrolled values. Supply label and errorMessage for a complete field; errorMessage implies invalid unless explicitly overridden. Label and error associations are automatic, with no responsive layout changes. Native props and refs target the control. Inside FormField, the parent owns the label and validation.',
       },
     },
     controls: {

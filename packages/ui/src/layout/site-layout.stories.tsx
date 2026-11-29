@@ -1,6 +1,14 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { useState } from 'react'
 import { SiteLayout } from './site-layout'
+import { PageContent } from './page-content'
 import { HeroBanner } from '../content/hero-banner'
+import { ContentSection } from '../content/content-section'
+import { RecipeSearch } from '../forms/recipe-search'
+import {
+  recipeSuggestions,
+  searchRecipeSuggestions,
+} from '../../.storybook/fixtures/recipe-suggestions'
 
 const hero = (
   <HeroBanner
@@ -11,6 +19,38 @@ const hero = (
     }
   />
 )
+
+function SearchPage() {
+  const [query, setQuery] = useState('tomato')
+  const [open, setOpen] = useState(true)
+  const items = searchRecipeSuggestions(recipeSuggestions, query)
+
+  return (
+    <PageContent serverRenderedAt="2026-11-15T10:25:43Z">
+      {hero}
+      <RecipeSearch
+        label="Search recipes"
+        placeholder="Search recipes…"
+        value={query}
+        onValueChange={setQuery}
+        items={items}
+        suggestionsLabel="Suggested recipes"
+        formatSuggestionCount={(count) => `Suggested recipes (${count})`}
+        loadingMessage="Searching recipes…"
+        emptyMessage="No recipes found"
+        open={open && query.trim().length > 0}
+        onOpenChange={setOpen}
+      />
+      <ContentSection
+        heading="Good food for every day"
+        paragraphs={[
+          'Simple recommendations for everyday cravings. Find your next weeknight dinner or a better lunch.',
+        ]}
+      />
+    </PageContent>
+  )
+}
+
 const meta = {
   title: 'Layout/SiteLayout',
   component: SiteLayout,
@@ -51,8 +91,8 @@ const meta = {
     currentHref: { control: 'text' },
     children: {
       control: 'select',
-      options: ['hero', 'short'],
-      mapping: { hero, short: 'Good food, simply put.' },
+      options: ['hero', 'search', 'short'],
+      mapping: { hero, search: <SearchPage />, short: 'Good food, simply put.' },
     },
     mainContentId: { control: 'text', type: 'string' },
   },
@@ -60,3 +100,14 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 export const Default: Story = {}
+export const SearchSuggestions: Story = {
+  args: { children: 'search' },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'A complete page with the recipe search open on initial load. The cream suggestions panel stands out against the light warm gray background, and the page uses the shared 960px content width on larger screens.',
+      },
+    },
+  },
+}

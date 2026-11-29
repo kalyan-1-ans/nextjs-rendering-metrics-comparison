@@ -4,7 +4,7 @@
 @source '../';
 
 :root {
-  --background: #fcfbf8;
+  --background: #f8f8f5;
   --foreground: #242c26;
   --prose-foreground: #505b52;
   --card: #fcfbf8;
@@ -22,6 +22,7 @@
   --destructive: #a12c30;
   --border: #dcddd5;
   --input: #929b93;
+  --input-background: var(--popover);
   --ring: #315e43;
   --radius: 0rem;
 }
@@ -45,6 +46,7 @@
   --color-destructive: var(--destructive);
   --color-border: var(--border);
   --color-input: var(--input);
+  --color-input-background: var(--input-background);
   --color-ring: var(--ring);
   --radius-sm: var(--radius);
   --radius-md: var(--radius);
@@ -67,7 +69,7 @@
   --text-hero-desktop--line-height: 1.18;
   --text-section: 1.5rem;
   --text-section--line-height: 1.4;
-  --container-content: 45rem;
+  --container-content: 60rem;
   --container-wide: 70rem;
 }
 

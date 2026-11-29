@@ -22,7 +22,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'An independent yes/no choice with checked, unchecked, and indeterminate appearances. Pass children for a visible label beside the checkbox, or supply an accessible name when using the control alone. Long labels wrap beside the control. Supports controlled checked/onCheckedChange and uncontrolled defaultChecked. FormField is optional and supplies shared validation when needed.',
+          'An independent yes/no choice with checked, unchecked, and indeterminate appearances and a cream input surface when unchecked. Pass children for a visible label beside the checkbox, or supply an accessible name when using the control alone. Long labels wrap beside the control. Supports controlled checked/onCheckedChange and uncontrolled defaultChecked. FormField is optional and supplies shared validation when needed.',
       },
     },
     controls: {

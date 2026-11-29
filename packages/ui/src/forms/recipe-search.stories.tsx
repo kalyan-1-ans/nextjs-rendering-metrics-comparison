@@ -55,7 +55,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A controlled recipe search with a dropdown of RecipeLink navigation rows, a suggestion summary, skeleton loading feedback, and an empty state. Supply value, onValueChange, filtered items, and copy; the component owns FormField composition and all visual states. Arrow keys highlight recipes, Enter follows the highlighted link, and Escape dismisses the panel. Native input attributes, events, and refs are forwarded. The panel matches the input width and scrolls within the available viewport height. Loading hides stale results and announces its message; skeletons are decorative and respect reduced motion. Use linkComponent for app-router navigation.',
+          'A controlled recipe search with a cream input background matching its recipe-result panel and a dropdown of RecipeLink navigation rows, a suggestion summary, skeleton loading feedback, and an empty state. Supply value, onValueChange, filtered items, and copy; the component owns FormField composition and all visual states. Arrow keys highlight recipes, Enter follows the highlighted link, and Escape dismisses the panel. Native input attributes, events, and refs are forwarded. The panel always opens below the input, matches its width, and scrolls within the available viewport height. Loading hides stale results and announces its message; skeletons are decorative and respect reduced motion. Use linkComponent for app-router navigation.',
       },
     },
     controls: {

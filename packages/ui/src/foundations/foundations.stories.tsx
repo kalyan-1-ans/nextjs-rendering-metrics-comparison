@@ -21,7 +21,9 @@ export const Colors: Story = {
   render: () => (
     <div className="grid gap-6 sm:grid-cols-3 lg:grid-cols-5">
       {[
-        { token: 'background', name: 'Surface', value: '#FCFBF8' },
+        { token: 'background', name: 'Site background', value: '#F8F8F5' },
+        { token: 'input-background', name: 'Input surface', value: '#FCFBF8' },
+        { token: 'popover', name: 'Popover surface', value: '#FCFBF8' },
         { token: 'foreground', name: 'Ink', value: '#242C26' },
         { token: 'muted-foreground', name: 'Secondary text', value: '#626B64' },
         { token: 'primary', name: 'Accent', value: '#315E43' },

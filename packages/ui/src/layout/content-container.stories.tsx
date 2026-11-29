@@ -12,7 +12,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Centers content within the content or wide maximum width. Side gutters are 16px on mobile and 32px from 640px. Nested containers reuse the outer mobile gutter instead of adding padding; use it to align sections across a page.',
+          'Centers content within a 960px content or 1120px wide maximum width. Side gutters are 16px on mobile and 32px from 640px. Nested containers reuse the outer mobile gutter instead of adding padding; use it to align sections across a page.',
       },
     },
     layout: 'fullscreen',

@@ -35,7 +35,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A mutually exclusive choice made from labeled options. The default appearance uses bordered rectangles with a circular indicator; the button variant uses pills. Both size to their content by default. Set optionWidth to "full" to fill each row, or use { base: "full", sm: "content" } for full width below 640px and content width above. Inline layouts wrap as needed. Supports controlled value/onValueChange and uncontrolled defaultValue. Use FormField for visible legends and shared validation.',
+          'A mutually exclusive choice made from labeled options. The default appearance uses bordered rectangles with a circular indicator; the button variant uses pills. Both use the cream input surface when unselected and size to their content by default. Set optionWidth to "full" to fill each row, or use { base: "full", sm: "content" } for full width below 640px and content width above. Inline layouts wrap as needed. Supports controlled value/onValueChange and uncontrolled defaultValue. Use FormField for visible legends and shared validation.',
       },
     },
     controls: {

@@ -23,7 +23,7 @@ const preview: Preview = {
         ],
       },
     },
-    backgrounds: { options: { surface: { name: 'Small Bites', value: '#FCFBF8' } } },
+    backgrounds: { options: { surface: { name: 'Small Bites', value: '#F8F8F5' } } },
   },
   initialGlobals: { backgrounds: { value: 'surface' } },
 }
