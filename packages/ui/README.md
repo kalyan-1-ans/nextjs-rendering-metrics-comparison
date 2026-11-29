@@ -95,7 +95,7 @@ Source folders, public import paths, and Storybook use functional categories:
 | Typography      | `typography/`    | `Heading`, `Text`                                                                                                                                            |
 | Navigation      | `navigation/`    | `TextLink`, `RecipeLink`, `RecipeTeaserLink`                                                                                                                 |
 | Forms and Input | `forms/`         | `Button`, `IconButton`, `ToggleButton`, `Form`, `FormRow`, `FormField`, `Label`, `TextInput`, `TextArea`, `RecipeSearch`, `Select`, `RadioGroup`, `Checkbox` |
-| Content         | `content/`       | `Divider`, `HeroBanner`, `PageIntroduction`, `ContentSection`, `RecipeTeaser`, `RecipeCarousel`                                                              |
+| Content         | `content/`       | `Divider`, `HeroBanner`, `PageIntroduction`, `ContentSection`, `Callout`, `RecipeTeaser`, `RecipeCarousel`                                                   |
 | Data display    | `data-display/`  | `Tag`, `PageTimestamps`                                                                                                                                      |
 | Feedback        | `feedback/`      | `Spinner`, `StatusMessage`, `Skeleton`                                                                                                                       |
 | Accessibility   | `accessibility/` | `SkipLink`, `VisuallyHidden`                                                                                                                                 |
@@ -142,6 +142,10 @@ dedicated ARIA Controls.
   Alternatively, pass `section={section}` with `{ heading, paragraphs: [{ text, id? }] }`,
   matching a CMS section directly. The object form and separate props are mutually
   exclusive. React's `key` stays on the element: `<ContentSection key={section.id} section={section} />`.
+- `Callout` highlights a short tip or related note in a softly tinted, full-width
+  panel. Pass a `heading` and supporting content as children. It uses a small
+  accent heading, prose-colored caption text, and 20px horizontal by 16px vertical
+  padding. Import it from `content/callout`.
 - All `TextLink`s underline on hover, with consistent typography and sizing. They
   support the same optional `linkComponent` integration as the header. `TextLink`
   and `RecipeLink` navigate in the current tab and do not expose a `target` prop.

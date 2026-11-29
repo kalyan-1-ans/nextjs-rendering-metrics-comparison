@@ -22,6 +22,7 @@ export const Colors: Story = {
     <div className="grid gap-6 sm:grid-cols-3 lg:grid-cols-5">
       {[
         { token: 'background', name: 'Site background', value: '#F8F8F5' },
+        { token: 'callout-background', name: 'Callout surface', value: '#F0F1E9' },
         { token: 'input-background', name: 'Input surface', value: '#FCFBF8' },
         { token: 'popover', name: 'Popover surface', value: '#FCFBF8' },
         { token: 'foreground', name: 'Ink', value: '#242C26' },

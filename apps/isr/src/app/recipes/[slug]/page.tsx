@@ -5,7 +5,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { cacheLife } from 'next/cache'
 import { getLatestRecipeSlugs, getRecipeContent, getSiteSettings } from '@small-bites/cms-data'
-import { RecipeDetail } from '@/components/recipe-detail'
+import { RecipeDetail } from './_components/recipe-detail'
 
 type RecipeRouteProps = { params: Promise<{ slug: string }> }
 

@@ -15,6 +15,7 @@
   --primary-foreground: #fcfbf8;
   --secondary: #eeeee7;
   --secondary-foreground: #242c26;
+  --callout-background: #f0f1e9;
   --muted: #eeeee7;
   --muted-foreground: #626b64;
   --accent: #eeeee7;
@@ -39,6 +40,7 @@
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
+  --color-callout-background: var(--callout-background);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);

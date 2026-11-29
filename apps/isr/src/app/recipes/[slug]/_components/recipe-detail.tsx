@@ -1,6 +1,9 @@
 import Link from 'next/link'
 import { TextLink } from '@small-bites/ui/navigation/text-link'
+import { Callout } from '@small-bites/ui/content/callout'
+import { ContentSection } from '@small-bites/ui/content/content-section'
 import { Divider } from '@small-bites/ui/content/divider'
+import { PageIntroduction } from '@small-bites/ui/content/page-introduction'
 import { RecipeTeaser } from '@small-bites/ui/content/recipe-teaser'
 import { Heading } from '@small-bites/ui/typography/heading'
 import { Text } from '@small-bites/ui/typography/text'
@@ -35,7 +38,11 @@ export function RecipeDetail({
   timestampLabels,
   serverRenderedAt,
 }: RecipeDetailProps) {
-  const mealLabel = copy.metadata[mealTypeKeys[recipe.mealType]]
+  const eyebrow = [
+    copy.metadata[mealTypeKeys[recipe.mealType]],
+    copy.metadata.cookingTimeTemplate.replace('{minutes}', String(recipe.cookingMinutes)),
+    copy.metadata.servingsTemplate.replace('{servings}', String(recipe.baseServings)),
+  ].join(' · ')
 
   return (
     <PageContent
@@ -48,28 +55,19 @@ export function RecipeDetail({
         {copy.navigation.backLabel}
       </TextLink>
       <Stack as="article" gap="section">
-        <Stack as="header" gap="compact">
-          <Text variant="eyebrow" tone="accent">
-            {mealLabel} ·{' '}
-            {copy.metadata.cookingTimeTemplate.replace('{minutes}', String(recipe.cookingMinutes))}
-          </Text>
-          <Heading as="h1" size="page" preserveLines>
-            {recipe.title}
-          </Heading>
-          <Text tone="muted" measure="prose">
-            {recipe.introduction}
-          </Text>
-        </Stack>
+        <PageIntroduction
+          eyebrow={eyebrow}
+          heading={recipe.title}
+          description={recipe.introduction}
+        />
 
-        <Stack as="section" gap="compact" aria-labelledby="why-recommended-heading">
-          <Heading as="h2" id="why-recommended-heading" size="section">
-            {copy.sections.whyRecommendedHeading}
-          </Heading>
-          <Text tone="prose">{recipe.whyRecommended}</Text>
-        </Stack>
+        <ContentSection
+          heading={copy.sections.whyRecommendedHeading}
+          paragraphs={[recipe.whyRecommended]}
+        />
 
-        <Stack as="section" gap="compact" aria-labelledby="ingredients-heading">
-          <Heading as="h2" id="ingredients-heading" size="section">
+        <Stack as="section" gap="compact">
+          <Heading as="h2" size="section">
             {copy.sections.ingredientsHeading}
           </Heading>
           <Text as="ul" tone="prose">
@@ -89,8 +87,8 @@ export function RecipeDetail({
           </Text>
         </Stack>
 
-        <Stack as="section" gap="compact" aria-labelledby="instructions-heading">
-          <Heading as="h2" id="instructions-heading" size="section">
+        <Stack as="section" gap="compact">
+          <Heading as="h2" size="section">
             {copy.sections.instructionsHeading}
           </Heading>
           <Text as="ol" tone="prose">
@@ -100,20 +98,7 @@ export function RecipeDetail({
           </Text>
         </Stack>
 
-        {recipe.tip ? (
-          <Stack
-            as="aside"
-            gap="xs"
-            surface="muted"
-            padding="sm"
-            aria-labelledby="recipe-tip-heading"
-          >
-            <Heading as="h2" id="recipe-tip-heading" size="card">
-              {copy.sections.tipHeading}
-            </Heading>
-            <Text tone="muted">{recipe.tip}</Text>
-          </Stack>
-        ) : null}
+        {recipe.tip ? <Callout heading={copy.sections.tipHeading}>{recipe.tip}</Callout> : null}
 
         {recommendation ? (
           <RecipeTeaser
@@ -127,10 +112,10 @@ export function RecipeDetail({
         ) : (
           <>
             <Divider />
-            <Stack as="section" gap="compact" aria-labelledby="more-recipes-heading">
-              <Text id="more-recipes-heading" variant="eyebrow" tone="accent">
+            <Stack as="section" gap="compact">
+              <Heading as="h2" size="section">
                 {copy.recommendations.heading}
-              </Text>
+              </Heading>
               <Text tone="muted">{copy.recommendations.emptyMessage}</Text>
             </Stack>
           </>

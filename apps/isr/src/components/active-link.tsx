@@ -8,9 +8,8 @@ type ActiveLinkProps = ComponentProps<'a'> & { href: string }
 
 function ActiveLinkContent({ href, ...props }: ActiveLinkProps) {
   const pathname = usePathname()
-  const currentHref = pathname.startsWith('/recipes/') ? '/' : pathname
 
-  return <Link {...props} href={href} aria-current={href === currentHref ? 'page' : undefined} />
+  return <Link {...props} href={href} aria-current={href === pathname ? 'page' : undefined} />
 }
 
 export function ActiveLink(props: ActiveLinkProps) {
