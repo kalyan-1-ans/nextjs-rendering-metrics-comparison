@@ -11,7 +11,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Combines the brand, main navigation, and a keyboard skip link. Brand and navigation wrap when space is limited, with smaller outer spacing on mobile; currentHref marks the active destination.',
+          'Combines the brand, optional badge, main navigation, and a keyboard skip link. Brand and navigation wrap when space is limited, with smaller outer spacing on mobile; currentHref marks the active destination.',
       },
     },
     layout: 'fullscreen',
@@ -21,6 +21,7 @@ const meta = {
         'currentHref',
         'homeHref',
         'brand',
+        'badge',
         'navigationLabel',
         'skipLinkLabel',
         'mainContentId',
@@ -36,6 +37,7 @@ const meta = {
       options: ['default', 'kitchen'],
       mapping: { default: <SiteLogo />, kitchen: <SiteLogo>Small bites kitchen.</SiteLogo> },
     },
+    badge: { control: 'text' },
     navigationLabel: { control: 'text' },
     skipLinkLabel: { control: 'text' },
     mainContentId: { control: 'text' },
@@ -67,6 +69,13 @@ export const CustomBrandName: Story = {
   ...Default,
   args: {
     brand: 'kitchen',
+  },
+}
+
+export const WithBadge: Story = {
+  ...Default,
+  args: {
+    badge: 'Incremental Static Rendering',
   },
 }
 

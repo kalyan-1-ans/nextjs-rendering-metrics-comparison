@@ -16,7 +16,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   return (
     <html lang="en">
       <body>
-        <SiteLayout site={settings} linkComponent={ActiveLink}>
+        <SiteLayout site={settings} linkComponent={ActiveLink} badge="Incremental Static Rendering">
           <Providers>{children}</Providers>
         </SiteLayout>
       </body>

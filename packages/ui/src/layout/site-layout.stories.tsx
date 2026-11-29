@@ -58,12 +58,12 @@ const meta = {
     docs: {
       description: {
         component:
-          'Provides the full-height site layout with a built-in branded header, navigation, skip link, and footer. Supply branding, navigation, and footer content through one site object and page content as children. The main area fills the remaining viewport; navigation wraps on narrow screens and footer content stacks below 640px.',
+          'Provides the full-height site layout with a built-in branded header, optional badge, navigation, skip link, and footer. Supply branding, navigation, and footer content through one site object and page content as children. The main area fills the remaining viewport; navigation wraps on narrow screens and footer content stacks below 640px.',
       },
     },
     layout: 'fullscreen',
     controls: {
-      include: ['site', 'currentHref', 'children', 'mainContentId'],
+      include: ['site', 'currentHref', 'badge', 'children', 'mainContentId'],
     },
   },
   args: {
@@ -83,12 +83,14 @@ const meta = {
       },
     },
     currentHref: '/',
+    badge: undefined,
     mainContentId: 'main-content',
     children: 'hero',
   },
   argTypes: {
     site: { control: 'object' },
     currentHref: { control: 'text' },
+    badge: { control: 'text' },
     children: {
       control: 'select',
       options: ['hero', 'search', 'short'],
@@ -110,4 +112,8 @@ export const SearchSuggestions: Story = {
       },
     },
   },
+}
+
+export const WithBadge: Story = {
+  args: { badge: 'Incremental Static Rendering' },
 }

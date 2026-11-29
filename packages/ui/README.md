@@ -356,8 +356,9 @@ their existing sizing behavior remains component-owned.
   `updatedLabel`, and `renderedLabel`; PageContent maps these to its built-in
   timestamps. Callers supply data rather than a timestamp component slot.
 - `SiteHeader`: required `links` (`{ label, href }[]`); optional `currentHref`,
-  `homeHref`, `linkComponent`, `brand` slot, `navigationLabel`, `skipLinkLabel`, and
-  `mainContentId`. The app supplies its active route. Native anchors work without
+  `homeHref`, `linkComponent`, `brand` slot, `badge`, `navigationLabel`, `skipLinkLabel`, and
+  `mainContentId`. The app supplies its active route and can use `badge` to identify
+  the rendering strategy; it uses the shared `Tag` style. Native anchors work without
   a router dependency. Its default brand is `SiteLogo`; use
   `brand={<SiteLogo>{siteName}</SiteLogo>}` for a CMS-managed name. Point the skip
   link at a main element with `tabIndex={-1}`.

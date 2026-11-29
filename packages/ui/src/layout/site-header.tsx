@@ -1,5 +1,6 @@
 import type { ComponentProps, ComponentType, ReactNode } from 'react'
 import { SiteLogo } from '../brand/site-logo'
+import { Tag } from '../data-display/tag'
 import { SkipLink } from '../accessibility/skip-link'
 import { ContentContainerBase as ContentContainer } from '../lib/content-container-base'
 
@@ -13,6 +14,7 @@ export type SiteHeaderProps = Omit<ComponentProps<'header'>, 'className'> & {
   homeHref?: string
   linkComponent?: 'a' | ComponentType<ComponentProps<'a'> & { href: string }>
   brand?: ReactNode
+  badge?: string
   navigationLabel?: string
   skipLinkLabel?: string
   mainContentId?: string
@@ -24,6 +26,7 @@ export function SiteHeader({
   homeHref = '/',
   linkComponent: Link = 'a',
   brand = <SiteLogo />,
+  badge,
   navigationLabel = 'Main navigation',
   skipLinkLabel = 'Skip to main content',
   mainContentId = 'main-content',
@@ -33,9 +36,12 @@ export function SiteHeader({
     <header className="border-b border-border py-6 sm:py-8" {...props}>
       <SkipLink href={`#${mainContentId}`}>{skipLinkLabel}</SkipLink>
       <ContentContainer className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
-        <Link href={homeHref} className="flex shrink-0 items-center">
-          {brand}
-        </Link>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+          <Link href={homeHref} className="flex shrink-0 items-center">
+            {brand}
+          </Link>
+          {badge ? <Tag>{badge}</Tag> : null}
+        </div>
         <nav aria-label={navigationLabel}>
           <ul className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
             {links.map(({ href, label }) => (

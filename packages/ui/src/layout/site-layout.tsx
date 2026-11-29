@@ -16,7 +16,7 @@ export type SiteLayoutData = {
 }
 
 export type SiteLayoutProps = Omit<ComponentProps<'div'>, 'className'> &
-  Pick<SiteHeaderProps, 'currentHref' | 'linkComponent' | 'mainContentId'> & {
+  Pick<SiteHeaderProps, 'badge' | 'currentHref' | 'linkComponent' | 'mainContentId'> & {
     site: SiteLayoutData
     children: ReactNode
   }
@@ -24,6 +24,7 @@ export type SiteLayoutProps = Omit<ComponentProps<'div'>, 'className'> &
 export function SiteLayout({
   site,
   currentHref,
+  badge,
   linkComponent,
   children,
   mainContentId = 'main-content',
@@ -34,6 +35,7 @@ export function SiteLayout({
       <SiteHeader
         links={site.navigation.links}
         currentHref={currentHref}
+        badge={badge}
         navigationLabel={site.navigation.label}
         linkComponent={linkComponent}
         mainContentId={mainContentId}
