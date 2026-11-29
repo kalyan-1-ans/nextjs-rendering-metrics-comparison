@@ -74,6 +74,13 @@ export const CustomBrandName: Story = {
 
 export const WithBadge: Story = {
   ...Default,
+  parameters: {
+    docs: {
+      description: {
+        story: 'The rendering strategy is shown as a prominent accent badge beside the site name.',
+      },
+    },
+  },
   args: {
     badge: 'Incremental Static Rendering',
   },

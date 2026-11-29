@@ -1,6 +1,5 @@
 import type { ComponentProps, ComponentType, ReactNode } from 'react'
 import { SiteLogo } from '../brand/site-logo'
-import { Tag } from '../data-display/tag'
 import { SkipLink } from '../accessibility/skip-link'
 import { ContentContainerBase as ContentContainer } from '../lib/content-container-base'
 
@@ -40,7 +39,11 @@ export function SiteHeader({
           <Link href={homeHref} className="flex shrink-0 items-center">
             {brand}
           </Link>
-          {badge ? <Tag>{badge}</Tag> : null}
+          {badge ? (
+            <span className="inline-flex items-center rounded-sm bg-primary px-3 py-1.5 text-sm leading-5 font-semibold text-primary-foreground">
+              {badge}
+            </span>
+          ) : null}
         </div>
         <nav aria-label={navigationLabel}>
           <ul className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
