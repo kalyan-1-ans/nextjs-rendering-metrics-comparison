@@ -567,6 +567,56 @@ export const globals = {
     },
     _status: 'published',
   },
+  'login-page': {
+    metadata: {
+      title: 'Log in',
+      description: 'Log in to your Small bites account.',
+    },
+    navigation: {
+      homeLabel: 'Small bites home',
+      accountPrompt: 'Don’t have an account?',
+      accountLinkLabel: 'Sign up',
+    },
+    form: {
+      heading: 'Log in',
+      emailLabel: 'Email',
+      emailPlaceholder: 'Enter your email',
+      passwordLabel: 'Password',
+      passwordPlaceholder: 'Enter your password',
+      submitLabel: 'Log in',
+      emailRequiredMessage: 'Please enter your email address.',
+      invalidEmailMessage: 'Please enter a valid email address.',
+      passwordRequiredMessage: 'Please enter your password.',
+    },
+    _status: 'published',
+  },
+  'signup-page': {
+    metadata: {
+      title: 'Sign up',
+      description: 'Create your Small bites account.',
+    },
+    navigation: {
+      homeLabel: 'Small bites home',
+      accountPrompt: 'Already have an account?',
+      accountLinkLabel: 'Log in',
+    },
+    form: {
+      heading: 'Sign up',
+      nameLabel: 'Name',
+      namePlaceholder: 'Enter your name',
+      emailLabel: 'Email',
+      emailPlaceholder: 'Enter your email',
+      passwordLabel: 'Password',
+      passwordPlaceholder: 'Enter your password',
+      submitLabel: 'Sign up',
+      nameRequiredMessage: 'Please enter your name.',
+      emailRequiredMessage: 'Please enter your email address.',
+      invalidEmailMessage: 'Please enter a valid email address.',
+      passwordRequiredMessage: 'Please enter your password.',
+      passwordMinLengthMessage: 'Use at least 8 characters for your password.',
+    },
+    _status: 'published',
+  },
 } satisfies { [Slug in keyof Config['globals']]: SeedDocument<Config['globals'][Slug]> }
 
 export const globalSlugs = Object.keys(globals) as (keyof typeof globals)[]

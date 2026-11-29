@@ -16,6 +16,8 @@ import type {
   SiteSettings,
   AboutPage,
   ContactPage,
+  LoginPage,
+  SignupPage,
   MealType,
   DietaryTag,
   DietStyle,

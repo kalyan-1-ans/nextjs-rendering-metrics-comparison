@@ -99,7 +99,7 @@ Source folders, public import paths, and Storybook use functional categories:
 | Data display    | `data-display/`  | `Tag`, `PageTimestamps`                                                                                                                                      |
 | Feedback        | `feedback/`      | `Spinner`, `StatusMessage`, `Skeleton`                                                                                                                       |
 | Accessibility   | `accessibility/` | `SkipLink`, `VisuallyHidden`                                                                                                                                 |
-| Layout          | `layout/`        | `ContentContainer`, `SiteHeader`, `SiteFooter`, `SiteLayout`, `PageContent`, `Stack`                                                                         |
+| Layout          | `layout/`        | `ContentContainer`, `SiteHeader`, `SiteFooter`, `SiteLayout`, `PageContent`, `CenteredPageContent`, `Stack`                                                  |
 
 For example, import `TextInput` from `@small-bites/ui/forms/text-input`,
 `TextLink` from `@small-bites/ui/navigation/text-link`, and `PageTimestamps`
@@ -418,6 +418,12 @@ their existing sizing behavior remains component-owned.
   `timestampLabels={settings.timestamps}` directly, using `createdLabel`,
   `updatedLabel`, and `renderedLabel`; PageContent maps these to its built-in
   timestamps. Callers supply data rather than a timestamp component slot.
+- `CenteredPageContent`: standalone layout for focused pages such as login and signup.
+  Uses the same content width and timestamp props as `PageContent`, fills at least
+  the viewport height, and centers content above horizontally centered timestamps.
+  Wrapped timestamp rows stay centered on mobile; short screens scroll naturally.
+  Use `as="main"` outside `SiteLayout`.
+  Import it from `@small-bites/ui/layout/centered-page-content`.
 - `SiteHeader`: required `links` (`{ label, href }[]`); optional `currentHref`,
   `homeHref`, `linkComponent`, `brand` slot, `badge`, `navigationLabel`, `skipLinkLabel`, and
   `mainContentId`. The app supplies its active route and can use `badge` to identify

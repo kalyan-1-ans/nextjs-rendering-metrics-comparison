@@ -16,7 +16,8 @@ const [settings, home] = await Promise.all([getSiteSettings(), getHomeContent()]
   official Payload SDK client, typed with the generated `Config`. Requests use
   `cache: 'no-store'` and receive a fresh 15-second timeout each time.
 - `getSiteSettings()` returns the published `site-settings` Global.
-- `getHomeContent()`, `getAboutContent()`, and `getContactContent()` return their
+- `getHomeContent()`, `getAboutContent()`, `getContactContent()`,
+  `getLoginContent()`, and `getSignupContent()` return their
   published page Global directly, without site settings.
 - `getRecipeContent(slug)` returns the recipe-page copy, matching recipe, and
   recommendation, without site settings.
@@ -86,7 +87,7 @@ Next.js loads that app's `.env` files. The shared client reads the variable when
 called, rather than at module initialization. Each app owns server boundaries,
 page caching, and publish revalidation. No request goes directly to the CMS database.
 
-The App Router consumer in `apps/isr/src/app/page.tsx` imports `server-only` and
+The App Router consumer in `apps/isr/src/app/(site)/page.tsx` imports `server-only` and
 calls the shared query directly. The page keeps `'use cache'` and
 `cacheLife('max')` around rendered output and metadata, rather than caching the
 shared query.

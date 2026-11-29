@@ -93,6 +93,8 @@ export interface Config {
     'recipe-page': RecipePage;
     'about-page': AboutPage;
     'contact-page': ContactPage;
+    'login-page': LoginPage;
+    'signup-page': SignupPage;
   };
   globalsSelect: {
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
@@ -100,6 +102,8 @@ export interface Config {
     'recipe-page': RecipePageSelect<false> | RecipePageSelect<true>;
     'about-page': AboutPageSelect<false> | AboutPageSelect<true>;
     'contact-page': ContactPageSelect<false> | ContactPageSelect<true>;
+    'login-page': LoginPageSelect<false> | LoginPageSelect<true>;
+    'signup-page': SignupPageSelect<false> | SignupPageSelect<true>;
   };
   locale: null;
   widgets: {
@@ -630,6 +634,76 @@ export interface ContactPage {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "login-page".
+ */
+export interface LoginPage {
+  id: number;
+  metadata: {
+    title: string;
+    description: string;
+  };
+  navigation: {
+    homeLabel: string;
+    accountPrompt: string;
+    accountLinkLabel: string;
+  };
+  /**
+   * Interface copy only. Visitor authentication is handled outside the CMS.
+   */
+  form: {
+    heading: string;
+    emailLabel: string;
+    emailPlaceholder: string;
+    passwordLabel: string;
+    passwordPlaceholder: string;
+    submitLabel: string;
+    emailRequiredMessage: string;
+    invalidEmailMessage: string;
+    passwordRequiredMessage: string;
+  };
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "signup-page".
+ */
+export interface SignupPage {
+  id: number;
+  metadata: {
+    title: string;
+    description: string;
+  };
+  navigation: {
+    homeLabel: string;
+    accountPrompt: string;
+    accountLinkLabel: string;
+  };
+  /**
+   * Interface copy only. Visitor registration is handled outside the CMS.
+   */
+  form: {
+    heading: string;
+    nameLabel: string;
+    namePlaceholder: string;
+    emailLabel: string;
+    emailPlaceholder: string;
+    passwordLabel: string;
+    passwordPlaceholder: string;
+    submitLabel: string;
+    nameRequiredMessage: string;
+    emailRequiredMessage: string;
+    invalidEmailMessage: string;
+    passwordRequiredMessage: string;
+    passwordMinLengthMessage: string;
+  };
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "site-settings_select".
  */
 export interface SiteSettingsSelect<T extends boolean = true> {
@@ -903,6 +977,82 @@ export interface ContactPageSelect<T extends boolean = true> {
               description?: T;
             };
         backLinkLabel?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "login-page_select".
+ */
+export interface LoginPageSelect<T extends boolean = true> {
+  metadata?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+      };
+  navigation?:
+    | T
+    | {
+        homeLabel?: T;
+        accountPrompt?: T;
+        accountLinkLabel?: T;
+      };
+  form?:
+    | T
+    | {
+        heading?: T;
+        emailLabel?: T;
+        emailPlaceholder?: T;
+        passwordLabel?: T;
+        passwordPlaceholder?: T;
+        submitLabel?: T;
+        emailRequiredMessage?: T;
+        invalidEmailMessage?: T;
+        passwordRequiredMessage?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "signup-page_select".
+ */
+export interface SignupPageSelect<T extends boolean = true> {
+  metadata?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+      };
+  navigation?:
+    | T
+    | {
+        homeLabel?: T;
+        accountPrompt?: T;
+        accountLinkLabel?: T;
+      };
+  form?:
+    | T
+    | {
+        heading?: T;
+        nameLabel?: T;
+        namePlaceholder?: T;
+        emailLabel?: T;
+        emailPlaceholder?: T;
+        passwordLabel?: T;
+        passwordPlaceholder?: T;
+        submitLabel?: T;
+        nameRequiredMessage?: T;
+        emailRequiredMessage?: T;
+        invalidEmailMessage?: T;
+        passwordRequiredMessage?: T;
+        passwordMinLengthMessage?: T;
       };
   _status?: T;
   updatedAt?: T;

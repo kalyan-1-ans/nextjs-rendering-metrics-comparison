@@ -4,6 +4,8 @@ import * as migration_20261125_014646_expand_recipe_filters from './20261125_014
 import * as migration_20261125_021203_grouped_recommendation_preferences from './20261125_021203_grouped_recommendation_preferences'
 import * as migration_20261128_142051_about_section_paragraphs from './20261128_142051_about_section_paragraphs'
 import * as migration_20261129_000000_recipe_browser_page_size from './20261129_000000_recipe_browser_page_size'
+import * as migration_20261129_193212_auth_pages from './20261129_193212_auth_pages'
+import * as migration_20261129_193702_auth_validation_messages from './20261129_193702_auth_validation_messages'
 
 export const migrations = [
   {
@@ -35,5 +37,15 @@ export const migrations = [
     up: migration_20261129_000000_recipe_browser_page_size.up,
     down: migration_20261129_000000_recipe_browser_page_size.down,
     name: '20261129_000000_recipe_browser_page_size',
+  },
+  {
+    up: migration_20261129_193212_auth_pages.up,
+    down: migration_20261129_193212_auth_pages.down,
+    name: '20261129_193212_auth_pages',
+  },
+  {
+    up: migration_20261129_193702_auth_validation_messages.up,
+    down: migration_20261129_193702_auth_validation_messages.down,
+    name: '20261129_193702_auth_validation_messages',
   },
 ]

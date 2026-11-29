@@ -11,6 +11,8 @@ import { ContactPage } from './globals/ContactPage'
 import { HomePage } from './globals/HomePage'
 import { RecipePage } from './globals/RecipePage'
 import { SiteSettings } from './globals/SiteSettings'
+import { LoginPage } from './globals/LoginPage'
+import { SignupPage } from './globals/SignupPage'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 const databaseURL = process.env.DATABASE_URL
@@ -32,12 +34,14 @@ export default buildConfig({
     },
   },
   collections: [Users, Recipes],
-  globals: [SiteSettings, HomePage, RecipePage, AboutPage, ContactPage],
+  globals: [SiteSettings, HomePage, RecipePage, AboutPage, ContactPage, LoginPage, SignupPage],
   onInit: async (payload) => {
     if (
       process.env.NEXT_PHASE === PHASE_PRODUCTION_BUILD ||
       process.env.PAYLOAD_MIGRATING === 'true' ||
-      process.argv.some((arg) => arg.startsWith('generate:') || arg === 'migrate' || arg.startsWith('migrate:'))
+      process.argv.some(
+        (arg) => arg.startsWith('generate:') || arg === 'migrate' || arg.startsWith('migrate:'),
+      )
     ) {
       return
     }

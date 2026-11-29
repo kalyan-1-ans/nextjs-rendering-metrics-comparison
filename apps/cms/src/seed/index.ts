@@ -9,6 +9,33 @@ const seedKey = 'small-bites:initial-content:v1'
 
 export type SeedResult = 'seeded' | 'reset' | 'already-seeded' | 'existing-content'
 
+async function seedMissingAuthPages(payload: Payload, req: PayloadRequest): Promise<void> {
+  for (const slug of ['login-page', 'signup-page'] as const) {
+    const existing = await payload.db.findGlobal({ slug, select: { id: true }, req })
+    if (existing && 'id' in existing) {
+      continue
+    }
+    const versions = await payload.findGlobalVersions({
+      slug,
+      limit: 1,
+      depth: 0,
+      overrideAccess: true,
+      req,
+    })
+    if (versions.docs.length) {
+      continue
+    }
+    await payload.updateGlobal({
+      slug,
+      data: globals[slug],
+      overrideAccess: true,
+      context: { disableRevalidate: true },
+      req,
+    })
+    payload.logger.info(`Initialized published ${slug} copy.`)
+  }
+}
+
 async function hasEditorialContent(payload: Payload, req: PayloadRequest): Promise<boolean> {
   const existingRecipes = await payload.find({
     collection: 'recipes',
@@ -82,7 +109,7 @@ async function initializeContent(payload: Payload, reset: boolean): Promise<Seed
       // child ingredient/step/navigation rows cascade, while users and other KV data stay.
       await transaction.execute(sql`
         DELETE FROM "payload_locked_documents"
-        WHERE "global_slug" IN ('site-settings', 'home-page', 'recipe-page', 'about-page', 'contact-page')
+        WHERE "global_slug" IN ('site-settings', 'home-page', 'recipe-page', 'about-page', 'contact-page', 'login-page', 'signup-page')
           OR "id" IN (
             SELECT "parent_id" FROM "payload_locked_documents_rels" WHERE "recipes_id" IS NOT NULL
           );
@@ -98,6 +125,10 @@ async function initializeContent(payload: Payload, reset: boolean): Promise<Seed
         DELETE FROM "about_page";
         DELETE FROM "_contact_page_v";
         DELETE FROM "contact_page";
+        DELETE FROM "_login_page_v";
+        DELETE FROM "login_page";
+        DELETE FROM "_signup_page_v";
+        DELETE FROM "signup_page";
       `)
       await payload.delete({
         collection: 'payload-kv',
@@ -117,12 +148,14 @@ async function initializeContent(payload: Payload, reset: boolean): Promise<Seed
       })
 
       if (marker.docs.length) {
+        await seedMissingAuthPages(payload, req)
         await commitTransaction(req)
         payload.logger.info('Small Bites seed skipped: already completed.')
         return 'already-seeded'
       }
 
       if (await hasEditorialContent(payload, req)) {
+        await seedMissingAuthPages(payload, req)
         await commitTransaction(req)
         payload.logger.info('Small Bites seed skipped: editorial content or drafts already exist.')
         return 'existing-content'

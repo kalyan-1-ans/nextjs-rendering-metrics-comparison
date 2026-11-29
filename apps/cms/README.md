@@ -131,7 +131,7 @@ those forms. Administrator accounts and Payload's internal tables stay in the CM
 [Small Bites Figma design](https://www.figma.com/design/9q9fA5yK1ENwY4yCMYW4sT/small-bites?node-id=1-394):
 
 - Two published recipes, with slugs `tomato-pasta` and `chickpea-sandwich`.
-- All five published Globals, including the contact confirmation copy, navigation,
+- All seven published Globals, including login/signup copy, contact confirmation copy, navigation,
   filter labels, recipe-page headings and form messages.
 - The agreed About paragraph describing the Next.js rendering comparison, replacing
   the outdated statement that the demo has no search or comments.
@@ -155,11 +155,16 @@ pnpm cms:seed
 
 The function uses one PostgreSQL transaction and a transaction-scoped advisory
 lock. After acquiring the lock, it checks the private `payload-kv` completion key
-`small-bites:initial-content:v1`. If that key exists, it returns without writing.
-Otherwise it checks the recipe collection and all five Globals, including saved
-drafts/version history. If any editorial content exists, the entire seed is
+`small-bites:initial-content:v1`. If that key exists, the full seed is skipped.
+Otherwise it checks the recipe collection and all seven Globals, including saved
+drafts/version history. If any editorial content exists, the full seed is
 skipped. Existing administrator accounts, preferences and other internal records
 do not prevent seeding an otherwise empty content database.
+
+For existing databases, startup and `cms:seed` initialize only missing `login-page`
+and `signup-page` Globals with the current form copy. A page with an existing row
+or any saved version is left untouched, including unpublished drafts. These additions
+share the seed transaction and advisory lock; existing editorial content is preserved.
 
 Only when every editorial model is empty does it create the full dataset and
 completion marker in the same transaction. Concurrent initializations cannot seed
@@ -169,8 +174,8 @@ and `cms:seed` never merge or overwrite existing content. Deleting a seeded reci
 does not recreate it on restart, because the completion marker remains. A fresh
 start means a new or deliberately reset database, not a process restart.
 
-The existing database schema is sufficient; no seed migration is needed. Apply
-schema migrations before the first production initialization. To seed explicitly
+Apply schema migrations, including `auth_pages`, before production initialization.
+To seed explicitly
 in a production environment, provide the normal production environment variables,
 including `NODE_ENV=production`, and run `pnpm cms:seed` after migrations.
 
@@ -190,9 +195,9 @@ root:
 pnpm cms:reset-content
 ```
 
-This command permanently deletes **all recipes and all five page Globals**, their
+This command permanently deletes **all recipes and all seven Globals**, their
 drafts/version history, related content locks and the initial-seed marker. It then
-recreates fourteen published recipes, the five published Globals and a fresh marker
+recreates fourteen published recipes, the seven published Globals and a fresh marker
 from the current seed file. IDs and timestamps are regenerated; existing content
 edits and history are discarded.
 
@@ -247,6 +252,8 @@ Each Global is a single document, with explicit fields in named groups:
 | `recipe-page`   | `navigation`, `metadata`, `sections`, `servings`, `recommendations`, `comments`, `commentForm` |
 | `about-page`    | `introduction`, ordered `sections`, `backLinkLabel`                                            |
 | `contact-page`  | `introduction`, `form`, `privacyCopy`, `confirmation`                                          |
+| `login-page`    | `metadata`, `navigation`, `form`                                                               |
+| `signup-page`   | `metadata`, `navigation`, `form`                                                               |
 
 Recipe-specific prose belongs in `recipes`; shared section headings such as the
 ingredients heading belong in `recipe-page.sections`. Recipe-page recommendation
@@ -258,6 +265,17 @@ feature. The contact success-page introduction lives in `contact-page.confirmati
 There is no global text dictionary. Initial copy is provided by the fresh-database
 seed and remains editable. All copy is plain text; consumers render it as text
 rather than interpreting it as HTML.
+
+Login and signup Globals manage page titles/descriptions, logo-link accessible
+names, account prompts/link labels, form headings, field labels/placeholders, and
+submit labels. Both Globals also own required-email, invalid-email, and
+required-password validation messages. Signup additionally owns name-field copy,
+the required-name message, and the eight-character password message. Validation
+rules and timing stay in the consuming app; these message fields are required.
+The `auth_validation_messages` migration fills missing messages in existing
+Globals and saved versions without replacing authored copy or publication status.
+Branding stays in `site-settings`; route destinations stay in the app. These Globals contain
+interface copy only and do not add visitor accounts or authentication.
 
 ### Personalized recommendation controls
 
@@ -346,6 +364,8 @@ GET /api/globals/home-page
 GET /api/globals/recipe-page
 GET /api/globals/about-page
 GET /api/globals/contact-page
+GET /api/globals/login-page
+GET /api/globals/signup-page
 ```
 
 Until content is published, recipe reads return an empty `docs` array and Global
@@ -355,7 +375,7 @@ pass `overrideAccess: false`; Local API calls otherwise bypass access control.
 
 ### Consumer revalidation
 
-Publishing `site-settings`, `home-page`, `about-page`, or `contact-page` POSTs to
+Publishing `site-settings`, `home-page`, `about-page`, `contact-page`, `login-page`, or `signup-page` POSTs to
 every comma-separated URL in `ISR_REVALIDATION_URLS`. For the local app, use
 `http://localhost:3001/api/revalidate`; for two deployed copies, list both the
 Vercel and Netlify endpoints. Restart the CMS after environment changes.
@@ -363,6 +383,7 @@ Vercel and Netlify endpoints. Restart the CMS after environment changes.
 The JSON body identifies what to invalidate: Home page sends `{ "path": "/" }`,
 About page sends `{ "path": "/about" }`,
 Contact page sends separate notifications for `/contact` and `/contact/confirmation`,
+Login and Signup pages send `/login` and `/signup`, respectively,
 while Site settings sends `{ "path": "all" }` because its branding, navigation,
 and footer affect every page. The `revalidateContent(path)` hook factory is
 configured on each Global. Consumer apps treat `"all"` as root-layout
@@ -387,7 +408,7 @@ Next.js integrations to invalidate the corresponding CDN content. See
 
 Payload generates types directly into the `@small-bites/cms-types` workspace
 package. Its public entry exports `Recipe`, `SiteSettings`, `HomePage`, `RecipePage`,
-`AboutPage`, `ContactPage`, `MealType` and `DietaryTag`:
+`AboutPage`, `ContactPage`, `LoginPage`, `SignupPage`, `MealType` and `DietaryTag`:
 
 ```ts
 import type { Recipe, HomePage } from '@small-bites/cms-types'

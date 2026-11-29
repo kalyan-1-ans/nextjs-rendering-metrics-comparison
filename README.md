@@ -66,13 +66,13 @@ layout; no test runner or testing addons are configured.
 
 [`@small-bites/cms-data`](packages/cms-data/README.md) provides the typed Payload
 REST client and shared content queries, including `getSiteSettings()`, `getHomeContent()`,
-`getAboutContent()`, and `getContactContent()`. The package
+`getAboutContent()`, `getContactContent()`, `getLoginContent()`, and `getSignupContent()`. The package
 reads `CMS_URL` from the consuming app's environment. App Router and Pages Router
 consumers own their server boundaries and caching strategy. Run `pnpm typecheck:cms-data` to
 check the package.
 
 [`apps/isr`](apps/isr/README.md) is the first consumer, serving the CMS-backed
-homepage, About, and Contact pages on <http://localhost:3001>. The Contact form
+homepage, About, Contact, Login, and Signup pages on <http://localhost:3001>. The Contact form
 has a dummy Server Action that waits briefly, returns success, and opens the
 acknowledgment page. Messages are not stored or delivered.
 
@@ -109,7 +109,7 @@ Both are setup-only scaffolds without CMS integration or page implementations.
 ## CMS
 
 [`apps/cms`](apps/cms/README.md) is a standalone Payload CMS app backed by
-PostgreSQL. It includes administrator accounts, a recipe collection, and five
+PostgreSQL. It includes administrator accounts, a recipe collection, and seven
 Globals for Small Bites page content and interface copy. On a fresh content
 database, Payload seeds two published recipes and the page copy from Figma.
 Restarts preserve existing content and edits. Visitor data is not seeded.

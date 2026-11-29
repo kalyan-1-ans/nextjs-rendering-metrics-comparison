@@ -2,14 +2,30 @@
 
 The first consumer app renders the homepage recipe search, recommendations, and
 filterable recipe list, plus the About and Contact pages from published Payload
-content. The Contact form is UI-only.
+content. The Contact form is UI-only. `/login` and `/signup` match the Card
+component's Login and Signup stories, with required-field and email validation
+and links between the forms. Both forms are UI-only: successful submission is
+a no-op without sending credentials or creating an account.
 All UI comes from `@small-bites/ui`; the app has no custom styles.
-The root layout owns the shared `SiteLayout` header, main region, and footer.
+The root layout owns the document and global styles. The `(site)` route group
+owns the shared `SiteLayout` header, main region, footer, and recipe state providers.
 Its client link adapter keeps active navigation in sync with the current route.
+The `(auth)` group renders login and signup without the site shell, using
+`CenteredPageContent` for the form and centered timestamps. Both pages read their
+headings, labels, placeholders, navigation copy, and metadata from the corresponding
+`login-page` or `signup-page` CMS Global. Branding and timestamp labels come from
+site settings. The timestamps show each page Global's creation/update dates and
+the cached page's render time. Publishing the Global revalidates its auth route.
+Both forms use React Hook Form and Zod, with field-level messages from their
+CMS Global's `form` group. Validation runs on submit and focuses the first invalid
+field. Login requires a valid email and a nonempty password. Signup additionally
+requires a nonblank name and a password of at least eight characters. Email and
+name are trimmed for validation; passwords are preserved exactly as entered.
 
 Homepage recipe search, browsing, and recommendations live in `src/app/_components`,
-colocated with the homepage as non-routable page components. Recipe details and
-the shared client link adapter live in `src/components`. These app components
+used by the homepage as non-routable page components. Recipe details live in
+`src/app/(site)/recipes/[slug]/_components`; the shared client link adapter lives
+in `src/components`. These app components
 own CMS content, recipe formatting, and recipe-list controls, using shared layout,
 typography, and form primitives for all styling. They are not part of the UI package or Storybook.
 The app's `RecipeSearchContainer` queries the recipe API for title and summary matches and supplies
@@ -109,7 +125,7 @@ Use `pnpm typecheck:isr` for TypeScript checks. No testing tools are configured.
 
 ## Content
 
-The root layout reads `site-settings` through `getSiteSettings()` for the shared shell.
+The `(site)` layout reads `site-settings` through `getSiteSettings()` for the shared shell.
 Pages also read settings for metadata and timestamp labels where needed.
 The homepage reads `home-page` through `getHomeContent()` and
 all published recipes through `getHomeRecipes()` from
@@ -147,12 +163,12 @@ The Contact page reads `site-settings` through `getSiteSettings()` and `contact-
 through `getContactContent()` in parallel. It renders the CMS introduction, field labels/placeholders,
 submit label, and privacy copy. Name and email appear side by side on larger
 screens and stack on mobile. The message field uses the shared `TextArea` atom.
-The Contact form itself lives in `src/app/contact/_components/contact-form.tsx`; it composes
+The Contact form itself lives in `src/app/(site)/contact/_components/contact-form.tsx`; it composes
 the shared `Form`, `FormField`, layout, and control atoms. Field selection and
 dummy submission behavior belong to the app; styling stays in the UI package.
-Submitting a valid form awaits `src/app/contact/_lib/contact.action.ts` from
+Submitting a valid form awaits `src/app/(site)/contact/_lib/contact.action.ts` from
 React Hook Form's async submit handler. The form and Server Action share the Zod schema
-in `src/app/contact/_lib/contact.schema.ts`; the form supplies CMS validation messages.
+in `src/app/(site)/contact/_lib/contact.schema.ts`; the form supplies CMS validation messages.
 The action validates untrusted input before waiting 500ms and returning
 `{ success: true, data }` with trimmed values. Invalid input returns `{ success: false }`.
 The frontend navigates
@@ -237,7 +253,7 @@ directive in each completed page file caches its output and CMS-derived metadata
 Both exports use `cacheLife('max')`: background revalidation after 30 days and
 expiration after one year, with a five-minute client router stale time. Payload
 publishing invalidates the affected path earlier through `revalidatePath()`.
-The root layout also uses `'use cache'` and `cacheLife('max')` for the shared
+The `(site)` layout also uses `'use cache'` and `cacheLife('max')` for the shared
 site shell, passing page children through to their own cache boundaries.
 
 The shared CMS client and `getHomeContent()` have no cache directive. Payload
