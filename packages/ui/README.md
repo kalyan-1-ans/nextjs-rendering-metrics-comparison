@@ -440,7 +440,10 @@ their existing sizing behavior remains component-owned.
 - `SiteHeader`: required `links` (`{ label, href }[]`); optional `currentHref`,
   `homeHref`, `linkComponent`, `brand` slot, `badge`, `navigationLabel`, `skipLinkLabel`, and
   `mainContentId`. The app supplies its active route and can use `badge` to identify
-  the rendering strategy; it uses the shared `Tag` style. Native anchors work without
+  the rendering strategy. `badgeTone` defaults to `"info"` (blue); `"highlight"`
+  uses purple. `environmentLabel` adds a neutral slate badge beside the rendering
+  badge; apps decide when it is shown. The badges wrap together below the logo
+  when space is limited. `SiteLayout` forwards all three badge props. Native anchors work without
   a router dependency. Its default brand is `SiteLogo`; use
   `brand={<SiteLogo>{siteName}</SiteLogo>}` for a CMS-managed name. Point the skip
   link at a main element with `tabIndex={-1}`.

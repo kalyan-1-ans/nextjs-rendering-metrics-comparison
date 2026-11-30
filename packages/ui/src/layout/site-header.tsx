@@ -3,6 +3,7 @@ import { SiteLogo } from '../brand/site-logo'
 import { SkipLink } from '../accessibility/skip-link'
 import { ContentContainerBase as ContentContainer } from '../lib/content-container-base'
 import { SiteHeaderAccount, type SiteHeaderAccountProps } from './site-header-account'
+import { cn } from '../lib/utils'
 
 export interface NavigationItem {
   label: string
@@ -20,6 +21,8 @@ export type SiteHeaderProps = Omit<ComponentProps<'header'>, 'className'> &
     linkComponent?: SiteHeaderAccountProps['linkComponent']
     siteName?: string
     badge?: string
+    badgeTone?: 'info' | 'highlight'
+    environmentLabel?: string
     account?: ReactNode
   }
 
@@ -29,6 +32,8 @@ export function SiteHeader({
   linkComponent: Link = 'a',
   siteName,
   badge,
+  badgeTone = 'info',
+  environmentLabel,
   account,
   isLoggedIn,
   initial,
@@ -47,10 +52,26 @@ export function SiteHeader({
           <Link href="/" className="flex shrink-0 items-center">
             <SiteLogo>{siteName}</SiteLogo>
           </Link>
-          {badge ? (
-            <span className="inline-flex items-center rounded-sm bg-primary px-3 py-1.5 text-sm leading-5 font-semibold text-primary-foreground">
-              {badge}
-            </span>
+          {badge || environmentLabel ? (
+            <div className="flex flex-wrap items-center gap-2">
+              {badge ? (
+                <span
+                  className={cn(
+                    'inline-flex items-center rounded-sm px-3 py-1.5 text-sm leading-5 font-semibold',
+                    badgeTone === 'highlight'
+                      ? 'bg-badge-highlight text-badge-highlight-foreground'
+                      : 'bg-badge-info text-badge-info-foreground',
+                  )}
+                >
+                  {badge}
+                </span>
+              ) : null}
+              {environmentLabel ? (
+                <span className="inline-flex items-center rounded-sm bg-badge-environment px-3 py-1.5 text-sm leading-5 font-semibold text-badge-environment-foreground">
+                  {environmentLabel}
+                </span>
+              ) : null}
+            </div>
           ) : null}
         </div>
         <nav aria-label="Main navigation" className="w-full min-w-0 sm:w-auto">

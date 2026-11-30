@@ -21,7 +21,9 @@ export default async function SiteLayoutGroup({ children }: { children: ReactNod
           navigation: settings.navigation,
           footer: settings.footer,
         }}
-        badge="ISR - App Router"
+        badge="ISR + CSR"
+        badgeTone="info"
+        environmentLabel={process.env.NODE_ENV === 'production' ? 'Production' : undefined}
         linkComponent={ActiveLink}
         account={<SiteAccount />}
       >

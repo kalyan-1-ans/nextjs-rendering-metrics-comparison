@@ -39,7 +39,9 @@ async function CachedSiteLayout({
         navigation: settings.navigation,
         footer: settings.footer,
       }}
-      badge="SSR - App Router"
+      badge="ISR + Streaming"
+      badgeTone="highlight"
+      environmentLabel={process.env.NODE_ENV === 'production' ? 'Production' : undefined}
       linkComponent={ActiveLink}
       account={account}
     >

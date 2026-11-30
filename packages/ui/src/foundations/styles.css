@@ -20,6 +20,12 @@
   --muted-foreground: #626b64;
   --accent: #eeeee7;
   --accent-foreground: #315e43;
+  --badge-info: #1d4ed8;
+  --badge-info-foreground: #ffffff;
+  --badge-highlight: #6d28d9;
+  --badge-highlight-foreground: #ffffff;
+  --badge-environment: #475569;
+  --badge-environment-foreground: #ffffff;
   --destructive: #a12c30;
   --border: #dcddd5;
   --input: #929b93;
@@ -46,6 +52,12 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+  --color-badge-info: var(--badge-info);
+  --color-badge-info-foreground: var(--badge-info-foreground);
+  --color-badge-highlight: var(--badge-highlight);
+  --color-badge-highlight-foreground: var(--badge-highlight-foreground);
+  --color-badge-environment: var(--badge-environment);
+  --color-badge-environment-foreground: var(--badge-environment-foreground);
   --color-destructive: var(--destructive);
   --color-border: var(--border);
   --color-input: var(--input);

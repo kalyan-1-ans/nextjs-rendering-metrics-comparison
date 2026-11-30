@@ -16,6 +16,8 @@ export type SiteLayoutData = {
 export type SiteLayoutProps = Omit<ComponentProps<'div'>, 'className'> &
   SiteHeaderAuthProps & {
     badge?: string
+    badgeTone?: SiteHeaderProps['badgeTone']
+    environmentLabel?: SiteHeaderProps['environmentLabel']
     currentHref?: string
     linkComponent?: SiteHeaderProps['linkComponent']
     account?: SiteHeaderProps['account']
@@ -28,6 +30,8 @@ export function SiteLayout(props: SiteLayoutProps) {
     site,
     currentHref,
     badge,
+    badgeTone,
+    environmentLabel,
     linkComponent,
     account,
     children,
@@ -43,6 +47,8 @@ export function SiteLayout(props: SiteLayoutProps) {
         links={site.navigation.links}
         currentHref={currentHref}
         badge={badge}
+        badgeTone={badgeTone}
+        environmentLabel={environmentLabel}
         siteName={site.branding.siteName}
         linkComponent={linkComponent}
         account={account}

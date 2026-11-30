@@ -60,7 +60,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Provides the full-height site layout with a built-in branded header, optional badge, navigation, skip link, and footer. Supply branding, navigation, and footer content through one site object and page content as children. The main area fills the remaining viewport. Navigation wraps on narrow screens and footer content stacks below 640px. Use the account slot to supply the header account control. The built-in control shows a skeleton during isLoadingAuth and the account menu when initial and onSignOut are provided. isLoggedIn remains informational.',
+          'Provides the full-height site layout with a built-in branded header, optional badge, navigation, skip link, and footer. badgeTone defaults to info (blue); highlight uses purple. environmentLabel adds a neutral slate badge beside it; badges wrap together below the logo when space is limited. Supply branding, navigation, and footer content through one site object and page content as children. The main area fills the remaining viewport. Navigation wraps on narrow screens and footer content stacks below 640px. Use the account slot to supply the header account control. The built-in control shows a skeleton during isLoadingAuth and the account menu when initial and onSignOut are provided. isLoggedIn remains informational.',
       },
     },
     layout: 'fullscreen',
@@ -69,6 +69,8 @@ const meta = {
         'site',
         'currentHref',
         'badge',
+        'badgeTone',
+        'environmentLabel',
         'children',
         'isLoggedIn',
         'isLoadingAuth',
@@ -95,6 +97,7 @@ const meta = {
     isLoggedIn: false,
     onSignOut: action('onSignOut'),
     badge: undefined,
+    badgeTone: 'info',
     children: 'hero',
   },
   argTypes: {
@@ -104,6 +107,8 @@ const meta = {
     isLoadingAuth: { control: 'boolean' },
     initial: { control: 'text' },
     badge: { control: 'text' },
+    badgeTone: { control: 'select', options: ['info', 'highlight'] },
+    environmentLabel: { control: 'text' },
     children: {
       control: 'select',
       options: ['hero', 'search', 'short'],
@@ -132,5 +137,13 @@ export const SearchSuggestions: Story = {
 }
 
 export const WithBadge: Story = {
-  args: { badge: 'Incremental Static Rendering' },
+  args: { badge: 'ISR + CSR' },
+}
+
+export const HighlightedBadge: Story = {
+  args: { badge: 'ISR + Streaming', badgeTone: 'highlight' },
+}
+
+export const Production: Story = {
+  args: { badge: 'ISR + Streaming', badgeTone: 'highlight', environmentLabel: 'Production' },
 }
