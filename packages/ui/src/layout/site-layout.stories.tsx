@@ -6,6 +6,7 @@ import { PageContent } from './page-content'
 import { HeroBanner } from '../content/hero-banner'
 import { ContentSection } from '../content/content-section'
 import { RecipeSearch } from '../forms/recipe-search'
+import { TextLink } from '../navigation/text-link'
 import {
   recipeSuggestions,
   searchRecipeSuggestions,
@@ -59,7 +60,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Provides the full-height site layout with a built-in branded header, optional badge, navigation, skip link, and footer. Supply branding, navigation, and footer content through one site object and page content as children. The main area fills the remaining viewport; navigation wraps on narrow screens and footer content stacks below 640px. Set isLoadingAuth while the session is being checked to show a skeleton in place of the account or login action. Account details are shown when initial and onSignOut are provided; isLoggedIn remains informational.',
+          'Provides the full-height site layout with a built-in branded header, optional badge, navigation, skip link, and footer. Supply branding, navigation, and footer content through one site object and page content as children. The main area fills the remaining viewport. Navigation wraps on narrow screens and footer content stacks below 640px. Use the account slot to supply the header account control. The built-in control shows a skeleton during isLoadingAuth and the account menu when initial and onSignOut are provided. isLoggedIn remains informational.',
       },
     },
     layout: 'fullscreen',
@@ -115,6 +116,9 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {}
 export const LoggedIn: Story = { args: { isLoggedIn: true, initial: 'K' } }
 export const LoginInProgress: Story = { args: { isLoadingAuth: true } }
+export const AccountSlot: Story = {
+  args: { account: <TextLink href="/account">Manage account</TextLink> },
+}
 export const SearchSuggestions: Story = {
   args: { children: 'search' },
   parameters: {

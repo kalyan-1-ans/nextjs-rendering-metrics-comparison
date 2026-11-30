@@ -2,10 +2,11 @@
 
 import { useMemo } from 'react'
 import { useAtomValue } from 'jotai'
-import { useInfiniteQuery, useQuery } from '@tanstack/react-query'
+import { useInfiniteQuery, useQuery, useSuspenseQuery } from '@tanstack/react-query'
 import { recipeApi } from './api'
 import { recipeKeys, recipeListOptions } from './options'
 import { recipeFilterAtom } from '../recipe-filter'
+import { userIdAtom } from '@/state/auth'
 
 export function useRecipeSearchQuery(q: string) {
   const params = {
@@ -42,4 +43,20 @@ export function useRecipesQuery() {
   const totalDocs = query.data?.pages[0]?.totalDocs ?? 0
 
   return { ...query, recipes, totalDocs }
+}
+
+export function useRecipeRecommendationQuery() {
+  const userId = useAtomValue(userIdAtom)
+
+  return useSuspenseQuery({
+    queryKey: recipeKeys.recommendation(userId ?? ''),
+    queryFn: ({ signal }) => {
+      if (!userId) {
+        throw new Error('A user ID is required to fetch a recipe recommendation.')
+      }
+      return recipeApi.getRecommendation(userId, signal)
+    },
+    staleTime: 0,
+    refetchOnMount: 'always',
+  })
 }

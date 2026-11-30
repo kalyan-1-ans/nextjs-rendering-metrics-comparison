@@ -7,7 +7,7 @@ import { Text } from '@small-bites/ui/typography/text'
 import type { HomePage } from '@small-bites/cms-types'
 import type { DietStyle, FreeFrom } from '@small-bites/db/types'
 import { useAtomValue } from 'jotai'
-import { usePreferenceMutation, usePreferencesQuery, defaultPreferences } from '@/state/preferences'
+import { usePreferenceMutation, usePreferencesQuery } from '@/state/preferences'
 import { userIdAtom } from '@/state/auth'
 
 type DietLabel =
@@ -51,16 +51,15 @@ type RecipePersonalizedFormProps = {
 export function RecipePersonalizedForm({ copy }: RecipePersonalizedFormProps) {
   const userId = useAtomValue(userIdAtom)
 
-  return userId ? <RecipePersonalizedFormContent copy={copy} userId={userId} /> : null
+  return userId ? <RecipePersonalizedFormContent key={userId} copy={copy} userId={userId} /> : null
 }
 
 function RecipePersonalizedFormContent({
   copy,
   userId,
 }: RecipePersonalizedFormProps & { userId: string }) {
-  const { data: savedPreferences } = usePreferencesQuery(userId)
-  const { mutate: savePreferences } = usePreferenceMutation(userId)
-  const preferences = savedPreferences ?? defaultPreferences
+  const { data: savedPreferences } = usePreferencesQuery()
+  const { preferences, savePreferences } = usePreferenceMutation(userId, savedPreferences)
 
   return (
     <Stack gap="field">
@@ -77,7 +76,7 @@ function RecipePersonalizedFormContent({
             variant="button"
             options={dietOptions.map(([value, labelKey]) => ({ value, label: copy[labelKey] }))}
             value={preferences.dietStyle}
-            onValueChange={(dietStyle) => savePreferences({ ...preferences, dietStyle })}
+            onValueChange={(dietStyle) => savePreferences({ dietStyle })}
           />
         </FormField>
       </Stack>
@@ -87,14 +86,7 @@ function RecipePersonalizedFormContent({
             <ToggleButton
               key={value}
               pressed={preferences.freeFrom.includes(value)}
-              onPressedChange={(pressed) =>
-                savePreferences({
-                  ...preferences,
-                  freeFrom: pressed
-                    ? [...preferences.freeFrom, value]
-                    : preferences.freeFrom.filter((tag) => tag !== value),
-                })
-              }
+              onPressedChange={(pressed) => savePreferences({ freeFrom: value, pressed })}
             >
               {copy[labelKey]}
             </ToggleButton>

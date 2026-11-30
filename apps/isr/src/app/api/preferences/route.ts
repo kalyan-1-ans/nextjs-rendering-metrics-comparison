@@ -1,38 +1,30 @@
 import { z } from 'zod'
 import { preferenceService } from '@small-bites/db'
-import type { PreferenceOwner } from '@small-bites/db/types'
-import { auth } from '@/auth'
+import { resolvePreferenceOwner } from '../_lib/owner'
 
-const guestIdSchema = z.uuid()
 const preferencesSchema = z.object({
   dietStyle: z.enum(['any', 'vegetarian', 'non-vegetarian', 'vegan', 'pescatarian']),
   freeFrom: z.array(z.enum(['dairy-free', 'gluten-free'])),
 })
 
-async function getOwner(request: Request): Promise<PreferenceOwner | null> {
-  const session = await auth()
-  if (session?.user.id) {
-    return { kind: 'user', userId: session.user.id }
-  }
-
-  const userId = guestIdSchema.safeParse(request.headers.get('x-user-id'))
-  return userId.success ? { kind: 'guest', guestId: userId.data } : null
+function getOwner(request: Request) {
+  return resolvePreferenceOwner(request, request.headers.get('x-user-id'))
 }
 
 export async function GET(request: Request) {
-  const owner = await getOwner(request)
-  if (!owner) {
-    return Response.json({ error: 'A valid user ID is required.' }, { status: 400 })
+  const ownerResult = await getOwner(request)
+  if ('error' in ownerResult) {
+    return Response.json({ error: ownerResult.error }, { status: ownerResult.status })
   }
 
-  const preferences = await preferenceService.get(owner)
+  const preferences = await preferenceService.get(ownerResult.owner)
   return Response.json({ preferences }, { headers: { 'Cache-Control': 'no-store' } })
 }
 
 export async function PUT(request: Request) {
-  const owner = await getOwner(request)
-  if (!owner) {
-    return Response.json({ error: 'A valid user ID is required.' }, { status: 400 })
+  const ownerResult = await getOwner(request)
+  if ('error' in ownerResult) {
+    return Response.json({ error: ownerResult.error }, { status: ownerResult.status })
   }
 
   let body: unknown
@@ -47,6 +39,6 @@ export async function PUT(request: Request) {
     return Response.json({ error: 'The preference selection is invalid.' }, { status: 400 })
   }
 
-  const preferences = await preferenceService.save(owner, parsed.data)
+  const preferences = await preferenceService.save(ownerResult.owner, parsed.data)
   return Response.json({ preferences }, { headers: { 'Cache-Control': 'no-store' } })
 }

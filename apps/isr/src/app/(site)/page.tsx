@@ -4,7 +4,7 @@ import 'server-only'
 import type { Metadata } from 'next'
 import { cacheLife } from 'next/cache'
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query'
-import { getHomeContent, getHomeRecipes, getRecipes, getSiteSettings } from '@small-bites/cms-data'
+import { getHomeContent, getRecipes, getSiteSettings } from '@small-bites/cms-data'
 import { HeroBanner } from '@small-bites/ui/content/hero-banner'
 import { PageContent } from '@small-bites/ui/layout/page-content'
 import { PersonalizedRecipeContainer } from '@/app/_components/personalized-recipe-container'
@@ -26,9 +26,8 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function Home() {
   cacheLife('max')
   const queryClient = createQueryClient()
-  const [homeCopy, recipes, settingsCopy] = await Promise.all([
+  const [homeCopy, settingsCopy] = await Promise.all([
     getHomeContent(),
-    getHomeRecipes(),
     getSiteSettings(),
     queryClient.infiniteQuery(recipeListOptions(defaultRecipeFilters, getRecipes)),
   ])
@@ -43,7 +42,7 @@ export default async function Home() {
     >
       <HeroBanner {...homeCopy.hero} />
       <RecipeSearchContainer copy={homeCopy.search} />
-      <PersonalizedRecipeContainer copy={homeCopy.recommendations} recipes={recipes} />
+      <PersonalizedRecipeContainer copy={homeCopy.recommendations} />
       <HydrationBoundary state={dehydrate(queryClient)}>
         <RecipeBrowser copy={homeCopy} />
       </HydrationBoundary>

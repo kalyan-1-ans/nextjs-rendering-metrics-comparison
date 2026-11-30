@@ -1,14 +1,26 @@
+'use client'
+
 import Link from 'next/link'
 import { RecipeTeaser } from '@small-bites/ui/content/recipe-teaser'
-import type { HomeRecipe } from '@small-bites/cms-data'
+import { RecipeTeaserSkeleton } from '@small-bites/ui/feedback/recipe-teaser-skeleton'
 import type { HomePage } from '@small-bites/cms-types'
+import { useRecipeRecommendationQuery } from '@/state/recipe'
 
 type RecipeRecommendationProps = {
   copy: Pick<HomePage['recommendations'], 'resultHeading' | 'readRecipeLabel'>
-  recipe: HomeRecipe
 }
 
-export function RecipeRecommendation({ copy, recipe }: RecipeRecommendationProps) {
+export function RecipeRecommendation({ copy }: RecipeRecommendationProps) {
+  const { data: recipe, isRefetching } = useRecipeRecommendationQuery()
+
+  if (isRefetching) {
+    return <RecipeTeaserSkeleton />
+  }
+
+  if (!recipe) {
+    return null
+  }
+
   return (
     <RecipeTeaser
       eyebrow={copy.resultHeading}

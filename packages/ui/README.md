@@ -439,12 +439,12 @@ their existing sizing behavior remains component-owned.
   `linkComponent={Link}`. The header forwards the logo and navigation links'
   `href`, children, styles, and accessibility props to that component. The default
   is a native anchor; the skip link always remains a native anchor.
-  It shows a combined Log in / Sign up link by default, using `loginHref`
-  (default `/login`). Set `isLoggedIn` to true and supply `account` with the
-  `AccountMenu` props to replace that link with the account menu. TypeScript requires
-  `account` in the logged-in state. `SiteLayout` accepts and forwards the same
-  `isLoggedIn`, `account`, and `loginHref` props, independently of CMS site content.
-  The login and signup routes and authentication behavior are app-owned.
+  The optional `account` slot accepts a React node and is forwarded by
+  `SiteLayout`. Use it to render app-owned account controls in the header.
+  The default `SiteHeaderAccount` shows a Log in / Sign up link to `/login`, a
+  skeleton when `isLoadingAuth` is true, or an account menu when `initial` and
+  `onSignOut` are supplied. Apps can also compose `SiteHeaderAccount` within
+  their account slot to reuse these states.
   Below 640px, navigation takes a full-width row beneath the brand, with 16px
   gaps and the account control aligned to the right. On larger screens, gaps
   increase to 24px and navigation sits alongside the brand when space allows.
@@ -452,12 +452,7 @@ their existing sizing behavior remains component-owned.
   ```tsx
   <SiteHeader
     links={links}
-    isLoggedIn
-    account={{
-      initial: 'K',
-      'aria-label': 'Account menu for Kalyan',
-      onSignOut: handleSignOut,
-    }}
+    account={<SiteHeaderAccount initial="K" onSignOut={handleSignOut} />}
   />
   ```
 

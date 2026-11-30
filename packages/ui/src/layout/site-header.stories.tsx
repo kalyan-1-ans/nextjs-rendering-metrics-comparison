@@ -11,7 +11,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Combines the site logo, optional badge, main navigation, and a keyboard skip link. Shows a skeleton while isLoadingAuth is true, Log in / Sign up by default, or the account menu when initial and onSignOut are provided. isLoggedIn is retained as an informational auth prop. Below 640px, navigation takes its own full-width row with compact gaps and the account control aligned to the right. On larger screens it sits beside the logo when space allows; currentHref marks the active destination.',
+          'Combines the site logo, optional badge, main navigation, and a keyboard skip link. Use the account slot for app-owned account controls. The built-in control shows a skeleton while isLoadingAuth is true, Log in / Sign up by default, or the account menu when initial and onSignOut are provided. isLoggedIn is retained as an informational auth prop. Below 640px, navigation takes its own full-width row with compact gaps and the account control aligned to the right. On larger screens it sits beside the logo when space allows. currentHref marks the active destination.',
       },
     },
     layout: 'fullscreen',

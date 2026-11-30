@@ -4,7 +4,9 @@ import 'server-only'
 import type { ReactNode } from 'react'
 import { cacheLife } from 'next/cache'
 import { getSiteSettings } from '@small-bites/cms-data'
-import { AuthenticatedSiteLayout } from './_components/authenticated-site-layout'
+import { SiteLayout } from '@small-bites/ui/layout/site-layout'
+import { ActiveLink } from '@/components/active-link'
+import { SiteAccount } from './_components/site-account'
 import { Providers } from '../providers'
 
 export default async function SiteLayoutGroup({ children }: { children: ReactNode }) {
@@ -13,16 +15,18 @@ export default async function SiteLayoutGroup({ children }: { children: ReactNod
 
   return (
     <Providers>
-      <AuthenticatedSiteLayout
+      <SiteLayout
         site={{
           branding: settings.branding,
           navigation: settings.navigation,
           footer: settings.footer,
         }}
         badge="ISR - App Router"
+        linkComponent={ActiveLink}
+        account={<SiteAccount />}
       >
         {children}
-      </AuthenticatedSiteLayout>
+      </SiteLayout>
     </Providers>
   )
 }

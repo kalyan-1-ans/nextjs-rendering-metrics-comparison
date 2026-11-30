@@ -1,29 +1,26 @@
-import type { ComponentProps, ComponentType } from 'react'
+import type { ComponentProps, ReactNode } from 'react'
 import { SiteLogo } from '../brand/site-logo'
 import { SkipLink } from '../accessibility/skip-link'
 import { ContentContainerBase as ContentContainer } from '../lib/content-container-base'
-import { Skeleton } from '../feedback/skeleton'
-import { AccountMenu } from '../navigation/account-menu'
-import { TextLink } from '../navigation/text-link'
+import { SiteHeaderAccount, type SiteHeaderAccountProps } from './site-header-account'
 
 export interface NavigationItem {
   label: string
   href: string
 }
-export type SiteHeaderAuthProps = {
-  isLoggedIn?: boolean
-  isLoadingAuth?: boolean
-  initial?: string
-  onSignOut?: () => void
-}
+export type SiteHeaderAuthProps = Pick<
+  SiteHeaderAccountProps,
+  'isLoadingAuth' | 'initial' | 'onSignOut'
+> & { isLoggedIn?: boolean }
 
 export type SiteHeaderProps = Omit<ComponentProps<'header'>, 'className'> &
   SiteHeaderAuthProps & {
     links: readonly NavigationItem[]
     currentHref?: string
-    linkComponent?: 'a' | ComponentType<ComponentProps<'a'> & { href: string }>
+    linkComponent?: SiteHeaderAccountProps['linkComponent']
     siteName?: string
     badge?: string
+    account?: ReactNode
   }
 
 export function SiteHeader({
@@ -32,6 +29,7 @@ export function SiteHeader({
   linkComponent: Link = 'a',
   siteName,
   badge,
+  account,
   isLoggedIn,
   initial,
   onSignOut,
@@ -69,23 +67,14 @@ export function SiteHeader({
               </li>
             ))}
             <li className="ml-auto sm:ml-0">
-              {isLoadingAuth ? (
-                <output
-                  className="inline-flex w-24 items-center"
-                  aria-label="Checking sign-in status"
-                >
-                  <Skeleton variant="text" width="half" />
-                </output>
-              ) : initial !== undefined && onSignOut ? (
-                <AccountMenu initial={initial} aria-label="Account menu" onSignOut={onSignOut} />
-              ) : (
-                <TextLink
-                  href="/login"
+              {account ?? (
+                <SiteHeaderAccount
+                  currentHref={currentHref}
                   linkComponent={Link}
-                  aria-current={currentHref === '/login' ? 'page' : undefined}
-                >
-                  Log in / Sign up
-                </TextLink>
+                  isLoadingAuth={isLoadingAuth}
+                  initial={initial}
+                  onSignOut={onSignOut}
+                />
               )}
             </li>
           </ul>

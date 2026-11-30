@@ -1,4 +1,5 @@
 import { createCMSClient } from './client'
+import type { RecipePreferences } from '@small-bites/cms-types'
 import type { HomeRecipe } from './home'
 
 export type RecipeSort = 'newest' | 'oldest' | 'quickest' | 'title'
@@ -57,3 +58,39 @@ export async function getRecipes({
 }
 
 export type RecipeQueryResult = Awaited<ReturnType<typeof getRecipes>>
+
+export async function getRecipeRecommendation(
+  preferences: RecipePreferences,
+): Promise<HomeRecipe | null> {
+  const cms = createCMSClient()
+  const tags = [
+    ...(preferences.dietStyle === 'any' ? [] : [preferences.dietStyle]),
+    ...preferences.freeFrom,
+  ]
+  const result = await cms.find({
+    collection: 'recipes',
+    depth: 0,
+    draft: false,
+    pagination: false,
+    where: {
+      _status: { equals: 'published' },
+      ...(tags.length
+        ? { and: tags.map((tag) => ({ dietaryTags: { in: [tag] } })) }
+        : {}),
+    },
+    select: {
+      id: true,
+      title: true,
+      slug: true,
+      summary: true,
+      recommendationSummary: true,
+      mealType: true,
+      dietaryTags: true,
+      cookingMinutes: true,
+      publishedAt: true,
+    } satisfies Record<keyof HomeRecipe, true>,
+  })
+
+  const recipes = result.docs
+  return recipes.length ? recipes[Math.floor(Math.random() * recipes.length)] : null
+}

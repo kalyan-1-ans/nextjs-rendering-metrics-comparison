@@ -79,6 +79,11 @@ It accepts typed server-side options; HTTP consumers validate untrusted query
 parameters at their app boundary. The ISR app exposes it through
 [`GET /api/recipes`](../../apps/isr/README.md#recipe-api).
 
+`getRecipeRecommendation(preferences)` returns one random published recipe
+matching the requested diet style and every selected free-from tag, or `null`
+when none match. It builds an AND query in Payload so the CMS returns only
+eligible recipe previews; it does not load the homepage recipe list.
+
 ## Router integration
 
 Shared code is Node.js TypeScript with no Next.js imports, `server-only` marker,

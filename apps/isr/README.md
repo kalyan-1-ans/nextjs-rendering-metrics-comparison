@@ -55,12 +55,14 @@ only in development.
 
 - `api.ts` exposes `recipeApi.getRecipes()`, which calls the same-origin BFF
   `/api/recipes` using native `fetch`, forwards the query's abort signal, and throws
-  on unsuccessful responses. CMS URLs and clients stay on the server.
+  on unsuccessful responses. It also exposes `recipeApi.getRecommendation(userId)`.
+  CMS URLs and clients stay on the server.
 - `types.ts` reuses the API's existing TypeScript contract and defines list parameters.
 - `options.ts` shares `recipeKeys`, the page size, and infinite query options
   between the server prefetch and browser hook. The server uses `getRecipes()`
   directly; browser requests use the same-origin API.
-- `queries.ts` exports `useRecipeSearchQuery(q)` and `useRecipesQuery()`.
+- `queries.ts` exports `useRecipeSearchQuery(q)`, `useRecipesQuery()`, and
+  `useRecipeRecommendationQuery()`, which reads the current user ID from Jotai.
   `index.ts` exposes the resource's public API.
   The search hook returns memoized `suggestions` with titles, recipe links, and
   meal/cooking-time metadata alongside the query result.
@@ -91,8 +93,9 @@ filter and sort combination has a separate query cache entry. Hydrated data keep
 the five-minute freshness period, measured from the server fetch, and can
 refresh in the background once stale. Server rendering treats the snapshot as
 static so React Query does not read the current time while Next.js prerenders
-Client Components. The homepage
-recommendations continue to use the server-provided recipe array.
+Client Components. The recommendation query uses the current account or guest ID
+in its cache key. Saving changed preferences invalidates it so the recommendation
+is fetched again using the updated backend preferences.
 
 ## Run locally
 
@@ -225,8 +228,9 @@ session is read inside shared page caches. Public content routes remain public.
 Read `auth()` at request time when adding authenticated features, and authorize
 each protected server mutation.
 
-The cached `SiteLayoutGroup` composes a client `AuthenticatedSiteLayout` with
-`SessionProvider`. Its initial public shell shows the login link, then the
+The cached `SiteLayoutGroup` renders `SiteLayout` on the server and supplies the
+client `SiteAccount` through the header's `account` slot. `Providers` supplies
+`SessionProvider`. The initial public shell shows the login link, then the
 session endpoint supplies each visitor's account state after hydration.
 Authenticated visitors see their initial and an account menu named for them;
 Sign out clears the session and returns to the homepage. Successful login/signup
@@ -356,6 +360,23 @@ server-side and return HTTP 500 with `{ "error": "Unable to fetch recipes." }`.
 All endpoint responses use `Cache-Control: no-store`; SDK requests retain their
 existing `cache: 'no-store'` and 15-second timeout. This endpoint adds no
 persistent cache and does not change page ISR or publication revalidation.
+
+### Recipe recommendations and saves
+
+`GET /api/recipes/recommendation?userId={id}` returns `{ recipe }` with one
+random published recipe matching the user's saved diet and free-from preferences.
+Missing preferences or the default `any` selection returns a random published
+recipe from the full catalog. If no published recipe matches, `recipe` is `null`.
+Authenticated account IDs must match the current session; guest IDs must be UUIDs.
+
+`GET /api/recipes/most-saved` returns `{ recipes }` with up to five published
+recipes ordered by distinct save count, each with a `savedCount`. It returns an
+empty array before any recipes have been saved. `PUT /api/recipes/saves` with
+`{ "recipeId": 123 }` records a save for the signed-in account or guest UUID in
+the `x-user-id` header. `DELETE /api/recipes/saves` with the same body removes
+that save. Repeated saves by the same owner are idempotent. Account identity is
+derived from the session; the header is used only for guest UUIDs. All of these
+endpoints return `Cache-Control: no-store`.
 
 ## Cache the rendered page
 

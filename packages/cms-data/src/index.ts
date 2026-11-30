@@ -12,6 +12,7 @@ export { getLoginContent } from './login'
 export { getSignupContent } from './signup'
 export { getSiteSettings } from './site-settings'
 export {
+  getRecipeRecommendation,
   getRecipes,
   type RecipeQueryOptions,
   type RecipeQueryResult,

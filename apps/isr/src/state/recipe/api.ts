@@ -1,4 +1,5 @@
 import type { RecipeQueryOptions, RecipeQueryResult } from './types'
+import type { HomeRecipe } from '@small-bites/cms-data'
 
 async function getRecipes(
   params: RecipeQueryOptions,
@@ -19,4 +20,15 @@ async function getRecipes(
   return response.json()
 }
 
-export const recipeApi = { getRecipes }
+async function getRecommendation(userId: string, signal: AbortSignal): Promise<HomeRecipe | null> {
+  const searchParams = new URLSearchParams({ userId })
+  const response = await fetch(`/api/recipes/recommendation?${searchParams}`, { signal })
+  if (!response.ok) {
+    throw new Error('Unable to fetch a recipe recommendation.')
+  }
+
+  const result: { recipe: HomeRecipe | null } = await response.json()
+  return result.recipe
+}
+
+export const recipeApi = { getRecipes, getRecommendation }

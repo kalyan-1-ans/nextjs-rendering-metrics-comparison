@@ -14,11 +14,11 @@ export type SiteLayoutData = {
 }
 
 export type SiteLayoutProps = Omit<ComponentProps<'div'>, 'className'> &
-  SiteHeaderAuthProps &
-  {
+  SiteHeaderAuthProps & {
     badge?: string
     currentHref?: string
     linkComponent?: SiteHeaderProps['linkComponent']
+    account?: SiteHeaderProps['account']
     site: SiteLayoutData
     children: ReactNode
   }
@@ -29,6 +29,7 @@ export function SiteLayout(props: SiteLayoutProps) {
     currentHref,
     badge,
     linkComponent,
+    account,
     children,
     isLoggedIn,
     isLoadingAuth,
@@ -44,6 +45,7 @@ export function SiteLayout(props: SiteLayoutProps) {
         badge={badge}
         siteName={site.branding.siteName}
         linkComponent={linkComponent}
+        account={account}
         isLoggedIn={isLoggedIn}
         initial={initial}
         onSignOut={onSignOut}
