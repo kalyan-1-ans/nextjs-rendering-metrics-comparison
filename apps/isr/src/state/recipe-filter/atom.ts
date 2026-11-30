@@ -12,3 +12,7 @@ export const defaultRecipeFilters: RecipeFilterState = {
 }
 
 export const recipeFilterAtom = atom<RecipeFilterState>(defaultRecipeFilters)
+
+if (process.env.NODE_ENV === 'development') {
+  recipeFilterAtom.debugLabel = 'recipeFilterAtom'
+}

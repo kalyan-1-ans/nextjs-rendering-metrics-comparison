@@ -2,6 +2,7 @@ import type { NextConfig } from 'next'
 import { fileURLToPath } from 'node:url'
 
 const nextConfig: NextConfig = {
+  devIndicators: false,
   cacheComponents: true,
   partialPrefetching: true,
   experimental: {

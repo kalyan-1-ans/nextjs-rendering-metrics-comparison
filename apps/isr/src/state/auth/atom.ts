@@ -44,3 +44,10 @@ export const userIdAtom = atom((get) => {
 
   return undefined
 })
+
+if (process.env.NODE_ENV === 'development') {
+  guestUserIdAtom.debugLabel = 'guestUserIdAtom'
+  authSessionAtom.debugLabel = 'authSessionAtom'
+  authStateAtom.debugLabel = 'authStateAtom'
+  userIdAtom.debugLabel = 'userIdAtom'
+}
