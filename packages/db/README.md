@@ -112,15 +112,6 @@ IDs reference `User`; deleting an account cascades to its preferences. Database
 enums restrict diet styles and free-from values, mapped to the strings above by
 the package. Timestamps are maintained through Prisma.
 
-### Recipe saves
-
-`recipeSaveService.save(owner, recipeId)` records a recipe save once per account
-or guest UUID; `remove(owner, recipeId)` removes it, and `mostSaved(recipeIds, limit)`
-returns published recipe IDs ordered by save count. `RecipeSave` stores Payload's numeric recipe ID
-without a cross-database foreign key. Account saves cascade when an account is
-deleted; guest saves are keyed by UUID. The `20261130020000_create_recipe_saves`
-migration must be applied with the package's normal `db:migrate` release step.
-
 These methods accept trusted, typed server inputs. Future HTTP handlers/actions
 must validate untrusted preference input and derive an account's ID from the
 authenticated session rather than accepting a browser-supplied account ID.
@@ -136,3 +127,7 @@ and authenticated account ID share that account's preferences.
 The ISR app provides browser guest identity, autosave, HTTP endpoints, and
 preference UI integration through TanStack Query. Other app integrations remain
 deferred; no changes to the SSR or Pages Router scaffolds are required yet.
+
+The `20261201000000_remove_recipe_saves` migration removes the unused `RecipeSave`
+table and any recipe bookmarks it contains. Apply it through the normal
+`db:migrate` release step; existing migration history is preserved.

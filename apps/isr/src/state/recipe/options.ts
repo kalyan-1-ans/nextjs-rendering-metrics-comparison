@@ -9,6 +9,7 @@ export const recipeKeys = {
   all: ['recipes'] as const,
   search: (params: Required<RecipeQueryOptions>) => [...recipeKeys.all, 'search', params] as const,
   list: (filters: RecipeFilterState) => [...recipeKeys.all, 'list', filters] as const,
+  quickest: () => [...recipeKeys.all, 'quickest'] as const,
   recommendation: (userId: string) => [...recipeKeys.all, 'recommendation', userId] as const,
 }
 

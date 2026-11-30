@@ -61,7 +61,8 @@ only in development.
 - `options.ts` shares `recipeKeys`, the page size, and infinite query options
   between the server prefetch and browser hook. The server uses `getRecipes()`
   directly; browser requests use the same-origin API.
-- `queries.ts` exports `useRecipeSearchQuery(q)`, `useRecipesQuery()`, and
+- `queries.ts` exports `useRecipeSearchQuery(q)`, `useRecipesQuery()`,
+  `useQuickestRecipesQuery()`, and
   `useRecipeRecommendationQuery()`, which reads the current user ID from Jotai.
   `index.ts` exposes the resource's public API.
   The search hook returns memoized `suggestions` with titles, recipe links, and
@@ -96,6 +97,19 @@ static so React Query does not read the current time while Next.js prerenders
 Client Components. The recommendation query uses the current account or guest ID
 in its cache key. Saving changed preferences invalidates it so the recommendation
 is fetched again using the updated backend preferences.
+
+Between personalized recommendations and the recipe list, `QuickestRecipes`
+loads the five quickest published recipes through
+`/api/recipes?mealType=all&sort=quickest&page=1&limit=5`. Its separate React Query
+cache entry is independent of list filters and sorting. The heading reuses the
+CMS's `sorting.quickestLabel`; link and loading/empty/error messages come from
+`recipeListing`. The shared `RecipeCarousel` shows one card below 640px, two from
+640px, and three from 1024px, with previous/next controls and swipe/keyboard
+navigation. Recipe links use the CMS summaries and cooking times.
+The browser starts the suspense query after hydration. A Suspense boundary covers
+both the heading and cards, with `RecipeCarouselSkeleton` and an accessible loading
+status as the fallback. A local error boundary displays the CMS error message if
+the request fails after retries.
 
 ## Run locally
 
@@ -243,7 +257,7 @@ session data stays in the client provider.
 The `(site)` layout reads `site-settings` through `getSiteSettings()` for the shared shell.
 Pages also read settings for metadata and timestamp labels where needed.
 The homepage reads `home-page` through `getHomeContent()` and
-all published recipes through `getHomeRecipes()` from
+the first five recipes for the default filters through `getRecipes()` from
 `@small-bites/cms-data`. The package's `createCMSClient()` creates the
 official `@payloadcms/sdk` REST client, typed with the generated `Config` in
 `@small-bites/cms-types/generated`. Drafts are excluded, and each request has a
@@ -259,8 +273,13 @@ Payload or connect to its database.
 - Page title and description are also derived from the CMS.
 
 Published recipes render at `/recipes/{slug}` with their introduction,
-recommendation, ingredients, steps, optional tip, and one related recipe. Comments
-and serving-size controls are not part of this page.
+recommendation, ingredients, steps, optional tip, and a personalized recipe
+recommendation loaded by the shared client `RecipeRecommendation` component.
+The client `RecipeIngredients` component offers 2, 4, and 6 servings, plus the
+recipe's base servings when different, and defaults to that base amount. Changing
+servings scales numeric ingredient quantities locally; ingredients without a
+quantity keep their authored text. Labels come from the `recipe-page.servings`
+CMS copy. Comments are not part of this page.
 The ten newest published recipe routes are prerendered during the build; other
 published recipe routes render on first request and then use the ISR cache.
 
@@ -361,7 +380,7 @@ All endpoint responses use `Cache-Control: no-store`; SDK requests retain their
 existing `cache: 'no-store'` and 15-second timeout. This endpoint adds no
 persistent cache and does not change page ISR or publication revalidation.
 
-### Recipe recommendations and saves
+### Recipe recommendations
 
 `GET /api/recipes/recommendation?userId={id}` returns `{ recipe }` with one
 random published recipe matching the user's saved diet and free-from preferences.
@@ -369,14 +388,7 @@ Missing preferences or the default `any` selection returns a random published
 recipe from the full catalog. If no published recipe matches, `recipe` is `null`.
 Authenticated account IDs must match the current session; guest IDs must be UUIDs.
 
-`GET /api/recipes/most-saved` returns `{ recipes }` with up to five published
-recipes ordered by distinct save count, each with a `savedCount`. It returns an
-empty array before any recipes have been saved. `PUT /api/recipes/saves` with
-`{ "recipeId": 123 }` records a save for the signed-in account or guest UUID in
-the `x-user-id` header. `DELETE /api/recipes/saves` with the same body removes
-that save. Repeated saves by the same owner are idempotent. Account identity is
-derived from the session; the header is used only for guest UUIDs. All of these
-endpoints return `Cache-Control: no-store`.
+Responses use `Cache-Control: no-store`.
 
 ## Cache the rendered page
 

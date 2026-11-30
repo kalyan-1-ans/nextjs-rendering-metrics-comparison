@@ -19,8 +19,8 @@ const [settings, home] = await Promise.all([getSiteSettings(), getHomeContent()]
 - `getHomeContent()`, `getAboutContent()`, `getContactContent()`,
   `getLoginContent()`, and `getSignupContent()` return their
   published page Global directly, without site settings.
-- `getRecipeContent(slug)` returns the recipe-page copy, matching recipe, and
-  recommendation, without site settings.
+- `getRecipeContent(slug)` returns the recipe-page copy and matching recipe,
+  without site settings or a recommendation.
 - All content queries use uncached requests with relationship depth set to zero.
   Consumers fetch site settings alongside page content in parallel when needed.
 - `CMSClient` exports the shared client type for additional content queries.

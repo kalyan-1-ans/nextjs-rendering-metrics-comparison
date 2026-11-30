@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: RecipeRouteProps): Promise<Me
 export default async function RecipePage({ params }: RecipeRouteProps) {
   cacheLife('max')
   const { slug } = await params
-  const [settings, { recipePage, recipe, recommendation }] = await Promise.all([
+  const [settings, { recipePage, recipe }] = await Promise.all([
     getSiteSettings(),
     getRecipeContent(slug),
   ])
@@ -42,7 +42,6 @@ export default async function RecipePage({ params }: RecipeRouteProps) {
   return (
     <RecipeDetail
       recipe={recipe}
-      recommendation={recommendation}
       copy={recipePage}
       timestampLabels={settings.timestamps}
       serverRenderedAt={serverRenderedAt}

@@ -15,6 +15,7 @@ const meta = {
     options,
     value: 'any',
     name: 'diet-style',
+    size: 'lg',
   },
   argTypes: {
     options: { control: 'object' },
@@ -22,6 +23,13 @@ const meta = {
     name: { control: 'text' },
     layout: { control: 'select', options: ['stacked', 'inline'] },
     variant: { control: 'select', options: ['default', 'button'] },
+    size: {
+      control: 'select',
+      options: ['sm', 'lg'],
+      description:
+        'Small options are 36px tall. Large options keep the standard variant dimensions.',
+      table: { defaultValue: { summary: 'lg' } },
+    },
     optionWidth: {
       control: 'object',
       description:
@@ -35,7 +43,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A mutually exclusive choice made from labeled options. The default appearance uses bordered rectangles with a circular indicator; the button variant uses pills. Both use the cream input surface when unselected and size to their content by default. Set optionWidth to "full" to fill each row, or use { base: "full", sm: "content" } for full width below 640px and content width above. Inline layouts wrap as needed. Supports controlled value/onValueChange and uncontrolled defaultValue. Use FormField for visible legends and shared validation.',
+          'A mutually exclusive choice made from labeled options. The default appearance uses bordered rectangles with a circular indicator; the button variant uses pills. Use size="sm" for compact 36px options or size="lg" (default) for 56px rectangles and 44px pills. Size adjusts padding, text, and indicators independently of layout and width. Both use the cream input surface when unselected and size to their content by default. Set optionWidth to "full" to fill each row, or use { base: "full", sm: "content" } for full width below 640px and content width above. Inline layouts wrap as needed. Supports controlled value/onValueChange and uncontrolled defaultValue. Use FormField for visible legends and shared validation.',
       },
     },
     controls: {
@@ -45,6 +53,7 @@ const meta = {
         'name',
         'layout',
         'variant',
+        'size',
         'optionWidth',
         'disabled',
         'required',
@@ -90,6 +99,8 @@ const variantGallery: Story = {
 }
 
 export const Disabled: Story = { ...variantGallery, args: { disabled: true } }
+
+export const Small: Story = { ...variantGallery, args: { size: 'sm' } }
 
 export const Mobile: Story = {
   ...variantGallery,

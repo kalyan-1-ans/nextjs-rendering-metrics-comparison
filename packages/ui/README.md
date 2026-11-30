@@ -97,7 +97,7 @@ Source folders, public import paths, and Storybook use functional categories:
 | Forms and Input | `forms/`         | `Button`, `IconButton`, `ToggleButton`, `Form`, `FormRow`, `FormField`, `Label`, `TextInput`, `TextArea`, `RecipeSearch`, `Select`, `RadioGroup`, `Checkbox` |
 | Content         | `content/`       | `Card`, `Divider`, `HeroBanner`, `PageIntroduction`, `ContentSection`, `Callout`, `RecipeTeaser`, `RecipeCarousel`                                           |
 | Data display    | `data-display/`  | `Tag`, `PageTimestamps`                                                                                                                                      |
-| Feedback        | `feedback/`      | `Spinner`, `StatusMessage`, `Skeleton`, `RecipeTeaserSkeleton`, `SelectionFormSkeleton`                                                                      |
+| Feedback        | `feedback/`      | `Spinner`, `StatusMessage`, `Skeleton`, `RecipeTeaserSkeleton`, `RecipeCarouselSkeleton`, `SelectionFormSkeleton`                                            |
 | Accessibility   | `accessibility/` | `SkipLink`, `VisuallyHidden`                                                                                                                                 |
 | Layout          | `layout/`        | `ContentContainer`, `SiteHeader`, `SiteFooter`, `SiteLayout`, `PageContent`, `CenteredPageContent`, `Stack`                                                  |
 
@@ -222,6 +222,12 @@ dedicated ARIA Controls.
   </RecipeCarousel>
   ```
 
+- `RecipeCarouselSkeleton` provides heading, card, and circular-control
+  placeholders for a loading carousel. It matches `RecipeCarousel`: one card
+  below 640px, two from 640px, and three from 1024px, with controls below the cards
+  on smaller screens and beside them on desktop. It is decorative and has no
+  interactive controls; supply accessible loading text alongside it. Import it
+  from `feedback/recipe-carousel-skeleton`.
 - `RecipeTeaserSkeleton` shows one decorative recipe teaser placeholder beneath
   a top divider. It fills the available width, keeps its vertical layout
   on smaller screens, and respects reduced-motion preferences. Supply accessible
@@ -343,7 +349,10 @@ dedicated ARIA Controls.
   `{ value, label, disabled? }` objects; it renders each option with its label.
   Use `variant="default"` for bordered rectangular options with circular
   indicators and a green selected state, or `variant="button"` for compact
-  selectable pills. Both variants default to `optionWidth="content"` on every
+  selectable pills. Set `size="sm"` for compact 36px options with smaller text,
+  padding, and circular indicators. The default `size="lg"` preserves 56px
+  rectangles and 44px pills. Size is independent of appearance, layout, and width.
+  Both variants default to `optionWidth="content"` on every
   screen. Set `optionWidth="full"` to fill each row, or
   `optionWidth={{ base: 'full', sm: 'content' }}` for full width below 640px and
   content width on larger screens. Width is independent of variant and layout.
@@ -450,10 +459,7 @@ their existing sizing behavior remains component-owned.
   increase to 24px and navigation sits alongside the brand when space allows.
 
   ```tsx
-  <SiteHeader
-    links={links}
-    account={<SiteHeaderAccount initial="K" onSignOut={handleSignOut} />}
-  />
+  <SiteHeader links={links} account={<SiteHeaderAccount initial="K" onSignOut={handleSignOut} />} />
   ```
 
 - `SiteFooter`: required `tagline` and `copyright` content; optional footer

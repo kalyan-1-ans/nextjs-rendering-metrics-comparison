@@ -42,9 +42,7 @@ export function PersonalizedRecipeContainer({ copy }: PersonalizedRecipeContaine
             <Suspense fallback={preferencesFormSkeleton}>
               <RecipePersonalizedForm copy={copy} />
             </Suspense>
-            <Suspense fallback={<RecipeTeaserSkeleton />}>
-              <RecipeRecommendation copy={copy} />
-            </Suspense>
+            <RecipeRecommendation copy={copy} />
           </>
         ) : (
           <PreferencesLoading />

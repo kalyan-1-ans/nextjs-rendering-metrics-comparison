@@ -10,6 +10,7 @@ import { PageContent } from '@small-bites/ui/layout/page-content'
 import { PersonalizedRecipeContainer } from '@/app/_components/personalized-recipe-container'
 import { RecipeBrowser } from '@/app/_components/recipe-browser'
 import { RecipeSearchContainer } from '@/app/_components/recipe-search-container'
+import { QuickestRecipes } from '@/app/_components/quickest-recipes'
 import { createQueryClient } from '@/state/query-client'
 import { defaultRecipeFilters } from '@/state/recipe-filter'
 import { recipeListOptions } from '@/state/recipe/options'
@@ -43,6 +44,7 @@ export default async function Home() {
       <HeroBanner {...homeCopy.hero} />
       <RecipeSearchContainer copy={homeCopy.search} />
       <PersonalizedRecipeContainer copy={homeCopy.recommendations} />
+      <QuickestRecipes heading={homeCopy.sorting.quickestLabel} copy={homeCopy.recipeListing} />
       <HydrationBoundary state={dehydrate(queryClient)}>
         <RecipeBrowser copy={homeCopy} />
       </HydrationBoundary>

@@ -45,6 +45,14 @@ export function useRecipesQuery() {
   return { ...query, recipes, totalDocs }
 }
 
+export function useQuickestRecipesQuery() {
+  return useSuspenseQuery({
+    queryKey: recipeKeys.quickest(),
+    queryFn: ({ signal }) =>
+      recipeApi.getRecipes({ mealType: 'all', sort: 'quickest', page: 1, limit: 5 }, signal),
+  })
+}
+
 export function useRecipeRecommendationQuery() {
   const userId = useAtomValue(userIdAtom)
 

@@ -1,7 +1,6 @@
 export { createCMSClient, type CMSClient } from './client'
 export {
   getHomeContent,
-  getHomeRecipes,
   getLatestRecipeSlugs,
   getRecipeContent,
   type HomeRecipe,

@@ -20,12 +20,20 @@ const radioVariants = cva('', {
   variants: {
     variant: {
       default:
-        'group/radio-group-item inline-flex min-h-14 min-w-0 cursor-pointer items-center gap-4 rounded-xs border border-muted-foreground bg-input-background px-5 py-3 text-left text-body text-foreground transition-colors outline-none select-none enabled:hover:bg-muted focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background data-disabled:cursor-not-allowed data-disabled:opacity-50 data-checked:border-primary data-checked:bg-primary data-checked:text-primary-foreground data-checked:enabled:hover:bg-primary aria-invalid:border-destructive data-invalid:border-destructive data-checked:aria-invalid:border-destructive data-checked:data-invalid:border-destructive',
+        'group/radio-group-item inline-flex min-w-0 cursor-pointer items-center rounded-xs border border-muted-foreground bg-input-background text-left text-foreground transition-colors outline-none select-none enabled:hover:bg-muted focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background data-disabled:cursor-not-allowed data-disabled:opacity-50 data-checked:border-primary data-checked:bg-primary data-checked:text-primary-foreground data-checked:enabled:hover:bg-primary aria-invalid:border-destructive data-invalid:border-destructive data-checked:aria-invalid:border-destructive data-checked:data-invalid:border-destructive',
       button:
-        'inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-center justify-self-start rounded-full border border-border bg-input-background px-5 py-2 text-sm font-medium whitespace-nowrap text-foreground transition-colors outline-none select-none hover:bg-muted focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background data-disabled:cursor-not-allowed data-disabled:opacity-50 data-checked:border-primary data-checked:aria-invalid:border-destructive data-checked:data-invalid:border-destructive data-checked:bg-primary data-checked:text-primary-foreground aria-invalid:border-destructive data-invalid:border-destructive',
+        'inline-flex shrink-0 cursor-pointer items-center justify-center justify-self-start rounded-full border border-border bg-input-background font-medium whitespace-nowrap text-foreground transition-colors outline-none select-none hover:bg-muted focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background data-disabled:cursor-not-allowed data-disabled:opacity-50 data-checked:border-primary data-checked:aria-invalid:border-destructive data-checked:data-invalid:border-destructive data-checked:bg-primary data-checked:text-primary-foreground aria-invalid:border-destructive data-invalid:border-destructive',
+    },
+    size: {
+      sm: 'min-h-9 gap-2 px-3 py-1.5 text-sm',
+      lg: 'px-5',
     },
   },
-  defaultVariants: { variant: 'default' },
+  compoundVariants: [
+    { variant: 'default', size: 'lg', className: 'min-h-14 gap-4 py-3 text-body' },
+    { variant: 'button', size: 'lg', className: 'min-h-11 py-2 text-sm' },
+  ],
+  defaultVariants: { variant: 'default', size: 'lg' },
 })
 
 const optionWidthVariants = cva('', {
@@ -56,6 +64,7 @@ function RadioGroup<Value = string>({
   options,
   layout = 'stacked',
   variant = 'default',
+  size = 'lg',
   optionWidth = 'content',
   ...props
 }: RadioGroupProps<Value>) {
@@ -75,7 +84,8 @@ function RadioGroup<Value = string>({
           key={String(value)}
           data-slot="radio-group-item"
           data-variant={variant}
-          className={radioVariants({ variant, className: optionWidthClassName })}
+          data-size={size}
+          className={radioVariants({ variant, size, className: optionWidthClassName })}
           value={value}
           disabled={disabled}
         >
@@ -85,11 +95,11 @@ function RadioGroup<Value = string>({
             <>
               <span
                 aria-hidden="true"
-                className="flex size-5.5 shrink-0 items-center justify-center rounded-full border-2 border-muted-foreground group-data-checked/radio-group-item:border-primary-foreground"
+                className={`flex shrink-0 items-center justify-center rounded-full border-2 border-muted-foreground group-data-checked/radio-group-item:border-primary-foreground ${size === 'sm' ? 'size-4' : 'size-5.5'}`}
               >
                 <RadioPrimitive.Indicator
                   data-slot="radio-group-indicator"
-                  className="size-2.5 rounded-full bg-current"
+                  className={`rounded-full bg-current ${size === 'sm' ? 'size-1.5' : 'size-2.5'}`}
                 />
               </span>
               {label}

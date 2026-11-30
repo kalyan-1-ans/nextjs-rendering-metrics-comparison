@@ -15,7 +15,6 @@ model User {
   createdAt    DateTime        @default(now()) @db.Timestamptz(3)
   updatedAt    DateTime        @updatedAt @db.Timestamptz(3)
   preferences  UserPreference?
-  recipeSaves  RecipeSave[]
 }
 
 enum DietStyle {
@@ -41,17 +40,4 @@ model UserPreference {
   freeFrom  FreeFrom[] @default([])
   createdAt DateTime   @default(now()) @db.Timestamptz(3)
   updatedAt DateTime   @updatedAt @db.Timestamptz(3)
-}
-
-model RecipeSave {
-  id       String   @id @default(cuid())
-  userId   String?
-  guestId  String?  @db.Uuid
-  recipeId Int
-  savedAt  DateTime @default(now()) @db.Timestamptz(3)
-  user     User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-  @@unique([userId, recipeId])
-  @@unique([guestId, recipeId])
-  @@index([recipeId])
 }
