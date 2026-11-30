@@ -12,15 +12,17 @@ export default async function SiteLayoutGroup({ children }: { children: ReactNod
   const settings = await getSiteSettings()
 
   return (
-    <AuthenticatedSiteLayout
-      site={{
-        branding: settings.branding,
-        navigation: settings.navigation,
-        footer: settings.footer,
-      }}
-      badge="ISR - App Router"
-    >
-      <Providers>{children}</Providers>
-    </AuthenticatedSiteLayout>
+    <Providers>
+      <AuthenticatedSiteLayout
+        site={{
+          branding: settings.branding,
+          navigation: settings.navigation,
+          footer: settings.footer,
+        }}
+        badge="ISR - App Router"
+      >
+        {children}
+      </AuthenticatedSiteLayout>
+    </Providers>
   )
 }

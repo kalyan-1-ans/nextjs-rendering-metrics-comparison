@@ -97,7 +97,7 @@ Source folders, public import paths, and Storybook use functional categories:
 | Forms and Input | `forms/`         | `Button`, `IconButton`, `ToggleButton`, `Form`, `FormRow`, `FormField`, `Label`, `TextInput`, `TextArea`, `RecipeSearch`, `Select`, `RadioGroup`, `Checkbox` |
 | Content         | `content/`       | `Card`, `Divider`, `HeroBanner`, `PageIntroduction`, `ContentSection`, `Callout`, `RecipeTeaser`, `RecipeCarousel`                                           |
 | Data display    | `data-display/`  | `Tag`, `PageTimestamps`                                                                                                                                      |
-| Feedback        | `feedback/`      | `Spinner`, `StatusMessage`, `Skeleton`                                                                                                                       |
+| Feedback        | `feedback/`      | `Spinner`, `StatusMessage`, `Skeleton`, `RecipeTeaserSkeleton`, `SelectionFormSkeleton`                                                                      |
 | Accessibility   | `accessibility/` | `SkipLink`, `VisuallyHidden`                                                                                                                                 |
 | Layout          | `layout/`        | `ContentContainer`, `SiteHeader`, `SiteFooter`, `SiteLayout`, `PageContent`, `CenteredPageContent`, `Stack`                                                  |
 
@@ -222,10 +222,14 @@ dedicated ARIA Controls.
   </RecipeCarousel>
   ```
 
-- `RecipeTeaserSkeleton` shows two decorative loading placeholders with a top
-  divider on each item. It fills the available width, keeps its vertical layout
+- `RecipeTeaserSkeleton` shows one decorative recipe teaser placeholder beneath
+  a top divider. It fills the available width, keeps its vertical layout
   on smaller screens, and respects reduced-motion preferences. Supply accessible
-  loading text alongside it. Import it from `content/recipe-teaser-skeleton`.
+  loading text alongside it. Import it from `feedback/recipe-teaser-skeleton`.
+- `SelectionFormSkeleton` shows an introduction and configurable option groups
+  for a loading selection form. Set each group’s option count and `pill` or
+  `rectangle` style; options wrap on smaller screens. Supply accessible loading
+  text alongside it. Import it from `feedback/selection-form-skeleton`.
 - `Button` has one fixed size and fills the available width below the `sm`
   breakpoint (640px), with natural sizing on larger screens. Its variants are
   `default` and `outline`. `IconButton` supports `default` and `ghost` and has

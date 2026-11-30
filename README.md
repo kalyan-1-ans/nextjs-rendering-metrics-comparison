@@ -104,7 +104,9 @@ and migrations for the separate PostgreSQL application database. ISR uses it for
 email/password authentication through Auth.js Credentials and JWT sessions.
 The shared client adds a one-second artificial delay before every database query,
 including authentication and account/guest food-preference reads and saves.
-Preference UI integration is deferred.
+The ISR app loads and saves account or guest recipe preferences through the
+shared database service using TanStack Query. SSR and Pages Router preference UI
+integration remains deferred.
 See the package's [database setup](packages/db/README.md#setup) and ISR's
 [authentication setup](apps/isr/README.md#authentication).
 Run `pnpm db:generate`, `pnpm db:migrate`, and `pnpm db:status` to

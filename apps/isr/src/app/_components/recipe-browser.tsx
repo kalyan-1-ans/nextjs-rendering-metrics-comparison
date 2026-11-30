@@ -5,7 +5,7 @@ import { RecipeBrowserFilter } from './recipe-browser-filter'
 import { RecipeBrowserFooter } from './recipe-browser-footer'
 import { VisuallyHidden } from '@small-bites/ui/accessibility/visually-hidden'
 import { RecipeTeaser } from '@small-bites/ui/content/recipe-teaser'
-import { RecipeTeaserSkeleton } from '@small-bites/ui/content/recipe-teaser-skeleton'
+import { RecipeTeaserSkeleton } from '@small-bites/ui/feedback/recipe-teaser-skeleton'
 import { StatusMessage } from '@small-bites/ui/feedback/status-message'
 import { ContentContainer } from '@small-bites/ui/layout/content-container'
 import { Stack } from '@small-bites/ui/layout/stack'
@@ -62,10 +62,11 @@ export function RecipeBrowser({ copy }: RecipeBrowserProps) {
         )}
         {isEmpty &&
           (query.isPending ? (
-            <Stack gap="xs">
+            <Stack gap="md">
               <VisuallyHidden>
                 <StatusMessage>{listingCopy.loadingMessage}</StatusMessage>
               </VisuallyHidden>
+              <RecipeTeaserSkeleton />
               <RecipeTeaserSkeleton />
             </Stack>
           ) : (

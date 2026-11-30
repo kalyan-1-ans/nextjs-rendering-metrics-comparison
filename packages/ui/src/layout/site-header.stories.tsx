@@ -3,7 +3,6 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import type { ComponentProps } from 'react'
 import { ContentContainer } from './content-container'
 import { SiteHeader } from './site-header'
-import { SiteLogo } from '../brand/site-logo'
 import { action } from 'storybook/actions'
 const meta = {
   title: 'Layout/SiteHeader',
@@ -12,7 +11,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Combines the brand, optional badge, main navigation, and a keyboard skip link. Shows Log in / Sign up by default, or AccountMenu when isLoggedIn is true and account supplies its props. Below 640px, navigation takes its own full-width row with compact gaps and the account control aligned to the right. On larger screens it sits beside the brand when space allows; currentHref marks the active destination.',
+          'Combines the site logo, optional badge, main navigation, and a keyboard skip link. Shows a skeleton while isLoadingAuth is true, Log in / Sign up by default, or the account menu when initial and onSignOut are provided. isLoggedIn is retained as an informational auth prop. Below 640px, navigation takes its own full-width row with compact gaps and the account control aligned to the right. On larger screens it sits beside the logo when space allows; currentHref marks the active destination.',
       },
     },
     layout: 'fullscreen',
@@ -20,44 +19,27 @@ const meta = {
       include: [
         'links',
         'currentHref',
-        'homeHref',
-        'brand',
+        'siteName',
         'badge',
-        'navigationLabel',
-        'skipLinkLabel',
-        'mainContentId',
         'isLoggedIn',
-        'loginHref',
-        'account',
+        'isLoadingAuth',
+        'initial',
       ],
     },
   },
   argTypes: {
     links: { control: 'object' },
     currentHref: { control: 'text' },
-    homeHref: { control: 'text' },
-    brand: {
-      control: 'select',
-      options: ['default', 'kitchen'],
-      mapping: { default: <SiteLogo />, kitchen: <SiteLogo>Small bites kitchen.</SiteLogo> },
-    },
+    siteName: { control: 'text' },
     badge: { control: 'text' },
-    navigationLabel: { control: 'text' },
-    skipLinkLabel: { control: 'text' },
-    mainContentId: { control: 'text' },
     isLoggedIn: { control: 'boolean' },
-    loginHref: { control: 'text' },
-    account: { control: 'object' },
+    isLoadingAuth: { control: 'boolean' },
+    initial: { control: 'text' },
   },
   args: {
     currentHref: '/',
     isLoggedIn: false,
-    loginHref: '/login',
-    account: {
-      initial: 'K',
-      'aria-label': 'Account menu for Kalyan',
-      onSignOut: action('onSignOut'),
-    },
+    onSignOut: action('onSignOut'),
     links: [
       { label: 'Home', href: '/' },
       { label: 'About', href: '/about' },
@@ -68,24 +50,18 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 function HeaderExample(args: ComponentProps<typeof SiteHeader>) {
-  const id = args.mainContentId ?? 'main-content'
   return (
     <>
       <SiteHeader {...args} />
-      <ContentContainer as="main" id={id} tabIndex={-1}>
+      <ContentContainer as="main" id="main-content" tabIndex={-1}>
         <div className="py-8">Main content</div>
       </ContentContainer>
     </>
   )
 }
 export const Default: Story = { render: (args) => <HeaderExample {...args} /> }
-export const LoggedIn: Story = { ...Default, args: { isLoggedIn: true } }
-export const CustomBrandName: Story = {
-  ...Default,
-  args: {
-    brand: 'kitchen',
-  },
-}
+export const LoggedIn: Story = { ...Default, args: { isLoggedIn: true, initial: 'K' } }
+export const LoginInProgress: Story = { ...Default, args: { isLoadingAuth: true } }
 
 export const WithBadge: Story = {
   ...Default,
@@ -117,5 +93,5 @@ export const Mobile: Story = {
 
 export const LoggedInMobile: Story = {
   ...Mobile,
-  args: { isLoggedIn: true },
+  args: { isLoggedIn: true, initial: 'K' },
 }

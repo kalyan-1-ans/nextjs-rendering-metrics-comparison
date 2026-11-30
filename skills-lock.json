@@ -1,6 +1,13 @@
 {
   "version": 2,
   "skills": {
+    "jotai": {
+      "source": "jotaijs/jotai-skills",
+      "commit": "44ebadb8fc0d151c645f3a39fb1e6db173e65463",
+      "sourceType": "github",
+      "skillPath": "skills/jotai/SKILL.md",
+      "computedHash": "2563c969e0067720a6b4a40a993f383f4784095f76b2a2aec4667937fee74d61"
+    },
     "shadcn": {
       "source": "shadcn-ui/ui",
       "commit": "0e5b2e621a9ee4cf6a604bbe6c5c0d5b70561eb4",

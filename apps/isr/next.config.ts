@@ -10,7 +10,12 @@ const nextConfig: NextConfig = {
       validationLevel: 'manual-warning',
     },
   },
-  transpilePackages: ['@small-bites/ui', '@small-bites/cms-data', '@small-bites/db'],
+  transpilePackages: [
+    '@small-bites/ui',
+    '@small-bites/cms-data',
+    '@small-bites/db',
+    'jotai-devtools',
+  ],
   turbopack: {
     root: fileURLToPath(new URL('../..', import.meta.url)),
   },

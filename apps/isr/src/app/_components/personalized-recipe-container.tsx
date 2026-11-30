@@ -1,35 +1,17 @@
 'use client'
 
-import { useMemo, useState } from 'react'
-import Link from 'next/link'
-import { RecipeTeaser } from '@small-bites/ui/content/recipe-teaser'
-import { ToggleButton } from '@small-bites/ui/forms/toggle-button'
-import { FormField } from '@small-bites/ui/forms/form-field'
-import { RadioGroup } from '@small-bites/ui/forms/radio-group'
-import { Heading } from '@small-bites/ui/typography/heading'
-import { Text } from '@small-bites/ui/typography/text'
-import { StatusMessage } from '@small-bites/ui/feedback/status-message'
+import { Suspense, useMemo } from 'react'
+import { SelectionFormSkeleton } from '@small-bites/ui/feedback/selection-form-skeleton'
+import { RecipeTeaserSkeleton } from '@small-bites/ui/feedback/recipe-teaser-skeleton'
 import { ContentContainer } from '@small-bites/ui/layout/content-container'
 import type { HomeRecipe } from '@small-bites/cms-data'
+import { RecipeRecommendation } from './recipe-recommendation'
+import { RecipePersonalizedForm } from './recipe-personalized-form'
 import { Stack } from '@small-bites/ui/layout/stack'
 import { HomePage } from '@small-bites/cms-types'
-
-
-type DietStyle = 'any' | 'vegetarian' | 'non-vegetarian' | 'vegan' | 'pescatarian'
-type FreeFrom = 'dairy-free' | 'gluten-free'
-
-const dietOptions = [
-  ['any', 'everythingLabel'],
-  ['vegetarian', 'vegetarianLabel'],
-  ['non-vegetarian', 'nonVegetarianLabel'],
-  ['vegan', 'veganLabel'],
-  ['pescatarian', 'pescatarianLabel'],
-] as const satisfies [DietStyle, keyof HomePage['recommendations']][]
-
-const freeFromOptions = [
-  ['dairy-free', 'dairyFreeLabel'],
-  ['gluten-free', 'glutenFreeLabel'],
-] as const satisfies [FreeFrom, keyof HomePage['recommendations']][]
+import { useAtomValue } from 'jotai'
+import { defaultPreferences, usePreferencesQuery } from '@/state/preferences'
+import { userIdAtom } from '@/state/auth'
 
 type PersonalizedRecipeContainerProps = {
   copy: HomePage['recommendations']
@@ -37,18 +19,59 @@ type PersonalizedRecipeContainerProps = {
 }
 
 export function PersonalizedRecipeContainer({ copy, recipes }: PersonalizedRecipeContainerProps) {
-  const [dietStyle, setDietStyle] = useState<DietStyle>('any')
-  const [freeFrom, setFreeFrom] = useState<FreeFrom[]>([])
+  const userId = useAtomValue(userIdAtom)
+
+  return (
+    <Suspense fallback={<PreferencesLoading copy={copy} />}>
+      {userId ? (
+        <PersonalizedRecipeContent copy={copy} recipes={recipes} userId={userId} />
+      ) : (
+        <PreferencesLoading copy={copy} />
+      )}
+    </Suspense>
+  )
+}
+
+function PreferencesLoading({ copy }: Pick<PersonalizedRecipeContainerProps, 'copy'>) {
+  return (
+    <ContentContainer width="wide">
+      <Stack
+        as="section"
+        aria-busy="true"
+        aria-label={copy.heading}
+        surface="outlined"
+        padding="panel"
+        gap="lg"
+      >
+        <SelectionFormSkeleton
+          groups={[
+            { optionCount: 5, optionStyle: 'pill' },
+            { optionCount: 2, optionStyle: 'rectangle' },
+          ]}
+        />
+        <RecipeTeaserSkeleton />
+      </Stack>
+    </ContentContainer>
+  )
+}
+
+function PersonalizedRecipeContent({
+  copy,
+  recipes,
+  userId,
+}: PersonalizedRecipeContainerProps & { userId: string }) {
+  const { data: savedPreferences } = usePreferencesQuery(userId)
+  const preferences = savedPreferences ?? defaultPreferences
   const recommendedRecipes = useMemo(
     () =>
       recipes.filter((recipe) => {
         const tags = recipe.dietaryTags ?? []
         return (
-          (dietStyle === 'any' || tags.includes(dietStyle)) &&
-          freeFrom.every((tag) => tags.includes(tag))
+          (preferences.dietStyle === 'any' || tags.includes(preferences.dietStyle)) &&
+          preferences.freeFrom.every((tag) => tags.includes(tag))
         )
       }),
-    [dietStyle, freeFrom, recipes],
+    [preferences, recipes],
   )
   const featuredRecipe = recommendedRecipes[0]
 
@@ -61,61 +84,9 @@ export function PersonalizedRecipeContainer({ copy, recipes }: PersonalizedRecip
         padding="panel"
         gap="lg"
       >
-        <Stack gap="field">
-          <Stack gap="md">
-            <Stack gap="field">
-              <Heading id="recipe-preferences-heading" size="section">
-                {copy.heading}
-              </Heading>
-              <Text tone="muted">{copy.description}</Text>
-            </Stack>
-            <FormField legend={copy.preferenceLabel}>
-              <RadioGroup
-                layout="inline"
-                variant="button"
-                options={dietOptions.map(([value, labelKey]) => ({ value, label: copy[labelKey] }))}
-                value={dietStyle}
-                onValueChange={setDietStyle}
-              />
-            </FormField>
-          </Stack>
-          <FormField legend={copy.freeFromLabel}>
-            <Stack direction="row" gap="xs">
-              {freeFromOptions.map(([value, labelKey]) => (
-                <ToggleButton
-                  key={value}
-                  pressed={freeFrom.includes(value)}
-                  onPressedChange={(pressed) =>
-                    setFreeFrom((current) =>
-                      pressed ? [...current, value] : current.filter((tag) => tag !== value),
-                    )
-                  }
-                >
-                  {copy[labelKey]}
-                </ToggleButton>
-              ))}
-            </Stack>
-          </FormField>
-        </Stack>
+        <RecipePersonalizedForm copy={copy} />
         <Stack gap="none">
-          {featuredRecipe ? (
-            <RecipeTeaser
-              eyebrow={copy.resultHeading}
-              heading={featuredRecipe.title}
-              headingAs="h3"
-              description={featuredRecipe.recommendationSummary || featuredRecipe.summary}
-              href={`/recipes/${featuredRecipe.slug}`}
-              linkLabel={copy.readRecipeLabel}
-              linkComponent={Link}
-            />
-          ) : (
-            <Stack divider="top" paddingTop="md" gap="xs">
-              <Text variant="eyebrow" tone="accent">
-                {copy.resultHeading}
-              </Text>
-            </Stack>
-          )}
-          <StatusMessage>{featuredRecipe ? '' : copy.emptyMessage}</StatusMessage>
+          {featuredRecipe && <RecipeRecommendation copy={copy} recipe={featuredRecipe} />}
         </Stack>
       </Stack>
     </ContentContainer>

@@ -59,7 +59,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Provides the full-height site layout with a built-in branded header, optional badge, navigation, skip link, and footer. Supply branding, navigation, and footer content through one site object and page content as children. The main area fills the remaining viewport; navigation wraps on narrow screens and footer content stacks below 640px.',
+          'Provides the full-height site layout with a built-in branded header, optional badge, navigation, skip link, and footer. Supply branding, navigation, and footer content through one site object and page content as children. The main area fills the remaining viewport; navigation wraps on narrow screens and footer content stacks below 640px. Set isLoadingAuth while the session is being checked to show a skeleton in place of the account or login action. Account details are shown when initial and onSignOut are provided; isLoggedIn remains informational.',
       },
     },
     layout: 'fullscreen',
@@ -69,10 +69,9 @@ const meta = {
         'currentHref',
         'badge',
         'children',
-        'mainContentId',
         'isLoggedIn',
-        'loginHref',
-        'account',
+        'isLoadingAuth',
+        'initial',
       ],
     },
   },
@@ -80,7 +79,6 @@ const meta = {
     site: {
       branding: { siteName: 'Small bites.' },
       navigation: {
-        label: 'Main navigation',
         links: [
           { label: 'Home', href: '/' },
           { label: 'About', href: '/about' },
@@ -94,35 +92,29 @@ const meta = {
     },
     currentHref: '/',
     isLoggedIn: false,
-    loginHref: '/login',
-    account: {
-      initial: 'K',
-      'aria-label': 'Account menu for Kalyan',
-      onSignOut: action('onSignOut'),
-    },
+    onSignOut: action('onSignOut'),
     badge: undefined,
-    mainContentId: 'main-content',
     children: 'hero',
   },
   argTypes: {
     site: { control: 'object' },
     currentHref: { control: 'text' },
     isLoggedIn: { control: 'boolean' },
-    loginHref: { control: 'text' },
-    account: { control: 'object' },
+    isLoadingAuth: { control: 'boolean' },
+    initial: { control: 'text' },
     badge: { control: 'text' },
     children: {
       control: 'select',
       options: ['hero', 'search', 'short'],
       mapping: { hero, search: <SearchPage />, short: 'Good food, simply put.' },
     },
-    mainContentId: { control: 'text', type: 'string' },
   },
 } satisfies Meta<typeof SiteLayout>
 export default meta
 type Story = StoryObj<typeof meta>
 export const Default: Story = {}
-export const LoggedIn: Story = { args: { isLoggedIn: true } }
+export const LoggedIn: Story = { args: { isLoggedIn: true, initial: 'K' } }
+export const LoginInProgress: Story = { args: { isLoadingAuth: true } }
 export const SearchSuggestions: Story = {
   args: { children: 'search' },
   parameters: {

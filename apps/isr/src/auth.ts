@@ -30,6 +30,10 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       if (token.sub) {
         session.user.id = token.sub
       }
+      session.user.initial =
+        session.user.name?.trim().charAt(0).toUpperCase() ||
+        session.user.email?.trim().charAt(0).toUpperCase() ||
+        'U'
       return session
     },
   },

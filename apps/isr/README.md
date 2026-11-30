@@ -179,9 +179,11 @@ generation and the Next.js build do not apply migrations.
 
 The shared database client adds a one-second artificial delay before every query,
 including account lookup/creation and preference reads/saves. Food preferences are
-stored independently for accounts and guest UUIDs. This app's preference
-UI still uses local component state; database integration is deferred. Existing
-accounts and their migration history are preserved by the package move.
+stored independently for accounts and guest UUIDs. The homepage loads and saves
+the selected preferences with TanStack Query. Authenticated visitors use their
+session account ID; guests use a UUID retained in local storage. Signing in does
+not merge guest preferences into the account. Existing accounts and migration
+history are preserved by the package move.
 
 ## Authentication
 

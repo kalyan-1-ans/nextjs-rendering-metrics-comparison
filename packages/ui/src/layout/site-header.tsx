@@ -1,56 +1,53 @@
-import type { ComponentProps, ComponentType, ReactNode } from 'react'
+import type { ComponentProps, ComponentType } from 'react'
 import { SiteLogo } from '../brand/site-logo'
 import { SkipLink } from '../accessibility/skip-link'
 import { ContentContainerBase as ContentContainer } from '../lib/content-container-base'
-import { AccountMenu, type AccountMenuProps } from '../navigation/account-menu'
+import { Skeleton } from '../feedback/skeleton'
+import { AccountMenu } from '../navigation/account-menu'
 import { TextLink } from '../navigation/text-link'
 
 export interface NavigationItem {
   label: string
   href: string
 }
-export type SiteHeaderAccountProps = {
-  loginHref?: string
-} & (
-  | { isLoggedIn: true; account: AccountMenuProps }
-  | { isLoggedIn?: false; account?: AccountMenuProps }
-)
+export type SiteHeaderAuthProps = {
+  isLoggedIn?: boolean
+  isLoadingAuth?: boolean
+  initial?: string
+  onSignOut?: () => void
+}
 
 export type SiteHeaderProps = Omit<ComponentProps<'header'>, 'className'> &
-  SiteHeaderAccountProps & {
+  SiteHeaderAuthProps & {
     links: readonly NavigationItem[]
     currentHref?: string
-    homeHref?: string
     linkComponent?: 'a' | ComponentType<ComponentProps<'a'> & { href: string }>
-    brand?: ReactNode
+    siteName?: string
     badge?: string
-    navigationLabel?: string
-    skipLinkLabel?: string
-    mainContentId?: string
   }
 
 export function SiteHeader({
   links,
   currentHref,
-  homeHref = '/',
   linkComponent: Link = 'a',
-  brand = <SiteLogo />,
+  siteName,
   badge,
-  navigationLabel = 'Main navigation',
-  skipLinkLabel = 'Skip to main content',
-  mainContentId = 'main-content',
   isLoggedIn,
-  account,
-  loginHref = '/login',
+  initial,
+  onSignOut,
+  isLoadingAuth = false,
   ...props
 }: SiteHeaderProps) {
+  // Keep the auth flag available to consumers without requiring a discriminated prop type.
+  void isLoggedIn
+
   return (
     <header className="border-b border-border py-6 sm:py-8" {...props}>
-      <SkipLink href={`#${mainContentId}`}>{skipLinkLabel}</SkipLink>
+      <SkipLink href="#main-content">Skip to main content</SkipLink>
       <ContentContainer className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-          <Link href={homeHref} className="flex shrink-0 items-center">
-            {brand}
+          <Link href="/" className="flex shrink-0 items-center">
+            <SiteLogo>{siteName}</SiteLogo>
           </Link>
           {badge ? (
             <span className="inline-flex items-center rounded-sm bg-primary px-3 py-1.5 text-sm leading-5 font-semibold text-primary-foreground">
@@ -58,7 +55,7 @@ export function SiteHeader({
             </span>
           ) : null}
         </div>
-        <nav aria-label={navigationLabel} className="w-full min-w-0 sm:w-auto">
+        <nav aria-label="Main navigation" className="w-full min-w-0 sm:w-auto">
           <ul className="flex flex-wrap items-center gap-x-4 gap-y-3 text-sm sm:gap-x-6">
             {links.map(({ href, label }) => (
               <li key={href}>
@@ -72,13 +69,20 @@ export function SiteHeader({
               </li>
             ))}
             <li className="ml-auto sm:ml-0">
-              {isLoggedIn ? (
-                <AccountMenu {...account} />
+              {isLoadingAuth ? (
+                <output
+                  className="inline-flex w-24 items-center"
+                  aria-label="Checking sign-in status"
+                >
+                  <Skeleton variant="text" width="half" />
+                </output>
+              ) : initial !== undefined && onSignOut ? (
+                <AccountMenu initial={initial} aria-label="Account menu" onSignOut={onSignOut} />
               ) : (
                 <TextLink
-                  href={loginHref}
+                  href="/login"
                   linkComponent={Link}
-                  aria-current={loginHref === currentHref ? 'page' : undefined}
+                  aria-current={currentHref === '/login' ? 'page' : undefined}
                 >
                   Log in / Sign up
                 </TextLink>

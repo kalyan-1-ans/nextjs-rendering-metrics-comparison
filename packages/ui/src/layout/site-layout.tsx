@@ -1,13 +1,11 @@
 import type { ComponentProps, ReactNode } from 'react'
-import { SiteLogo } from '../brand/site-logo'
-import { SiteHeader, type SiteHeaderProps, type SiteHeaderAccountProps } from './site-header'
+import { SiteHeader, type SiteHeaderProps, type SiteHeaderAuthProps } from './site-header'
 import { SiteFooter, type SiteFooterProps } from './site-footer'
 
 export type SiteLayoutData = {
   branding: { siteName: string }
   navigation: {
     links: SiteHeaderProps['links']
-    label?: SiteHeaderProps['navigationLabel']
   }
   footer: {
     tagline: SiteFooterProps['tagline']
@@ -16,8 +14,11 @@ export type SiteLayoutData = {
 }
 
 export type SiteLayoutProps = Omit<ComponentProps<'div'>, 'className'> &
-  SiteHeaderAccountProps &
-  Pick<SiteHeaderProps, 'badge' | 'currentHref' | 'linkComponent' | 'mainContentId'> & {
+  SiteHeaderAuthProps &
+  {
+    badge?: string
+    currentHref?: string
+    linkComponent?: SiteHeaderProps['linkComponent']
     site: SiteLayoutData
     children: ReactNode
   }
@@ -29,10 +30,10 @@ export function SiteLayout(props: SiteLayoutProps) {
     badge,
     linkComponent,
     children,
-    mainContentId = 'main-content',
     isLoggedIn,
-    account,
-    loginHref,
+    isLoadingAuth,
+    initial,
+    onSignOut,
     ...nativeProps
   } = props
   return (
@@ -41,14 +42,14 @@ export function SiteLayout(props: SiteLayoutProps) {
         links={site.navigation.links}
         currentHref={currentHref}
         badge={badge}
-        navigationLabel={site.navigation.label}
+        siteName={site.branding.siteName}
         linkComponent={linkComponent}
-        mainContentId={mainContentId}
-        brand={<SiteLogo>{site.branding.siteName}</SiteLogo>}
-        {...(isLoggedIn ? { isLoggedIn, account } : { isLoggedIn: false })}
-        loginHref={loginHref}
+        isLoggedIn={isLoggedIn}
+        initial={initial}
+        onSignOut={onSignOut}
+        isLoadingAuth={isLoadingAuth}
       />
-      <main id={mainContentId} tabIndex={-1} className="flex-1">
+      <main id="main-content" tabIndex={-1} className="flex-1">
         {children}
       </main>
       <SiteFooter tagline={site.footer.tagline} copyright={site.footer.description} />

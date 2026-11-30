@@ -124,5 +124,6 @@ Each app origin has independent local storage, so anonymous preferences do not
 automatically follow users between ports or domains. Apps using the same database
 and authenticated account ID share that account's preferences.
 
-Browser identity creation, autosave, HTTP endpoints, and preference UI integration
-are deferred. No changes to the SSR or Pages Router scaffolds are required yet.
+The ISR app provides browser guest identity, autosave, HTTP endpoints, and
+preference UI integration through TanStack Query. Other app integrations remain
+deferred; no changes to the SSR or Pages Router scaffolds are required yet.
