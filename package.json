@@ -6,6 +6,7 @@
     "dev:pages-router": "pnpm --filter @small-bites/pages-router dev",
     "dev:ssr": "pnpm --filter @small-bites/ssr dev",
     "build:isr": "pnpm --filter @small-bites/isr build",
+    "analyze:isr": "pnpm --filter @small-bites/isr analyze",
     "start:isr": "pnpm --filter @small-bites/isr start",
     "typecheck:isr": "pnpm --filter @small-bites/isr typecheck",
     "isr:db:generate": "pnpm db:generate",
@@ -37,7 +38,10 @@
     "db:generate": "pnpm --filter @small-bites/db db:generate",
     "db:migrate": "pnpm --filter @small-bites/db db:migrate",
     "db:status": "pnpm --filter @small-bites/db db:status",
-    "typecheck:db": "pnpm --filter @small-bites/db typecheck"
+    "typecheck:db": "pnpm --filter @small-bites/db typecheck",
+    "build:ssr": "pnpm --filter @small-bites/ssr build",
+    "analyze:ssr": "pnpm --filter @small-bites/ssr analyze",
+    "start:ssr": "pnpm --filter @small-bites/ssr start"
   },
   "devDependencies": {
     "oxfmt": "^0.80.0",

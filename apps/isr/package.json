@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "pnpm db:generate && next dev --port 3001",
     "build": "pnpm db:generate && next build",
+    "analyze": "next analyze --port 4001",
     "start": "next start --hostname 0.0.0.0 --port ${PORT:-3001}",
     "typecheck": "tsc --noEmit",
     "db:generate": "pnpm --filter @small-bites/db db:generate",

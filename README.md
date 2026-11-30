@@ -3,7 +3,7 @@
 Small Bites is a demo recipe blog built to compare Next.js rendering approaches
 and performance metrics using the same content and design. This pnpm workspace
 contains the workspace foundation, Oxlint, TypeScript, an independent Payload
-CMS app, a shared design system, and the first Next.js consumer using on-demand ISR.
+CMS app, a shared design system, and Next.js consumers using on-demand ISR and streaming SSR.
 
 This is a demo app. Do not add unit tests or end-to-end tests.
 
@@ -105,8 +105,8 @@ email/password authentication through Auth.js Credentials and JWT sessions.
 The shared client adds a one-second artificial delay before every database query,
 including authentication and account/guest food-preference reads and saves.
 The ISR app loads and saves account or guest recipe preferences through the
-shared database service using TanStack Query. SSR and Pages Router preference UI
-integration remains deferred.
+shared database service using TanStack Query. The SSR app uses server reads and
+Server Actions for the same preferences; Pages Router integration remains deferred.
 See the package's [database setup](packages/db/README.md#setup) and ISR's
 [authentication setup](apps/isr/README.md#authentication).
 Run `pnpm db:generate`, `pnpm db:migrate`, and `pnpm db:status` to
@@ -117,14 +117,42 @@ Signup creates an account and signs in; both forms return to the homepage on suc
 The application migrations also seed Alice, Bob, and Charlie demo accounts with
 password `password123`; their emails are listed in the ISR app's database setup.
 
-## Rendering comparison scaffolds
+## Other rendering comparisons
 
 [`apps/pages-router`](apps/pages-router/README.md) is a minimal Next.js Pages
 Router app on port 3002. Start it with `pnpm dev:pages-router`.
 
-[`apps/ssr`](apps/ssr/README.md) is a minimal Next.js App Router app configured
-for request-time rendering on port 3003. Start it with `pnpm dev:ssr`.
-Both are setup-only scaffolds without CMS integration or page implementations.
+[`apps/ssr`](apps/ssr/README.md) implements the same pages and interactions as ISR
+with cached page content and streamed Server Components on port 3003, without React
+Query. It uses the same Cache Components, `cacheLife('max')`, and on-demand
+path revalidation as ISR. Configure its environment using `apps/ssr/.env.example`, then start it
+with `pnpm dev:ssr`. Use `pnpm build:ssr` and `pnpm start:ssr` for production,
+and `pnpm typecheck:ssr` for TypeScript. Configure the CMS
+`ISR_REVALIDATION_URLS` with both apps’ `/api/revalidate` endpoints so publishing
+invalidates the matching path in each app.
+
+## Bundle analysis
+
+Run the built-in Next.js Turbopack analyzer from the repository root:
+
+```sh
+pnpm analyze:isr # http://localhost:4001
+pnpm analyze:ssr # http://localhost:4003
+```
+
+Each command analyzes that app and serves an interactive view of its server and
+client bundles. No analyzer dependency or separate production build is needed.
+On a fresh checkout, run `pnpm db:generate` once first. The different ports let
+both analyzers run in separate terminals at the same time.
+
+To save the analysis without starting the analyzer server:
+
+```sh
+pnpm analyze:isr --output
+pnpm analyze:ssr --output
+```
+
+Output is written to the corresponding app's `.next/diagnostics/analyze` directory.
 
 ## CMS
 
