@@ -1,0 +1,43 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id           String          @id @default(cuid())
+  name         String
+  email        String          @unique
+  passwordHash String
+  createdAt    DateTime        @default(now()) @db.Timestamptz(3)
+  updatedAt    DateTime        @updatedAt @db.Timestamptz(3)
+  preferences  UserPreference?
+}
+
+enum DietStyle {
+  ANY            @map("any")
+  VEGETARIAN     @map("vegetarian")
+  NON_VEGETARIAN @map("non-vegetarian")
+  VEGAN          @map("vegan")
+  PESCATARIAN    @map("pescatarian")
+}
+
+enum FreeFrom {
+  DAIRY_FREE  @map("dairy-free")
+  GLUTEN_FREE @map("gluten-free")
+}
+
+// The migration enforces exactly one owner with UserPreference_exactly_one_owner.
+model UserPreference {
+  id        String     @id @default(cuid())
+  userId    String?    @unique
+  guestId   String?    @unique @db.Uuid
+  user      User?      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  dietStyle DietStyle  @default(ANY)
+  freeFrom  FreeFrom[] @default([])
+  createdAt DateTime   @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime   @updatedAt @db.Timestamptz(3)
+}

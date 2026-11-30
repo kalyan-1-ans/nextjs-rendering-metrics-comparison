@@ -1,8 +1,7 @@
 'use server'
 
 import { signIn } from '@/auth'
-import { Prisma } from '@/generated/prisma/client'
-import { createUser } from '@/server/users'
+import { Prisma, userService } from '@small-bites/db'
 import { createSignupSchema } from './signup.schema'
 
 const schema = createSignupSchema()
@@ -18,7 +17,7 @@ export async function signup(data: unknown): Promise<SignupResult> {
   }
 
   try {
-    await createUser(result.data)
+    await userService.create(result.data)
   } catch (error) {
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') {
       return { success: false, reason: 'email-in-use' }

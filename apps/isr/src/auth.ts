@@ -2,8 +2,8 @@ import 'server-only'
 
 import NextAuth from 'next-auth'
 import Credentials from 'next-auth/providers/credentials'
+import { userService } from '@small-bites/db'
 import { createLoginSchema } from '@/app/(auth)/login/_lib/login.schema'
-import { authenticateUser } from '@/server/users'
 
 const schema = createLoginSchema()
 
@@ -21,7 +21,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       credentials: { email: { type: 'email' }, password: { type: 'password' } },
       async authorize(credentials) {
         const result = schema.safeParse(credentials)
-        return result.success ? authenticateUser(result.data) : null
+        return result.success ? userService.authenticate(result.data) : null
       },
     }),
   ],

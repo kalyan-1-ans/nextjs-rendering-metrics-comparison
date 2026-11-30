@@ -78,6 +78,8 @@ acknowledgment page. Messages are not stored or delivered.
 
 ```sh
 cp -n apps/isr/.env.example apps/isr/.env.local
+cp -n packages/db/.env.example packages/db/.env
+# Configure matching DATABASE_URL values; see the database setup below.
 pnpm dev:isr
 # Production behavior:
 pnpm build:isr
@@ -97,12 +99,18 @@ select `apps/isr` as the package directory when connecting the repository.
 The app is not deployed by setup.
 Use `pnpm typecheck:isr` for its TypeScript check.
 
-The ISR app also owns a separate PostgreSQL application database for
+[`@small-bites/db`](packages/db/README.md) owns the shared Prisma schema, client,
+and migrations for the separate PostgreSQL application database. ISR uses it for
 email/password authentication through Auth.js Credentials and JWT sessions.
-See its [database setup](apps/isr/README.md#application-database) and
+The shared client adds a one-second artificial delay before every database query,
+including authentication and account/guest food-preference reads and saves.
+Preference UI integration is deferred.
+See the package's [database setup](packages/db/README.md#setup) and ISR's
 [authentication setup](apps/isr/README.md#authentication).
-Run `pnpm isr:db:generate`, `pnpm isr:db:migrate`, and `pnpm isr:db:status` to
+Run `pnpm db:generate`, `pnpm db:migrate`, and `pnpm db:status` to
 generate the Prisma client, apply committed migrations, and inspect migration status.
+Run `pnpm typecheck:db` to check the shared package. Existing `isr:db:*` commands
+remain supported aliases.
 Signup creates an account and signs in; both forms return to the homepage on success.
 The application migrations also seed Alice, Bob, and Charlie demo accounts with
 password `password123`; their emails are listed in the ISR app's database setup.

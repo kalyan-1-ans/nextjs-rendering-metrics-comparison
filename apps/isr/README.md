@@ -101,6 +101,8 @@ Use the repository's Node.js and pnpm versions. From the repository root:
 ```sh
 pnpm install
 cp -n apps/isr/.env.example apps/isr/.env.local
+cp -n packages/db/.env.example packages/db/.env
+# Configure matching DATABASE_URL values; see Application database below.
 pnpm dev:cms
 pnpm dev:isr
 ```
@@ -126,28 +128,30 @@ Use `pnpm typecheck:isr` for TypeScript checks. No testing tools are configured.
 
 ## Application database
 
-Prisma 7.10.1 owns the visitor-account schema in `prisma/schema.prisma` and
-committed migrations in `prisma/migrations`. The local `rendering_metrics_app`
+[`@small-bites/db`](../../packages/db/README.md) owns the Prisma 7.10.1
+visitor-account and preference schema, client, and migrations. The local `rendering_metrics_app`
 database uses the existing CMS PostgreSQL server at `127.0.0.1:55432`, with its
 own `small_bites_app` login. Provision that empty database and login before
 applying migrations. `pnpm cms:db:start` starts the shared local server; it
 does not create the application database on an existing Docker volume.
 
 Set `DATABASE_URL` in `apps/isr/.env.local` using the application database's
-credentials, as shown in `.env.example`. Prisma CLI loads the app's environment
-files through `@next/env`; supplied process environment variables take precedence.
+credentials, as shown in `.env.example`. Set the same URL in `packages/db/.env`
+for Prisma CLI commands, using `packages/db/.env.example` as the template.
+The CLI loads that package-local file; supplied process environment variables take precedence.
 Keep database credentials server-only and out of Git.
 
 Run from the repository root:
 
 ```sh
-pnpm isr:db:generate
-pnpm isr:db:migrate
-pnpm isr:db:status
+pnpm db:generate
+pnpm db:migrate
+pnpm db:status
 ```
 
-Generation writes the ignored TypeScript client to `src/generated/prisma`.
+Generation writes the ignored TypeScript client to `packages/db/src/generated/prisma`.
 The development and production build commands also generate it automatically.
+Existing `isr:db:*` commands remain supported aliases for the shared commands.
 The migration command applies committed migrations without resetting data or
 requiring a shadow database. Use the same migration command as a controlled
 release step against a separate production application database.
@@ -159,19 +163,25 @@ Signup normalizes emails and hashes passwords before saving. Credentials with JW
 sessions use this table without OAuth account or database-session tables.
 
 The `seed_demo_users` data migration adds these accounts locally and in deployed
-environments when `pnpm isr:db:migrate` runs:
+environments when `pnpm db:migrate` runs:
 
-| Name | Email | Password |
-| --- | --- | --- |
-| Alice Demo | `alice@example.com` | `password123` |
-| Bob Demo | `bob@example.com` | `password123` |
+| Name         | Email                 | Password      |
+| ------------ | --------------------- | ------------- |
+| Alice Demo   | `alice@example.com`   | `password123` |
+| Bob Demo     | `bob@example.com`     | `password123` |
 | Charlie Demo | `charlie@example.com` | `password123` |
 
 The migration stores independently salted scrypt hashes and skips an email that
 already exists, preserving that account's name and password. It runs once per
 database through Prisma migration history. There is no separate seed command or
-startup seed. Include `pnpm isr:db:migrate` in the deployment release step; client
+startup seed. Include `pnpm db:migrate` in the deployment release step; client
 generation and the Next.js build do not apply migrations.
+
+The shared database client adds a one-second artificial delay before every query,
+including account lookup/creation and preference reads/saves. Food preferences are
+stored independently for accounts and guest UUIDs. This app's preference
+UI still uses local component state; database integration is deferred. Existing
+accounts and their migration history are preserved by the package move.
 
 ## Authentication
 
@@ -184,6 +194,9 @@ Apply the CMS `auth_result_messages` migration before serving the updated forms;
 it fills missing error copy in existing Globals and versions without replacing edits.
 
 `src/auth.ts` configures Credentials and exposes `auth`, `signIn`, and `signOut`.
+It authenticates through `@small-bites/db`'s `userService.authenticate()`; signup
+uses `userService.create()`. The shared service owns account queries and password
+hashing/verification, while this app owns form validation and sessions.
 `/api/auth/[...nextauth]` serves the Auth.js endpoints, including
 `GET /api/auth/session` and the built-in signout flow at `/api/auth/signout`.
 Cookies use the `small-bites-isr` prefix to avoid conflicts with other localhost
@@ -198,7 +211,7 @@ passwords. Failures show CMS-owned messages, and submit buttons remain loading
 through the request and navigation. If automatic signup sign-in fails after the
 account is created, the message directs the visitor to log in.
 
-`src/server/db.ts` owns the server-only Prisma client and PostgreSQL adapter,
+`@small-bites/db` owns the server-only Prisma client and PostgreSQL adapter,
 reusing the pool during development reloads. Passwords use asynchronous scrypt
 with a random salt, a 64-byte key, and parameters N=131072, r=8, p=1; verification
 uses a timing-safe comparison. Passwords and hashes never enter action results

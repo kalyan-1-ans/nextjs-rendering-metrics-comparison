@@ -10,7 +10,7 @@ const nextConfig: NextConfig = {
       validationLevel: 'manual-warning',
     },
   },
-  transpilePackages: ['@small-bites/ui', '@small-bites/cms-data'],
+  transpilePackages: ['@small-bites/ui', '@small-bites/cms-data', '@small-bites/db'],
   turbopack: {
     root: fileURLToPath(new URL('../..', import.meta.url)),
   },

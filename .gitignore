@@ -12,6 +12,7 @@ build/
 out/
 storybook-static/
 apps/isr/src/generated/prisma/
+packages/db/src/generated/prisma/
 
 # Local environment files (retain documented examples)
 .env
